@@ -19,7 +19,13 @@
     "platform": {
       "controller_version": "Controller version",
       "logs_retention_days": "Log retention days",
+      "logs_storage_bytes": "Logs",
       "metrics_retention_days": "Metrics retention",
+      "storage": "Storage",
+      "storage_updated_at": "Last updated",
+      "system_metrics_storage_bytes": "System metrics",
+      "total_storage_bytes": "Total",
+      "traffic_metrics_storage_bytes": "Traffic metrics",
       "vpn_network": "VPN network",
       "vpn_port": "VPN port"
     },
@@ -81,7 +87,8 @@
     "reset_filters": "Reset filters",
     "time_range": "Time range",
     "absolute_time_range": "Absolute time range",
-    "quick_ranges": "Quick ranges"
+    "quick_ranges": "Quick ranges",
+    "updating": "Updating…"
   },
   "error": {
     "generic_error": "Something went wrong",
@@ -486,7 +493,8 @@
     "cannot_delete_custom_feed": "Cannot delete custom feed",
     "invalid_duration": "Invalid duration",
     "session_busy": "Another live trace session is already running",
-    "collector_not_started": "Live trace could not start. Try again in a few seconds."
+    "collector_not_started": "Live trace could not start. Try again in a few seconds.",
+    "cannot_retrieve_controller_info": "Cannot retrieve controller information"
   },
   "ne_text_input": {
     "show_password": "Show password",

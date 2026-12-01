@@ -51,7 +51,7 @@ watch(
 <template>
   <NeModal
     :visible="visible"
-    kind="warning"
+    kind="info"
     :title="t('standalone.dashboard.hide_warning')"
     :primary-label="t('standalone.dashboard.hide')"
     :cancel-label="t('common.cancel')"

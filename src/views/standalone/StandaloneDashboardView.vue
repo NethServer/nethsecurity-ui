@@ -62,7 +62,7 @@ function goTo(path: string) {
         :primary-button-label="t('standalone.dashboard.create_admin_accounts')"
         :title="t('standalone.dashboard.no_ordinary_admins_title')"
         :secondary-button-label="t('standalone.dashboard.hide_warning')"
-        kind="warning"
+        kind="info"
         @primary-click="goTo('/users-objects/users-database')"
         @secondary-click="showHideAdminsWarningModal = true"
       />

@@ -334,7 +334,7 @@ function setRestoreTimer() {
                 kind="primary"
                 size="lg"
                 type="submit"
-                :disabled="!subscription.isActive &&!accountInfo?.is_superuser"
+                :disabled="!subscription.isActive && !accountInfo?.is_superuser"
                 @click="showRestoreDrawer = true"
               >
                 <template #prefix>

@@ -10,6 +10,7 @@ export type AccountInfo = {
   is_superuser: boolean
   default_password: boolean
   ordinary_admins: number
+  admins_warning_hidden: boolean
 }
 
 type AccountInfoResponse = {

@@ -22,10 +22,13 @@ import BackupStatusCard from '@/components/standalone/dashboard/BackupStatusCard
 import HaStatusCard from '@/components/standalone/dashboard/HaStatusCard.vue'
 import { useAccountInfo } from '@/composables/useAccountInfo'
 import { isManagedByController } from '@/lib/deployment'
+import HideAdminsWarningModal from '@/components/standalone/dashboard/HideAdminsWarningModal.vue'
+import { ref } from 'vue'
 
 const { t } = useI18n()
 const route = useRoute()
 const { data: accountInfo } = useAccountInfo()
+const showHideAdminsWarningModal = ref(false)
 
 function goTo(path: string) {
   router.push(`${getStandaloneRoutePrefix(route)}${path}`)
@@ -54,14 +57,20 @@ function goTo(path: string) {
         @primary-click="goTo('/account')"
       />
       <NeInlineNotification
-        v-if="accountInfo.ordinary_admins == 0"
+        v-if="accountInfo.ordinary_admins == 0 && !accountInfo.admins_warning_hidden"
         :description="t('standalone.dashboard.no_ordinary_admins_description')"
         :primary-button-label="t('standalone.dashboard.go_to_users_database')"
         :title="t('standalone.dashboard.no_ordinary_admins_title')"
+        :secondary-button-label="t('standalone.dashboard.hide_warning')"
         kind="warning"
         @primary-click="goTo('/users-objects/users-database')"
+        @secondary-click="showHideAdminsWarningModal = true"
       />
     </div>
+    <HideAdminsWarningModal
+      :visible="showHideAdminsWarningModal"
+      @close="showHideAdminsWarningModal = false"
+    />
     <div
       class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-3 2xl:grid-cols-6"
     >

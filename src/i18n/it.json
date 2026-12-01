@@ -1,5 +1,6 @@
 {
   "common": {
+    "only_root_can_perform_this_action": "Solo root può eseguire questa azione",
     "save": "Salva",
     "or": "oppure",
     "cancel": "Annulla",
@@ -193,6 +194,8 @@
     "cannot_unregister_hotspot": "Impossibile rimuovere la registrazione",
     "cannot_retrieve_dhcp_options": "Impossibile recuperare le opzioni DHCP",
     "cannot_delete_rule": "Impossibile eliminare la regola",
+    "forbidden": "Non hai i permessi per farlo",
+    "cannot_hide_admins_warning": "Impossibile nascondere l'avviso",
     "cannot_create_reservation": "Impossibile creare la prenotazione",
     "cannot_delete_reservation": "Impossibile eliminare la prenotazione",
     "password_lowercase_required": "La password deve contenere almeno una lettera minuscola",
@@ -567,6 +570,10 @@
     },
     "ssh": {
       "title": "SSH",
+      "read_only_admin": "Solo l'utente root può modificare le impostazioni e le chiavi SSH.",
+      "read_only_controller": "Le impostazioni e le chiavi SSH non possono essere modificate dal controller. Accedi all'unità come root per modificarle.",
+      "cannot_load_configuration": "Impossibile caricare la configurazione SSH",
+      "cannot_save_configuration": "Impossibile salvare la configurazione SSH",
       "ssh_access": {
         "description": "Accesso alla shell di rete SSH e server SCP integrato",
         "title": "Accesso SSH",
@@ -580,6 +587,9 @@
         "ssh_access.main_config_not_found": "Configurazione SSH predefinita non trovata"
       },
       "ssh_keys": {
+        "no_keys": "Nessuna chiave SSH",
+        "cannot_add_key": "Impossibile aggiungere la chiave SSH",
+        "cannot_delete_key": "Impossibile eliminare la chiave SSH",
         "description": "Le chiavi pubbliche consentono di effettuare accessi SSH senza password con una maggiore sicurezza rispetto all'uso di password",
         "title": "Chiavi SSH",
         "public_keys_label": "Chiavi pubbliche",
@@ -785,6 +795,15 @@
     },
     "dashboard": {
       "title": "Dashboard",
+      "default_password_title": "Root usa la password predefinita",
+      "default_password_description": "Chiunque conosca la password predefinita può accedere come root. Cambiala dalle impostazioni dell'account dopo aver effettuato l'accesso come root.",
+      "change_root_password": "Cambia password",
+      "no_ordinary_admins_title": "Nessun account amministratore personale",
+      "no_ordinary_admins_description": "Tutti accedono come root, quindi i log non permettono di sapere chi ha fatto una modifica. Crea un account amministratore per ogni persona e usa root solo per gestirli.",
+      "go_to_users_database": "Vai a @:{'standalone.users_database.title'}",
+      "hide_warning": "Nascondi avviso",
+      "hide": "Nascondi",
+      "hide_admins_warning_description": "Senza account amministratore personali, tutti continuano ad accedere come root. I log non permettono di sapere chi ha fatto una modifica e chiunque può gestire backup, SSH e amministratori.",
       "storage_usage": "Data",
       "known_hosts": "Host conosciuti",
       "active": "Attivo",
@@ -1980,6 +1999,7 @@
       "set_admin": "Impostare come utente amministratore",
       "remove_admin": "Rimuovi dagli utenti amministratori",
       "administrator_table_tooltip": "Utente amministratore",
+      "admin_badge": "Admin",
       "administrator_tooltip": "Un utente promosso ad amministratore può accedere all'interfaccia web di amministrazione e configurare questa unità.",
       "user_bind_dn": "User bind DN personalizzato",
       "user_bind_dn_tooltip": "Distinguished Name (DN) utilizzato per collegarsi al server LDAP. Questo campo sovrascrive il bind DN calcolato. Utilizzare quando ci si autenticata ad un server Active Directory. Può contenere una variabile '%u' che verrà espansa con il nome dell'utente. Esempio: '%u{'@'}secretexample.com', 'SECRETEXAMPLE\\%u'",
@@ -3557,7 +3577,9 @@
     "more_options_hidden": "Continua a digitare per visualizzare altre opzioni",
     "no_options": "Nessuna opzione",
     "clear_search": "Pulisci ricerca",
-    "clear_search_label": "Pulisci"
+    "clear_search_label": "Pulisci",
+    "select_all": "Seleziona tutto",
+    "clear_all": "Azzera tutto"
   },
   "sort": {
     "sort_by": "Ordina per",

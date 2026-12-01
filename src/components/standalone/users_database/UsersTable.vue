@@ -16,7 +16,7 @@ import {
   NeTableCell,
   NePaginator,
   useItemPagination,
-  NeTooltip
+  NeBadgeV2
 } from '@nethesis/vue-components'
 import type { User } from './UsersDatabaseManager.vue'
 import {
@@ -106,23 +106,11 @@ function getDropdownItems(item: User) {
     <NeTableBody>
       <NeTableRow v-for="item in paginatedItems" :key="item.name">
         <NeTableCell :data-label="t('standalone.users_database.username')">
-          <div :class="['flex', 'flex-row', 'items-center']">
+          <div :class="['flex', 'flex-row', 'items-center', 'gap-2']">
             {{ item.name }}
-            <NeTooltip v-if="item.admin" interactive>
-              <template #trigger>
-                <FontAwesomeIcon
-                  v-if="item.admin"
-                  :icon="faCrown"
-                  class="ml-2 text-indigo-700 dark:text-indigo-500"
-                  aria-hidden="true"
-                />
-              </template>
-              <template #content>
-                <p class="text-center">
-                  {{ t('standalone.users_database.administrator_table_tooltip') }}
-                </p>
-              </template></NeTooltip
-            >
+            <NeBadgeV2 v-if="item.admin" kind="amber" size="xs">
+              {{ t('standalone.users_database.admin_badge') }}
+            </NeBadgeV2>
           </div>
         </NeTableCell>
         <NeTableCell :data-label="t('standalone.users_database.display_name')">

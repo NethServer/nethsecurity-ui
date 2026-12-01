@@ -55,6 +55,10 @@ const navigation: Ref<MenuItem[]> = ref([
       {
         name: 'standalone.metrics.title',
         to: 'monitoring/metrics'
+      },
+      {
+        name: 'standalone.live_trace.title',
+        to: 'monitoring/live-trace'
       }
     ]
   },

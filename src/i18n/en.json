@@ -28,6 +28,7 @@
     "search": "Search",
     "help": "Help",
     "optional": "Optional",
+    "only_root_can_perform_this_action": "Only root can perform this action",
     "close": "Close",
     "edit": "Edit",
     "delete": "Delete",
@@ -128,6 +129,7 @@
     "invalid_url": "Enter a valid URL",
     "invalid_uri": "Enter a valid URI",
     "invalid_port": "Invalid port number",
+    "forbidden": "You don't have permission to do this",
     "invalid_port_or_port_range": "Enter a valid port or port range",
     "invalid_uci_name": "Only letters, numbers and underscore (_) are allowed",
     "invalid_alphanumeric_starting_with_letter": "Only letters and numbers are allowed, starting with a letter",
@@ -241,6 +243,7 @@
     "ip_already_used": "IP is already used",
     "start_must_be_greater_then_end": "Start must be greater than end",
     "cannot_delete_rule": "Cannot delete rule",
+    "cannot_hide_admins_warning": "Cannot hide tip",
     "upload_file_migration": "Uploaded file is not a valid migration archive",
     "cannot_migrate": "Can't execute migration",
     "cannot_retrieve_ovpn_tunnels": "Cannot retrieve OpenVPN tunnels",
@@ -631,6 +634,15 @@
     },
     "dashboard": {
       "title": "Dashboard",
+      "default_password_title": "Root is using the default password",
+      "default_password_description": "Anyone who knows the default password can log in as root. Change it from the account settings while logged in as root.",
+      "change_root_password": "Change password",
+      "no_ordinary_admins_title": "No personal administrator accounts",
+      "no_ordinary_admins_description": "Everyone logs in as root, so the logs can't tell who made a change. Create an administrator account for each person and keep root to manage them.",
+      "create_admin_accounts": "Create administrator accounts",
+      "hide_warning": "Don't show again",
+      "hide": "Hide",
+      "hide_admins_warning_description": "Without personal administrator accounts, everyone logs in as root, which has full control of the unit. By dismissing this recommendation, you acknowledge that changes won't be traceable to individual administrators.",
       "system": "System",
       "internet_connection": "Internet connection",
       "hostname": "Hostname",
@@ -757,6 +769,10 @@
     },
     "ssh": {
       "title": "SSH",
+      "read_only_admin": "Only the root user can change SSH settings and keys.",
+      "read_only_controller": "SSH settings and keys can't be changed from the controller. Log in to the unit as root to change them.",
+      "cannot_load_configuration": "Cannot load SSH configuration",
+      "cannot_save_configuration": "Cannot save SSH configuration",
       "ssh_access": {
         "description": "SSH network shell access and integrated SCP server",
         "title": "SSH Access",
@@ -790,7 +806,10 @@
           "duplicate": "Key already exists"
         },
         "key_deleted_notification": "SSH key deleted successfully",
-        "key_added_notification": "SSH key added successfully"
+        "key_added_notification": "SSH key added successfully",
+        "no_keys": "No SSH keys",
+        "cannot_add_key": "Cannot add SSH key",
+        "cannot_delete_key": "Cannot delete SSH key"
       }
     },
     "backup_and_restore": {
@@ -2573,6 +2592,7 @@
       "remove_admin": "Remove from administrator users",
       "set_admin": "Set as administrator user",
       "administrator_table_tooltip": "Administrator user",
+      "admin_badge": "Admin",
       "cannot_delete_database": "Cannot delete database '{name}'",
       "cannot_delete_database_description": "Database '{name}' cannot be deleted because is used by:",
       "openvpn": "OpenVPN Road Warrior",

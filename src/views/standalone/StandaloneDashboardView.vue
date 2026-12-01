@@ -59,7 +59,7 @@ function goTo(path: string) {
       <NeInlineNotification
         v-if="accountInfo.ordinary_admins == 0 && !accountInfo.admins_warning_hidden"
         :description="t('standalone.dashboard.no_ordinary_admins_description')"
-        :primary-button-label="t('standalone.dashboard.go_to_users_database')"
+        :primary-button-label="t('standalone.dashboard.create_admin_accounts')"
         :title="t('standalone.dashboard.no_ordinary_admins_title')"
         :secondary-button-label="t('standalone.dashboard.hide_warning')"
         kind="warning"

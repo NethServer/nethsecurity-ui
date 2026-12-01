@@ -20,7 +20,7 @@ import {
   NeTextInput
 } from '@nethesis/vue-components'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faFloppyDisk, faKey, faPlus, faTrash } from '@fortawesome/free-solid-svg-icons'
+import { faCirclePlus, faFloppyDisk, faKey, faTrash } from '@fortawesome/free-solid-svg-icons'
 import FormLayout from '@/components/standalone/FormLayout.vue'
 import { useAccountInfo } from '@/composables/useAccountInfo.ts'
 import { isManagedByController } from '@/lib/deployment.ts'
@@ -182,12 +182,14 @@ function closeDeleteModal() {
 <template>
   <NeHeading tag="h3" class="mb-7">{{ t('standalone.ssh.title') }}</NeHeading>
   <NeModal
+    :cancel-label="t('common.cancel')"
     :close-aria-label="t('common.close')"
     :primary-button-disabled="isDeleting"
     :primary-button-loading="isDeleting"
     :primary-label="t('standalone.ssh.ssh_keys.delete_key_modal.button')"
     :title="t('standalone.ssh.ssh_keys.delete_key_modal.title')"
     :visible="keyToDelete != undefined"
+    kind="warning"
     primary-button-kind="danger"
     @close="closeDeleteModal()"
     @primary-click="keyToDelete && deleteKey(keyToDelete.key)"
@@ -286,7 +288,7 @@ function closeDeleteModal() {
               <div
                 class="min-w-0 grow rounded border border-gray-200 p-3 text-xs dark:border-gray-700"
               >
-                <p class="mb-1 font-bold">
+                <p class="mb-1 font-medium">
                   {{ key.comment || t('standalone.ssh.ssh_keys.unnamed_key') }}
                 </p>
                 <p class="mb-1">{{ key.type }}</p>
@@ -326,7 +328,7 @@ function closeDeleteModal() {
               type="submit"
             >
               <template #prefix>
-                <FontAwesomeIcon :icon="faPlus" aria-hidden="true" />
+                <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
               </template>
               {{ t('standalone.ssh.ssh_keys.add_key_button') }}
             </NeButton>

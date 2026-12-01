@@ -21,7 +21,7 @@ import { getProductName } from '@/lib/config'
 import { useNotificationsStore } from '@/stores/notifications'
 import { useSystemActionStore } from '@/stores/standalone/systemAction'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faBoxOpen } from '@fortawesome/free-solid-svg-icons'
+import { faBoxOpen, faCircleArrowUp } from '@fortawesome/free-solid-svg-icons'
 import { useAccountInfo } from '@/composables/useAccountInfo'
 import SuperuserOnlyTooltip from '@/components/standalone/SuperuserOnlyTooltip.vue'
 export type PackageUpdate = {
@@ -371,8 +371,8 @@ onMounted(() => {
             :disabled="!accountInfo?.is_superuser"
             @click="showUploadImageDrawer = true"
             ><template #prefix>
-              <font-awesome-icon
-                :icon="['fas', 'circle-arrow-up']"
+              <FontAwesomeIcon
+                :icon="faCircleArrowUp"
                 class="h-4 w-4"
                 aria-hidden="true" /></template
             >{{ t('standalone.update.update_with_image_file') }}</NeButton

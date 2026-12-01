@@ -2712,6 +2712,7 @@
     },
     "live_trace": {
       "title": "Live trace",
+      "beta": "Beta",
       "description": "Trace the traffic of a single client for a limited time. Start a session, ask the user to retry the connection, then check what blocks the traffic.",
       "session": "Session",
       "client_ip": "Client IP address",

@@ -5,7 +5,7 @@
 
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n'
-import { NeHeading } from '@nethesis/vue-components'
+import { NeBadgeV2, NeHeading } from '@nethesis/vue-components'
 import LiveTrace from '@/components/standalone/monitoring/livetrace/LiveTrace.vue'
 
 const { t } = useI18n()
@@ -13,9 +13,12 @@ const { t } = useI18n()
 
 <template>
   <div>
-    <NeHeading tag="h3" class="mb-7">
-      {{ t('standalone.live_trace.title') }}
-    </NeHeading>
+    <div class="mb-7 flex items-center gap-3">
+      <NeHeading tag="h3">
+        {{ t('standalone.live_trace.title') }}
+      </NeHeading>
+      <NeBadgeV2 kind="indigo">{{ t('standalone.live_trace.beta') }}</NeBadgeV2>
+    </div>
     <LiveTrace />
   </div>
 </template>

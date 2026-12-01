@@ -45,10 +45,6 @@ const navigation: Ref<MenuItem[]> = ref([
         to: 'monitoring/real-time-monitoring'
       },
       {
-        name: 'standalone.live_trace.title',
-        to: 'monitoring/live-trace'
-      },
-      {
         name: 'standalone.netify_informatics.title',
         to: 'monitoring/netify-informatics'
       },
@@ -59,6 +55,10 @@ const navigation: Ref<MenuItem[]> = ref([
       {
         name: 'standalone.metrics.title',
         to: 'monitoring/metrics'
+      },
+      {
+        name: 'standalone.live_trace.title',
+        to: 'monitoring/live-trace'
       }
     ]
   },

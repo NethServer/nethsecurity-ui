@@ -3187,6 +3187,7 @@
     },
     "live_trace": {
       "title": "Live trace",
+      "beta": "Beta",
       "description": "Traccia il traffico di un singolo client per un tempo limitato. Avvia una sessione, chiedi all'utente di riprovare la connessione, poi verifica cosa blocca il traffico.",
       "session": "Sessione",
       "client_ip": "Indirizzo IP del client",

@@ -1,5 +1,35 @@
 # Changelog
 
+## [2.31.0](https://github.com/NethServer/nethsecurity-ui/compare/2.30.0...2.31.0) (2026-12-01)
+
+
+### Features
+
+* added more features to the log view ([ee5000a](https://github.com/NethServer/nethsecurity-ui/commit/ee5000af57f6cc665bbe0c8a605bcb61b6c3e140))
+* added new log view ([c85647a](https://github.com/NethServer/nethsecurity-ui/commit/c85647a4f625bb625cc93143eae014ba283ebb2c))
+* adjusted time picker for logs, metrics will need it too ([9cce63b](https://github.com/NethServer/nethsecurity-ui/commit/9cce63ba9fc3bd86006f4892cf8ac6184c5cc2b8))
+* **dpi:** enhance DPI rules with source objects support and UI updates ([#856](https://github.com/NethServer/nethsecurity-ui/issues/856)) ([e924002](https://github.com/NethServer/nethsecurity-ui/commit/e924002724e6d99cdc3ce573b533fdec58e13a0d))
+* **monitoring:** add live trace page ([#854](https://github.com/NethServer/nethsecurity-ui/issues/854)) ([c590163](https://github.com/NethServer/nethsecurity-ui/commit/c59016310d4308b5c22bf1b113f9b03f99afb206))
+* **openvpn:** added DCO toggle ([#862](https://github.com/NethServer/nethsecurity-ui/issues/862)) ([02eae95](https://github.com/NethServer/nethsecurity-ui/commit/02eae950b7ddd4620681c77e83ed78d17dba2d2b))
+* superuser management ([#838](https://github.com/NethServer/nethsecurity-ui/issues/838)) ([359c20b](https://github.com/NethServer/nethsecurity-ui/commit/359c20b3a58b6114edfa342c929941828c382b6d))
+* **threat_shield:** add Blocklist bans tab ([0b1345a](https://github.com/NethServer/nethsecurity-ui/commit/0b1345a97d0ac6974e13cbc651d63b91407202be))
+* **threat_shield:** custom allow and block lists ([d5846ca](https://github.com/NethServer/nethsecurity-ui/commit/d5846ca7c7fac4d390bdc1e64b883b74b2282551))
+* **threat_shield:** fail2ban jails settings ([#850](https://github.com/NethServer/nethsecurity-ui/issues/850)) ([7831d4b](https://github.com/NethServer/nethsecurity-ui/commit/7831d4bbf2646058f8f321861b76fd336cb51bcb))
+
+
+### Bug Fixes
+
+* few adjustments to log style, brush bug resolved ([58b4dfa](https://github.com/NethServer/nethsecurity-ui/commit/58b4dfa54a736a91d5e45752538719e557f19164))
+* **logs:** adjusted colors in the day separator ([7ca33be](https://github.com/NethServer/nethsecurity-ui/commit/7ca33be160fe84b4c3aaa3128fb73d0bc32f2904))
+* **setup_wizard:** update SSH root login and web interface settings ([#863](https://github.com/NethServer/nethsecurity-ui/issues/863)) ([4b203c9](https://github.com/NethServer/nethsecurity-ui/commit/4b203c96cdd259254419447fe7bdb26015a5e88b))
+* **threat_shield:** label outbound lists Outgoing ([e7402ba](https://github.com/NethServer/nethsecurity-ui/commit/e7402ba614f67ade758920fcd3d06808fa3df7a9))
+* **threat_shield:** name DNS lists Blocklist feeds ([a651253](https://github.com/NethServer/nethsecurity-ui/commit/a651253219be67a1738f80e57cedb47bbcdeebc5))
+
+
+### Performance Improvements
+
+* virtualized table elements ([dc1ba86](https://github.com/NethServer/nethsecurity-ui/commit/dc1ba86ef26ce629eb45c9cf24c6b5bdd249ebcf))
+
 ## [2.30.0](https://github.com/NethServer/nethsecurity-ui/compare/2.29.1...2.30.0) (2026-11-19)
 
 

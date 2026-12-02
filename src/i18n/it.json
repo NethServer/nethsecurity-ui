@@ -88,7 +88,11 @@
     "time_range": "Intervallo di tempo",
     "absolute_time_range": "Intervallo di tempo assoluto",
     "quick_ranges": "Intervalli rapidi",
-    "updating": "Aggiornamento…"
+    "updating": "Aggiornamento…",
+    "from": "Da",
+    "to": "A",
+    "apply_time_range": "Applica intervallo",
+    "invalid_time_range": "La fine deve essere successiva all'inizio"
   },
   "error": {
     "generic_error": "Qualcosa è andato storto",
@@ -3588,6 +3592,28 @@
     "clear_search_label": "Pulisci",
     "select_all": "Seleziona tutto",
     "clear_all": "Azzera tutto"
+  },
+  "ne_date_picker": {
+    "choose_date": "Scegli data",
+    "choose_time": "Scegli ora",
+    "select": "Seleziona",
+    "unavailable_date": "Questa data non è disponibile",
+    "unavailable_time": "Questo orario non è disponibile",
+    "previous_month": "Mese precedente",
+    "next_month": "Mese successivo",
+    "previous_year": "Anno precedente",
+    "next_year": "Anno successivo",
+    "previous_years": "Anni precedenti",
+    "next_years": "Anni successivi",
+    "choose_month": "Scegli mese",
+    "choose_year": "Scegli anno",
+    "hours": "Ore",
+    "minutes": "Minuti",
+    "day_period": "AM/PM",
+    "increase_hours": "Aumenta ore",
+    "decrease_hours": "Diminuisci ore",
+    "increase_minutes": "Aumenta minuti",
+    "decrease_minutes": "Diminuisci minuti"
   },
   "sort": {
     "sort_by": "Ordina per",

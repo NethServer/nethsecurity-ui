@@ -88,7 +88,11 @@
     "time_range": "Time range",
     "absolute_time_range": "Absolute time range",
     "quick_ranges": "Quick ranges",
-    "updating": "Updating…"
+    "updating": "Updating…",
+    "from": "From",
+    "to": "To",
+    "apply_time_range": "Apply time range",
+    "invalid_time_range": "The end must come after the start"
   },
   "error": {
     "generic_error": "Something went wrong",
@@ -540,6 +544,28 @@
     "clear_search_label": "Clear",
     "select_all": "Select all",
     "clear_all": "Clear all"
+  },
+  "ne_date_picker": {
+    "choose_date": "Choose date",
+    "choose_time": "Choose time",
+    "select": "Select",
+    "unavailable_date": "This date is not available",
+    "unavailable_time": "This time is not available",
+    "previous_month": "Previous month",
+    "next_month": "Next month",
+    "previous_year": "Previous year",
+    "next_year": "Next year",
+    "previous_years": "Previous years",
+    "next_years": "Next years",
+    "choose_month": "Choose month",
+    "choose_year": "Choose year",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "day_period": "AM/PM",
+    "increase_hours": "Increase hours",
+    "decrease_hours": "Decrease hours",
+    "increase_minutes": "Increase minutes",
+    "decrease_minutes": "Decrease minutes"
   },
   "login": {
     "welcome_title_standalone": "Welcome",

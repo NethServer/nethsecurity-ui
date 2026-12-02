@@ -1,4 +1,4 @@
-FROM node:22.23.0 as base
+FROM node:22.23.2 as base
 WORKDIR /app
 
 FROM base as dev

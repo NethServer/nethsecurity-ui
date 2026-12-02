@@ -17,7 +17,7 @@ import {
 import type { StaticLease } from './StaticLeases.vue'
 import type { DynamicLease } from './DynamicLeases.vue'
 import { ref } from 'vue'
-import { faCirclePlus, faTrash } from '@fortawesome/free-solid-svg-icons'
+import { faCirclePlus, faPenToSquare, faTrash } from '@fortawesome/free-solid-svg-icons'
 import type { SortEvent } from '@nethesis/vue-components'
 import { ipv4ToInt } from '@/lib/ipUtils.ts'
 
@@ -159,11 +159,7 @@ const onSort = (payload: SortEvent) => {
           <div class="align-center -ml-2.5 flex gap-2 xl:ml-0 xl:justify-end">
             <NeButton v-if="!showDynamicLeases" kind="tertiary" @click="emit('lease-edit', item)">
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'pen-to-square']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faPenToSquare" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('common.edit') }}
             </NeButton>

@@ -14,6 +14,7 @@ import NotificationDrawer from '../NotificationDrawer.vue'
 import ToastNotificationsArea from '../ToastNotificationsArea.vue'
 import router from '@/router'
 import ControllerShellLogo from './ControllerShellLogo.vue'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 
@@ -73,7 +74,7 @@ const sidebarOpen = ref(false)
                     <button type="button" class="-m-2.5 p-2.5" @click="sidebarOpen = false">
                       <span class="sr-only">{{ t('common.shell.close_sidebar') }}</span>
                       <font-awesome-icon
-                        :icon="['fas', 'xmark']"
+                        :icon="faXmark"
                         class="h-6 w-6 text-white"
                         aria-hidden="true"
                       />

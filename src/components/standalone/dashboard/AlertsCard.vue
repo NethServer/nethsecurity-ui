@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { getStandaloneRoutePrefix } from '@/lib/router'
 import { useAlerts } from '@/composables/useAlerts'
-import { faCheck } from '@fortawesome/free-solid-svg-icons'
+import { faCheck, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { NeBadgeV2, NeCard, NeLink, NeSkeleton } from '@nethesis/vue-components'
 import { computed } from 'vue'
@@ -23,7 +23,7 @@ function goToAlerts() {
 </script>
 
 <template>
-  <NeCard :icon="['fas', 'triangle-exclamation']">
+  <NeCard :icon="faTriangleExclamation">
     <template #title>
       <NeLink @click="goToAlerts">
         {{ t('standalone.metrics.tabs.alerts') }}

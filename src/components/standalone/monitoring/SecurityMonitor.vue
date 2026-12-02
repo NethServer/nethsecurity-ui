@@ -46,6 +46,7 @@ import BasicPieChart from '../../charts/BasicPieChart.vue'
 import BlockedIpsByHourChart from './security/BlockedIpsByHourChart.vue'
 import { useRouter } from 'vue-router'
 import { getStandaloneRoutePrefix } from '@/lib/router'
+import { faArrowRight, faChartLine, faShield } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 const themeStore = useThemeStore()
@@ -341,7 +342,7 @@ async function getAttackReport() {
         <NeEmptyState
           :title="t('standalone.threat_shield.threat_shield_disabled')"
           :description="t('standalone.real_time_monitor.threat_shield_disabled_message')"
-          :icon="['fas', 'shield']"
+          :icon="faShield"
           class="col-span-full"
         >
           <NeButton
@@ -353,11 +354,7 @@ async function getAttackReport() {
             "
           >
             <template #prefix>
-              <font-awesome-icon
-                :icon="['fas', 'arrow-right']"
-                class="h-4 w-4"
-                aria-hidden="true"
-              />
+              <font-awesome-icon :icon="faArrowRight" class="h-4 w-4" aria-hidden="true" />
             </template>
             {{ t('standalone.threat_shield.go_to_settings') }}
           </NeButton>
@@ -409,7 +406,7 @@ async function getAttackReport() {
           <NeEmptyState
             v-if="!malwareByDirectionChartDatasets[0]?.data.length"
             :title="t('common.no_data_available')"
-            :icon="['fas', 'chart-line']"
+            :icon="faChartLine"
             class="bg-white dark:bg-gray-950"
           />
           <BasicPieChart
@@ -432,7 +429,7 @@ async function getAttackReport() {
           <NeEmptyState
             v-if="!malwareByCategoryChartDatasets[0]?.data.length"
             :title="t('common.no_data_available')"
-            :icon="['fas', 'chart-line']"
+            :icon="faChartLine"
             class="bg-white dark:bg-gray-950"
           />
           <BasicPieChart
@@ -489,7 +486,7 @@ async function getAttackReport() {
           <NeEmptyState
             v-if="!mostBlockedIpsChartDatasets[0]?.data.length"
             :title="t('common.no_data_available')"
-            :icon="['fas', 'chart-line']"
+            :icon="faChartLine"
             class="bg-white dark:bg-gray-950"
           />
           <BasicPieChart

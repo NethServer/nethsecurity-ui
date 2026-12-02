@@ -26,6 +26,7 @@ import { useLatencyAndQualityReport } from '@/composables/useLatencyAndQualityRe
 import TimeLineChart from '@/components/charts/TimeLineChart.vue'
 import { useRouter } from 'vue-router'
 import { getStandaloneRoutePrefix } from '@/lib/router'
+import { faArrowRight, faChartLine, faNetworkWired } from '@fortawesome/free-solid-svg-icons'
 
 export type Wan = {
   iface: string
@@ -321,7 +322,7 @@ async function getMwanPolicies() {
         >
           <NeEmptyState
             :title="t('standalone.real_time_monitor.no_events_message')"
-            :icon="['fas', 'network-wired']"
+            :icon="faNetworkWired"
             class="bg-white dark:bg-gray-950"
           />
         </NeCard>
@@ -355,7 +356,7 @@ async function getMwanPolicies() {
         >
           <NeEmptyState
             :title="t('standalone.real_time_monitor.no_hosts_configured_for_monitoring')"
-            :icon="['fas', 'chart-line']"
+            :icon="faChartLine"
             class="bg-white dark:bg-gray-950"
           >
             <NeButton
@@ -367,11 +368,7 @@ async function getMwanPolicies() {
               "
             >
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'arrow-right']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faArrowRight" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('common.go_to_page', { page: t('standalone.ping_latency_monitor.title') }) }}
             </NeButton>

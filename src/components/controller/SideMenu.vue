@@ -9,11 +9,24 @@ import { useLoginStore } from '@/stores/controller/controllerLogin'
 import { ref, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+import {
+  faGear as fasGear,
+  faServer as fasServer,
+  faUserGroup as fasUserGroup
+} from '@fortawesome/free-solid-svg-icons'
+import { faUnitGroups as fasUnitGroups } from '@nethesis/nethesis-solid-svg-icons'
+import {
+  faGear as falGear,
+  faServer as falServer,
+  faUnitGroups as falUnitGroups,
+  faUserGroup as falUserGroup
+} from '@nethesis/nethesis-light-svg-icons'
 
 interface MenuItem {
   name: string
   to: string
-  icon?: string
+  icon?: { active: IconDefinition; inactive: IconDefinition }
   children?: MenuItem[]
 }
 
@@ -25,14 +38,14 @@ const navigation: Ref<MenuItem[]> = ref([
   {
     name: 'controller.units.title',
     to: 'units',
-    icon: 'server'
+    icon: { active: fasServer, inactive: falServer }
   },
   ...(controllerLogin.isAdmin
     ? [
         {
           name: 'controller.unit_groups.title',
           to: 'unit-groups',
-          icon: 'unit-groups'
+          icon: { active: fasUnitGroups, inactive: falUnitGroups }
         }
       ]
     : []),
@@ -41,14 +54,14 @@ const navigation: Ref<MenuItem[]> = ref([
         {
           name: 'controller.users.title',
           to: 'users',
-          icon: 'user-group'
+          icon: { active: fasUserGroup, inactive: falUserGroup }
         }
       ]
     : []),
   {
     name: 'controller.account_settings.title',
     to: 'account',
-    icon: 'gear'
+    icon: { active: fasGear, inactive: falGear }
   }
 ])
 
@@ -69,7 +82,7 @@ function isCurrentRoute(itemPath: string) {
       ]"
     >
       <font-awesome-icon
-        :icon="[isCurrentRoute(item.to) ? 'fas' : 'fal', item.icon]"
+        :icon="isCurrentRoute(item.to) ? item.icon?.active : item.icon?.inactive"
         class="h-6 w-8 shrink-0"
         aria-hidden="true"
       />

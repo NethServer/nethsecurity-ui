@@ -24,7 +24,7 @@ import {
 } from '@nethesis/vue-components'
 import type { Certificate } from '@/views/standalone/system/CertificatesView.vue'
 import { ref } from 'vue'
-import { faCircleCheck, faTrash } from '@fortawesome/free-solid-svg-icons'
+import { faCircleCheck, faTrash, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons'
 import type { SortEvent } from '@nethesis/vue-components'
 
 const { t } = useI18n()
@@ -254,10 +254,7 @@ const onSort = (payload: SortEvent) => {
             <!-- certificate expired warning -->
             <NeTooltip v-if="isCertificateExpired(item)" interactive>
               <template #trigger>
-                <font-awesome-icon
-                  :icon="['fas', 'triangle-exclamation']"
-                  class="h-4 w-4 text-amber-500"
-                />
+                <font-awesome-icon :icon="faTriangleExclamation" class="h-4 w-4 text-amber-500" />
               </template>
               <template #content>
                 <p class="text-center">{{ t('standalone.certificates.certificate_expired') }}</p>

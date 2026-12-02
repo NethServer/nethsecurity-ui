@@ -1,16 +1,6 @@
 //  Copyright (C) 2024 Nethesis S.r.l.
 //  SPDX-License-Identifier: GPL-3.0-or-later
 
-import {
-  faDesktop,
-  faNetworkWired,
-  faArrowsLeftRightToLine,
-  faAddressCard,
-  faBoxArchive,
-  faGlobe,
-  faCircleQuestion
-} from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ubusCall } from '@/lib/standalone/ubus'
@@ -37,14 +27,6 @@ export function useDomainSets() {
   const loadingListDomainSets = ref(false)
   const errorListDomainSets = ref('')
   const errorListDomainSetsDetails = ref('')
-
-  library.add(faDesktop)
-  library.add(faNetworkWired)
-  library.add(faArrowsLeftRightToLine)
-  library.add(faAddressCard)
-  library.add(faBoxArchive)
-  library.add(faGlobe)
-  library.add(faCircleQuestion)
 
   async function listDomainSets() {
     loadingListDomainSets.value = true

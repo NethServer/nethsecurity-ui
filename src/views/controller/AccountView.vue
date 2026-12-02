@@ -21,6 +21,7 @@ import DeleteSSHKeyModal from '@/components/controller/account_settings/DeleteSS
 import { useNotificationsStore } from '@/stores/notifications'
 import ChangeLangCombobox from '@/components/ChangeLangCombobox.vue'
 import TwoFactorAuth from '@/components/controller/account_settings/TwoFactorAuth.vue'
+import { faCircleCheck, faTrash } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 
@@ -71,7 +72,7 @@ onMounted(() => {
       <template v-else-if="accountsStore.sshKeys.key && accountsStore.sshKeys.key_pub">
         <div class="mb-4 flex flex-row items-center gap-x-2">
           <font-awesome-icon
-            :icon="['fas', 'circle-check']"
+            :icon="faCircleCheck"
             class="h-4 w-4 text-green-600 dark:text-green-400"
             aria-hidden="true"
           /><span>{{ t('controller.account_settings.passphrase_enabled') }}</span>
@@ -84,11 +85,7 @@ onMounted(() => {
         />
         <NeButton kind="tertiary" class="-mx-2" @click="showRemoveKeyModal = true">
           <template #prefix>
-            <font-awesome-icon
-              :icon="['fas', 'trash']"
-              class="h-4 w-4"
-              aria-hidden="true"
-            /> </template
+            <font-awesome-icon :icon="faTrash" class="h-4 w-4" aria-hidden="true" /> </template
           >{{ t('controller.account_settings.remove_key') }}</NeButton
         ></template
       >

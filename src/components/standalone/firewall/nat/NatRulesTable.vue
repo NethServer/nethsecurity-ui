@@ -21,7 +21,7 @@ import {
 import { type PropType, ref } from 'vue'
 import { type NatRule } from '@/stores/standalone/firewall'
 import { getZoneColorClasses } from '@/lib/standalone/network'
-import { faTrash } from '@fortawesome/free-solid-svg-icons'
+import { faPenToSquare, faTrash } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps({
   rules: {
@@ -111,11 +111,7 @@ function getDropdownItems(rule: NatRule) {
             <div class="align-center -ml-2.5 flex items-center gap-2 xl:ml-0 xl:justify-end">
               <NeButton kind="tertiary" size="lg" @click="emit('editRule', item)">
                 <template #prefix>
-                  <font-awesome-icon
-                    :icon="['fas', 'pen-to-square']"
-                    class="h-4 w-4"
-                    aria-hidden="true"
-                  />
+                  <font-awesome-icon :icon="faPenToSquare" class="h-4 w-4" aria-hidden="true" />
                 </template>
                 {{ t('common.edit') }}
               </NeButton>

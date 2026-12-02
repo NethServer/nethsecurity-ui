@@ -16,6 +16,7 @@ import UsersDatabaseManager from '@/components/standalone/users_database/UsersDa
 import { useUciPendingChangesStore } from '@/stores/standalone/uciPendingChanges'
 import CreateOrEditDatabaseDrawer from '@/components/standalone/users_database/CreateOrEditDatabaseDrawer.vue'
 import { useNotificationsStore } from '@/stores/notifications'
+import { faCirclePlus } from '@fortawesome/free-solid-svg-icons'
 
 export type UserDatabase = {
   name: string
@@ -80,11 +81,7 @@ onMounted(() => {
     <!-- add remote database button -->
     <NeButton kind="secondary" @click="showCreateDrawer = true"
       ><template #prefix>
-        <font-awesome-icon
-          :icon="['fas', 'circle-plus']"
-          class="h-4 w-4"
-          aria-hidden="true"
-        /> </template
+        <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" /> </template
       >{{ t('standalone.users_database.add_remote_database') }}</NeButton
     >
   </div>

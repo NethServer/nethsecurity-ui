@@ -24,6 +24,7 @@ import DownloadTunnelModal from './DownloadTunnelModal.vue'
 import ImportConfigurationDrawer from './ImportConfigurationDrawer.vue'
 import { ubusCall } from '@/lib/standalone/ubus'
 import { getProductName } from '@/lib/config'
+import { faCircleArrowUp, faCirclePlus, faGlobe } from '@fortawesome/free-solid-svg-icons'
 
 export type ServerTunnel = {
   /* always available */
@@ -220,11 +221,7 @@ onUnmounted(() => {
         <div v-if="!manageClientTunnels" class="shrink-0">
           <NeButton kind="primary" @click="openCreateEditDrawer(null)">
             <template #prefix>
-              <font-awesome-icon
-                :icon="['fas', 'circle-plus']"
-                class="h-4 w-4"
-                aria-hidden="true"
-              />
+              <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" />
             </template>
             {{ t('standalone.openvpn_tunnel.add_server_tunnel') }}
           </NeButton>
@@ -235,21 +232,13 @@ onUnmounted(() => {
         >
           <NeButton kind="tertiary" @click="openCreateEditDrawer(null)">
             <template #prefix>
-              <font-awesome-icon
-                :icon="['fas', 'circle-plus']"
-                class="h-4 w-4"
-                aria-hidden="true"
-              />
+              <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" />
             </template>
             {{ t('standalone.openvpn_tunnel.add_client_tunnel') }}
           </NeButton>
           <NeButton kind="primary" @click="openImportConfigurationDrawer">
             <template #prefix>
-              <font-awesome-icon
-                :icon="['fas', 'circle-arrow-up']"
-                class="h-4 w-4"
-                aria-hidden="true"
-              />
+              <font-awesome-icon :icon="faCircleArrowUp" class="h-4 w-4" aria-hidden="true" />
             </template>
             {{ t('standalone.openvpn_tunnel.import_configuration') }}
           </NeButton>
@@ -275,34 +264,22 @@ onUnmounted(() => {
             ? t('standalone.openvpn_tunnel.no_client_tunnel_found')
             : t('standalone.openvpn_tunnel.no_server_tunnel_found')
         "
-        :icon="['fas', 'globe']"
+        :icon="faGlobe"
         ><NeButton v-if="!manageClientTunnels" kind="primary" @click="openCreateEditDrawer(null)"
           ><template #prefix>
-            <font-awesome-icon
-              :icon="['fas', 'circle-plus']"
-              class="h-4 w-4"
-              aria-hidden="true"
-            /> </template
+            <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" /> </template
           >{{ t('standalone.openvpn_tunnel.add_server_tunnel') }}</NeButton
         ><template v-else
           ><div class="flex flex-col gap-y-2">
             <NeButton kind="primary" @click="openImportConfigurationDrawer">
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'circle-arrow-up']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faCircleArrowUp" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('standalone.openvpn_tunnel.import_configuration') }}
             </NeButton>
             <NeButton kind="tertiary" @click="openCreateEditDrawer(null)">
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'circle-plus']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('standalone.openvpn_tunnel.add_client_tunnel') }}
             </NeButton>

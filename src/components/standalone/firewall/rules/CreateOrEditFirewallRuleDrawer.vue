@@ -40,6 +40,7 @@ import {
 } from '@/lib/validation'
 import NeMultiTextInput from '../../NeMultiTextInput.vue'
 import { useObjects, type ObjectReference } from '@/composables/useObjects'
+import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps({
   ruleType: {
@@ -1141,7 +1142,7 @@ async function saveRule() {
         >
           <template #suffix>
             <font-awesome-icon
-              :icon="['fas', isExpandedAdvancedSettings ? 'chevron-up' : 'chevron-down']"
+              :icon="isExpandedAdvancedSettings ? faChevronUp : faChevronDown"
               class="h-3 w-3"
               aria-hidden="true"
             />

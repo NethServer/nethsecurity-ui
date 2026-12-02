@@ -15,6 +15,7 @@ import { ubusCall } from '@/lib/standalone/ubus'
 import TunnelTable from '@/components/standalone/ipsec_tunnel/TunnelTable.vue'
 import DeleteTunnelModal from '@/components/standalone/ipsec_tunnel/DeleteTunnelModal.vue'
 import CreateOrEditTunnelDrawer from '@/components/standalone/ipsec_tunnel/CreateOrEditTunnelDrawer.vue'
+import { faArrowRotateLeft, faCirclePlus, faGlobe } from '@fortawesome/free-solid-svg-icons'
 
 export type IpsecTunnelChild = {
   name: string
@@ -170,21 +171,13 @@ onUnmounted(() => {
           <div class="flex shrink-0 flex-col gap-x-0 gap-y-2 sm:flex-row sm:gap-x-2 sm:gap-y-0">
             <NeButton kind="tertiary" @click="openRestartModal">
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'arrow-rotate-left']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faArrowRotateLeft" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('standalone.ipsec_tunnel.restart') }}
             </NeButton>
             <NeButton kind="primary" @click="openCreateEditDrawer(null)">
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'circle-plus']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('standalone.ipsec_tunnel.add_ipsec_tunnel') }}
             </NeButton>
@@ -205,11 +198,11 @@ onUnmounted(() => {
         <NeEmptyState
           v-if="tunnels.length == 0"
           :title="t('standalone.ipsec_tunnel.no_tunnel_found')"
-          :icon="['fas', 'globe']"
+          :icon="faGlobe"
           ><NeButton kind="primary" @click="openCreateEditDrawer(null)"
             ><template #prefix>
               <font-awesome-icon
-                :icon="['fas', 'circle-plus']"
+                :icon="faCirclePlus"
                 class="h-4 w-4"
                 aria-hidden="true"
               /> </template

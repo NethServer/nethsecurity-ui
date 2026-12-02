@@ -40,8 +40,9 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
   faArrowsRotate,
   faArrowUpRightFromSquare,
-  faCalendarXmark,
+  faAward,
   faCircleArrowUp,
+  faCircleCheck,
   faCircleXmark,
   faClock,
   faCloudArrowUp,
@@ -50,9 +51,9 @@ import {
   faSync,
   faTerminal,
   faTrash,
+  faUsers,
   faWarning
 } from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
 
 const props = defineProps({
   filteredUnits: {
@@ -62,8 +63,6 @@ const props = defineProps({
 })
 
 // TODO: when dropdown nicely implements icons, remove this with correct imports directly in the component
-library.add(faCloudArrowUp)
-library.add(faCalendarXmark)
 
 const emit = defineEmits<{
   reloadData: []
@@ -352,10 +351,7 @@ function showRemoveUnitModal(unit: Unit) {
                   <NeTooltip interactive>
                     <template #trigger>
                       <font-awesome-icon
-                        :icon="[
-                          'fas',
-                          item.info.subscription_type === 'enterprise' ? 'award' : 'users'
-                        ]"
+                        :icon="item.info.subscription_type === 'enterprise' ? faAward : faUsers"
                         class="h-4 w-4"
                         aria-hidden="true"
                       />
@@ -471,7 +467,7 @@ function showRemoveUnitModal(unit: Unit) {
               <template v-if="item.connected">
                 <!-- connected unit -->
                 <font-awesome-icon
-                  :icon="['fas', 'circle-check']"
+                  :icon="faCircleCheck"
                   class="h-4 w-4 text-green-700 dark:text-green-500"
                   aria-hidden="true"
                 />
@@ -479,20 +475,12 @@ function showRemoveUnitModal(unit: Unit) {
               </template>
               <template v-else-if="item.registered">
                 <!-- registered unit, but not connected -->
-                <font-awesome-icon
-                  :icon="['fas', 'circle-xmark']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faCircleXmark" class="h-4 w-4" aria-hidden="true" />
                 <span>{{ t('controller.units.not_connected') }}</span>
               </template>
               <template v-else>
                 <!-- unit not registered yet -->
-                <font-awesome-icon
-                  :icon="['fas', 'circle-xmark']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faCircleXmark" class="h-4 w-4" aria-hidden="true" />
                 <span>{{ t('controller.units.not_registered_yet') }}</span>
               </template>
             </div>
@@ -589,7 +577,7 @@ function showRemoveUnitModal(unit: Unit) {
                 >
                   <template #prefix>
                     <font-awesome-icon
-                      :icon="['fas', 'arrow-up-right-from-square']"
+                      :icon="faArrowUpRightFromSquare"
                       class="h-4 w-4"
                       aria-hidden="true"
                     />
@@ -607,7 +595,7 @@ function showRemoveUnitModal(unit: Unit) {
                     <NeButton kind="tertiary" @click="openUnit(item)">
                       <template #prefix>
                         <font-awesome-icon
-                          :icon="['fas', 'arrow-up-right-from-square']"
+                          :icon="faArrowUpRightFromSquare"
                           class="h-3.5 w-3.5"
                           aria-hidden="true"
                         />

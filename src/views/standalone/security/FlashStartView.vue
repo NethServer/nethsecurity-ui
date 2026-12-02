@@ -19,6 +19,7 @@ import { useRouter } from 'vue-router'
 import { getStandaloneRoutePrefix } from '@/lib/router'
 import { useThreatShieldStore } from '@/stores/standalone/threatShield'
 import { useSubscriptionStore } from '@/stores/standalone/subscription.ts'
+import { faArrowRight, faShield } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 const tsStore = useThreatShieldStore()
@@ -61,7 +62,7 @@ watch(
             product: getProductName()
           })
         "
-        :icon="['fas', 'shield']"
+        :icon="faShield"
         class="pb-8"
         ><NeButton
           kind="primary"
@@ -71,11 +72,7 @@ watch(
             }
           "
           ><template #prefix>
-            <font-awesome-icon
-              :icon="['fas', 'arrow-right']"
-              class="h-4 w-4"
-              aria-hidden="true"
-            /> </template
+            <font-awesome-icon :icon="faArrowRight" class="h-4 w-4" aria-hidden="true" /> </template
           >{{ t('common.go_to_page', { page: t('standalone.subscription.title') }) }}</NeButton
         ></NeEmptyState
       >
@@ -84,7 +81,7 @@ watch(
         v-else-if="tsStore.dnsSettings?.enabled"
         :title="t('standalone.flashstart.flashstart_disabled')"
         :description="t('standalone.flashstart.flashstart_disabled_threat_shield_enabled')"
-        :icon="['fas', 'shield']"
+        :icon="faShield"
         class="pb-8"
       >
         <NeButton
@@ -96,7 +93,7 @@ watch(
           "
         >
           <template #prefix>
-            <font-awesome-icon :icon="['fas', 'arrow-right']" class="h-4 w-4" aria-hidden="true" />
+            <font-awesome-icon :icon="faArrowRight" class="h-4 w-4" aria-hidden="true" />
           </template>
           {{ t('common.go_to_page', { page: t('standalone.threat_shield_dns.title') }) }}
         </NeButton>

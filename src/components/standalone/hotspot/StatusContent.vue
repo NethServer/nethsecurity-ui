@@ -16,7 +16,13 @@ import {
   formatDurationLoc,
   getAxiosErrorMessage
 } from '@nethesis/vue-components'
-import { faCircleCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons'
+import {
+  faArrowRight,
+  faCheck,
+  faCircleCheck,
+  faCircleInfo,
+  faCircleXmark
+} from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { ubusCall } from '@/lib/standalone/ubus'
 import NeTable from '@/components/standalone/NeTable.vue'
@@ -81,7 +87,7 @@ async function loadListSessions() {
       >
         <NeButton kind="primary" size="lg" @click="emit('goToSetting')">
           <template #prefix>
-            <FontAwesomeIcon :icon="['fas', 'fa-arrow-right']" aria-hidden="true" />
+            <FontAwesomeIcon :icon="faArrowRight" aria-hidden="true" />
           </template>
           {{ t('standalone.hotspot.status.no_hotspot_configuration_found_button') }}
         </NeButton>
@@ -90,7 +96,7 @@ async function loadListSessions() {
       <template v-else>
         <div class="mb-6 flex flex-row justify-end">
           <NeBadge
-            :icon="['fas', 'check']"
+            :icon="faCheck"
             :text="t('standalone.hotspot.status.hotspot_configured')"
             kind="success"
           />
@@ -99,7 +105,7 @@ async function loadListSessions() {
           v-if="!hotspotSession.length"
           :title="t('standalone.hotspot.status.empty_sessions')"
           :description="t('standalone.hotspot.status.empty_sessions_description')"
-          :icon="['fas', 'circle-info']"
+          :icon="faCircleInfo"
         />
         <div v-if="hotspotSession.length > 0">
           <NeTable

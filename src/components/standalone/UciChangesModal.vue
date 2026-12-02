@@ -9,6 +9,7 @@ import { NeExpandable, NeInlineNotification, getAxiosErrorMessage } from '@nethe
 import { NeModal } from '@nethesis/vue-components'
 import { ref, watch, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { faCircleMinus, faCirclePlus } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps({
   visible: {
@@ -99,9 +100,9 @@ function getChangeIcon(change: any) {
     case 'reorder':
     case 'list-add':
     case 'rename':
-      return 'circle-plus'
+      return faCirclePlus
     default:
-      return 'circle-minus'
+      return faCircleMinus
   }
 }
 
@@ -183,7 +184,7 @@ async function revertChanges() {
             class="flex items-center border-b border-gray-300 px-2 py-1.5 dark:border-gray-500"
           >
             <font-awesome-icon
-              :icon="['fas', getChangeIcon(change)]"
+              :icon="getChangeIcon(change)"
               :class="`mr-2 h-5 w-5 ${getChangeColor(change)}`"
               aria-hidden="true"
             />

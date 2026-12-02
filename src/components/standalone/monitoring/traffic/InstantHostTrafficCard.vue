@@ -21,7 +21,7 @@ import {
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { type TopHost } from '@/composables/useTopTalkers'
-import { faSearch } from '@fortawesome/free-solid-svg-icons'
+import { faSearch, faTable } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { refDebounced } from '@vueuse/core'
 
@@ -73,7 +73,7 @@ function formatTraffic(value: number) {
           <NeTableCell colspan="9">
             <NeEmptyState
               :title="t('common.no_data_available')"
-              :icon="['fas', 'table']"
+              :icon="faTable"
               class="bg-white dark:bg-gray-950"
             />
           </NeTableCell>

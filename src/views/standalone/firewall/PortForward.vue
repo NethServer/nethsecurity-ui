@@ -22,6 +22,7 @@ import CreateOrEditPortForwardDrawer from '@/components/standalone/firewall/Crea
 import { computed } from 'vue'
 import { type ObjectReference } from '@/composables/useObjects'
 import DeleteModal from '@/components/DeleteModal.vue'
+import { faCircleInfo, faCirclePlus } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 
@@ -258,7 +259,7 @@ onMounted(() => {
           @click="openCreateEditDrawer(null)"
         >
           <template #prefix>
-            <font-awesome-icon :icon="['fas', 'circle-plus']" class="h-4 w-4" aria-hidden="true" />
+            <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" />
           </template>
           {{ t('standalone.port_forward.add_port_forward') }}
         </NeButton>
@@ -288,14 +289,10 @@ onMounted(() => {
       <NeEmptyState
         v-if="Object.keys(portForwards).length == 0"
         :title="t('standalone.port_forward.no_port_forward_found')"
-        :icon="['fas', 'circle-info']"
+        :icon="faCircleInfo"
         ><NeButton kind="primary" @click="openCreateEditDrawer(null)"
           ><template #prefix>
-            <font-awesome-icon
-              :icon="['fas', 'circle-plus']"
-              class="h-4 w-4"
-              aria-hidden="true"
-            /> </template
+            <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" /> </template
           >{{ t('standalone.port_forward.add_port_forward') }}</NeButton
         ></NeEmptyState
       >
@@ -303,7 +300,7 @@ onMounted(() => {
         v-else-if="Object.keys(filteredPortForwards).length == 0"
         :title="t('standalone.port_forward.no_port_forward_found')"
         :description="t('standalone.port_forward.filter_change_suggestion')"
-        :icon="['fas', 'circle-info']"
+        :icon="faCircleInfo"
       />
       <PortForwardTable
         v-for="(portForward, key) in filteredPortForwards"

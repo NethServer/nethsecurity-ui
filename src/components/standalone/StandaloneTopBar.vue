@@ -20,9 +20,13 @@ import UciChangesModal from './UciChangesModal.vue'
 import {
   faArrowLeft,
   faAward,
+  faBars,
   faBell,
+  faChevronDown,
+  faCircleQuestion,
   faCircleUser,
   faMoon,
+  faPenToSquare,
   faRightFromBracket,
   faSun
 } from '@fortawesome/free-solid-svg-icons'
@@ -162,7 +166,7 @@ function openNotificationsDrawer() {
       @click="emit('openSidebar')"
     >
       <span class="sr-only">{{ t('common.shell.open_sidebar') }}</span>
-      <font-awesome-icon :icon="['fas', 'bars']" class="h-6 w-6 shrink-0" aria-hidden="true" />
+      <font-awesome-icon :icon="faBars" class="h-6 w-6 shrink-0" aria-hidden="true" />
     </button>
 
     <!-- Separator -->
@@ -177,11 +181,7 @@ function openNotificationsDrawer() {
         <div v-if="uciChangesStore.numChanges">
           <NeButton kind="primary" size="md" class="relative" @click="showUciChangesModal = true">
             <template #prefix>
-              <font-awesome-icon
-                :icon="['fas', 'pen-to-square']"
-                class="h-4 w-4"
-                aria-hidden="true"
-              />
+              <font-awesome-icon :icon="faPenToSquare" class="h-4 w-4" aria-hidden="true" />
             </template>
             <span>
               {{ t('standalone.uci_changes.unsaved_changes') }}
@@ -237,7 +237,7 @@ function openNotificationsDrawer() {
               :class="['-m-2.5 flex items-center gap-3 p-2.5', topBarButtonsColorClasses]"
             >
               <font-awesome-icon
-                :icon="['fas', 'circle-question']"
+                :icon="faCircleQuestion"
                 class="h-6 w-6 shrink-0"
                 aria-hidden="true"
               />
@@ -299,7 +299,7 @@ function openNotificationsDrawer() {
                       {{ loginStore.username.charAt(0).toUpperCase() }}
                     </span>
                     <font-awesome-icon
-                      :icon="['fas', 'chevron-down']"
+                      :icon="faChevronDown"
                       class="h-3 w-3 shrink-0"
                       aria-hidden="true"
                     />

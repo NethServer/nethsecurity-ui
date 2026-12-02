@@ -13,7 +13,13 @@ import {
 } from '@/lib/standalone/network'
 import type { PropType } from 'vue'
 import { NeDropdown, NeButton } from '@nethesis/vue-components'
-import { faCircleMinus, faCopy, faTrash } from '@fortawesome/free-solid-svg-icons'
+import {
+  faCircleMinus,
+  faCopy,
+  faPenToSquare,
+  faTrash,
+  faWrench
+} from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 
@@ -90,7 +96,7 @@ function getUnconfiguredVlanKebabMenuItems(device: DeviceOrIface) {
     @click="emit('showConfigureDeviceDrawer', deviceOrIface)"
   >
     <template #prefix>
-      <font-awesome-icon :icon="['fas', 'pen-to-square']" class="h-4 w-4" aria-hidden="true" />
+      <font-awesome-icon :icon="faPenToSquare" class="h-4 w-4" aria-hidden="true" />
     </template>
     {{ t('common.edit') }}
   </NeButton>
@@ -102,7 +108,7 @@ function getUnconfiguredVlanKebabMenuItems(device: DeviceOrIface) {
     @click="emit('configureBond', deviceOrIface)"
   >
     <template #prefix>
-      <font-awesome-icon :icon="['fas', 'wrench']" class="h-4 w-4" aria-hidden="true" />
+      <font-awesome-icon :icon="faWrench" class="h-4 w-4" aria-hidden="true" />
     </template>
     {{ t('standalone.interfaces_and_devices.configure_bond') }}
   </NeButton>
@@ -114,7 +120,7 @@ function getUnconfiguredVlanKebabMenuItems(device: DeviceOrIface) {
     @click="emit('showConfigureDeviceDrawer', deviceOrIface)"
   >
     <template #prefix>
-      <font-awesome-icon :icon="['fas', 'wrench']" class="h-4 w-4" aria-hidden="true" />
+      <font-awesome-icon :icon="faWrench" class="h-4 w-4" aria-hidden="true" />
     </template>
     {{ t('standalone.interfaces_and_devices.configure') }}
   </NeButton>

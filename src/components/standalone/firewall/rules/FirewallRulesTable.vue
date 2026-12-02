@@ -22,8 +22,10 @@ import {
   faEyeSlash,
   faGripVertical,
   faList,
+  faPenToSquare,
   faTag,
-  faTrash
+  faTrash,
+  faTriangleExclamation
 } from '@fortawesome/free-solid-svg-icons'
 import { useHostSets } from '@/composables/useHostSets'
 import { useDomainSets } from '@/composables/useDomainSets'
@@ -388,7 +390,7 @@ function searchStringInRule(rule: FirewallRule, queryText: string) {
                               kind="warning"
                               size="xs"
                               class="mt-2"
-                              :icon="['fas', 'triangle-exclamation']"
+                              :icon="faTriangleExclamation"
                               :text="t('standalone.firewall_rules.inactive')"
                             />
                           </template>
@@ -404,7 +406,7 @@ function searchStringInRule(rule: FirewallRule, queryText: string) {
                               kind="secondary"
                               size="xs"
                               class="mt-2"
-                              :icon="['fas', 'circle-xmark']"
+                              :icon="faCircleXmark"
                               :text="t('common.disabled')"
                             />
                           </template>
@@ -503,7 +505,7 @@ function searchStringInRule(rule: FirewallRule, queryText: string) {
                     <NeButton kind="tertiary" @click="emit('editRule', rule)">
                       <template #prefix>
                         <font-awesome-icon
-                          :icon="['fas', 'pen-to-square']"
+                          :icon="faPenToSquare"
                           class="h-4 w-4"
                           aria-hidden="true"
                         />

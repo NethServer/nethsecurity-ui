@@ -8,6 +8,7 @@ import { NeCard, getAxiosErrorMessage } from '@nethesis/vue-components'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDashboardOverview } from '@/composables/useDashboardOverview'
+import { faGlobe } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps<{
   method: 'ipsec-tunnels' | 'ovpn-tunnels'
@@ -29,7 +30,7 @@ const errorDescription = computed(() => (isError.value ? t(getAxiosErrorMessage(
 
 <template>
   <NeCard
-    :icon="['fas', 'globe']"
+    :icon="faGlobe"
     :skeleton-lines="2"
     :loading="isPending"
     :error-title="errorTitle"

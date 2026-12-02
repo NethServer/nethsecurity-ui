@@ -15,7 +15,7 @@ import {
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faWarning } from '@fortawesome/free-solid-svg-icons'
+import { faEarthAmericas, faWarning } from '@fortawesome/free-solid-svg-icons'
 import { getStandaloneRoutePrefix } from '@/lib/router'
 import { useRoute, useRouter } from 'vue-router'
 import { useQuery } from '@tanstack/vue-query'
@@ -80,7 +80,7 @@ function goToDns() {
 <template>
   <NeCard
     :title="t('standalone.dashboard.internet_connection')"
-    :icon="['fas', 'earth-americas']"
+    :icon="faEarthAmericas"
     :skeleton-lines="2"
     :loading="isInternetPending || isOverviewPending"
     :error-title="errorTitle"

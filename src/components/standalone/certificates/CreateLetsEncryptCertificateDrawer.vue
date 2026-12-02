@@ -28,6 +28,7 @@ import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NeMultiTextInput from '../NeMultiTextInput.vue'
 import { ValidationError, ubusCall } from '@/lib/standalone/ubus'
+import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps<{
   isShown: boolean
@@ -258,7 +259,7 @@ watch(
           {{ t('common.advanced_settings') }}
           <template #suffix>
             <font-awesome-icon
-              :icon="['fas', showAdvancedSettings ? 'chevron-up' : 'chevron-down']"
+              :icon="showAdvancedSettings ? faChevronUp : faChevronDown"
               class="h-4 w-4"
               aria-hidden="true"
             />

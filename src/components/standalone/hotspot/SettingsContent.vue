@@ -22,7 +22,7 @@ import {
   type NeComboboxOption
 } from '@nethesis/vue-components'
 import { type NeNotification, NeModal } from '@nethesis/vue-components'
-import { faSave, faRightToBracket } from '@fortawesome/free-solid-svg-icons'
+import { faRightToBracket, faSave, faWifi } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import FormLayout from '@/components/standalone/FormLayout.vue'
 import myNethesisIconUrl from '@/assets/my-nethesis.svg'
@@ -1000,10 +1000,7 @@ function goToInterfaces() {
           <NeFormItemLabel>
             {{ t('common.status') }}
           </NeFormItemLabel>
-          <NeCard
-            :title="t('standalone.hotspot.settings.connected_account_title')"
-            :icon="['fas', 'wifi']"
-          >
+          <NeCard :title="t('standalone.hotspot.settings.connected_account_title')" :icon="faWifi">
             <div class="divide-y divide-gray-200 text-sm dark:divide-gray-700">
               <div class="flex items-center justify-between gap-4 py-2.5">
                 <span class="text-gray-500 dark:text-gray-400">

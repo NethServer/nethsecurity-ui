@@ -11,6 +11,7 @@ import { useQuery } from '@tanstack/vue-query'
 import { ubusCall } from '@/lib/standalone/ubus'
 import { DASHBOARD_REFRESH_INTERVAL } from '@/composables/useDashboardOverview'
 import type { Tunnel } from '@/views/standalone/vpn/WireguardTunnelView.vue'
+import { faGlobe } from '@fortawesome/free-solid-svg-icons'
 
 type ListServersResponse = {
   data: {
@@ -48,7 +49,7 @@ const errorDescription = computed(() => (isError.value ? t(getAxiosErrorMessage(
 
 <template>
   <NeCard
-    :icon="['fas', 'globe']"
+    :icon="faGlobe"
     :skeleton-lines="2"
     :loading="isPending"
     :error-title="errorTitle"

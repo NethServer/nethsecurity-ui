@@ -14,7 +14,7 @@ import {
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faWarning } from '@fortawesome/free-solid-svg-icons'
+import { faShield, faWarning } from '@fortawesome/free-solid-svg-icons'
 import router from '@/router'
 import { getStandaloneRoutePrefix } from '@/lib/router'
 import { useRoute } from 'vue-router'
@@ -95,7 +95,7 @@ function goTo(path: string) {
 
 <template>
   <NeCard
-    :icon="['fas', 'shield']"
+    :icon="faShield"
     :skeleton-lines="2"
     :loading="isPending"
     :error-title="errorTitle"

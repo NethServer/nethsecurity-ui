@@ -30,6 +30,7 @@ import {
 } from '@/lib/validation'
 import type { IpVersion } from '@/views/standalone/users_objects/ObjectsView.vue'
 import type { HostSet } from '@/composables/useHostSets'
+import { faCirclePlus, faTrash } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps({
   isShown: { type: Boolean, default: false },
@@ -371,11 +372,7 @@ function deleteRecord(index: number) {
                 class="grow"
               />
               <NeButton kind="tertiary" size="md" :disabled="i < 1" @click="deleteRecord(i)">
-                <font-awesome-icon
-                  :icon="['fas', 'trash']"
-                  class="h-4 w-4 py-1"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faTrash" class="h-4 w-4 py-1" aria-hidden="true" />
               </NeButton>
             </div>
             <!-- records invalid message -->
@@ -391,11 +388,7 @@ function deleteRecord(index: number) {
             </p>
             <NeButton class="mt-4" size="md" kind="secondary" @click="addRecord">
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'circle-plus']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('standalone.objects.add_record') }}
             </NeButton>

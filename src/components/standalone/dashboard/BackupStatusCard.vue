@@ -10,7 +10,7 @@ import { useSubscriptionStore } from '@/stores/standalone/subscription.ts'
 import { getStandaloneRoutePrefix } from '@/lib/router.ts'
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
-import { faClock, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons'
+import { faClock, faServer, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { ubusCall } from '@/lib/standalone/ubus.ts'
 import { useQuery } from '@tanstack/vue-query'
@@ -76,7 +76,7 @@ const error = computed((): string | undefined => {
     v-if="subscription.isActive && !loading"
     :error-description="error"
     :error-title="error != undefined ? t('error.cannot_retrieve_service_status') : ''"
-    :icon="['fas', 'server']"
+    :icon="faServer"
     :skeleton-lines="2"
   >
     <template #title>

@@ -13,11 +13,15 @@ import { useI18n } from 'vue-i18n'
 import { useThemeStore } from '@/stores/theme'
 import { useLoginStore } from '@/stores/controller/controllerLogin'
 import {
-  faGear,
-  faMoon,
   faArrowRightFromBracket,
-  faSun,
-  faInfoCircle
+  faBars,
+  faBell,
+  faChevronDown,
+  faCircleQuestion,
+  faGear,
+  faInfoCircle,
+  faMoon,
+  faSun
 } from '@fortawesome/free-solid-svg-icons'
 import PlatformInfoModal from './PlatformInfoModal.vue'
 
@@ -97,7 +101,7 @@ function openNotificationsDrawer() {
       @click="emit('openSidebar')"
     >
       <span class="sr-only">{{ t('common.shell.open_sidebar') }}</span>
-      <font-awesome-icon :icon="['fas', 'bars']" class="h-6 w-6 shrink-0" aria-hidden="true" />
+      <font-awesome-icon :icon="faBars" class="h-6 w-6 shrink-0" aria-hidden="true" />
     </button>
 
     <!-- Separator -->
@@ -129,7 +133,7 @@ function openNotificationsDrawer() {
               :class="['-m-2.5 flex items-center gap-3 p-2.5', topBarButtonsColorClasses]"
             >
               <font-awesome-icon
-                :icon="['fas', 'circle-question']"
+                :icon="faCircleQuestion"
                 class="h-6 w-6 shrink-0"
                 aria-hidden="true"
               />
@@ -150,7 +154,7 @@ function openNotificationsDrawer() {
             >
               <span class="sr-only">{{ t('common.shell.show_notifications') }}</span>
               <font-awesome-icon
-                :icon="['fas', 'bell']"
+                :icon="faBell"
                 :class="['h-6 w-6 shrink-0', { 'fa-shake': shakeNotificationsIcon }]"
                 style="--fa-animation-duration: 2s"
                 aria-hidden="true"
@@ -186,7 +190,7 @@ function openNotificationsDrawer() {
                     </span>
                     {{ loginStore.username }}
                     <font-awesome-icon
-                      :icon="['fas', 'chevron-down']"
+                      :icon="faChevronDown"
                       class="h-3 w-3 shrink-0"
                       aria-hidden="true"
                     />

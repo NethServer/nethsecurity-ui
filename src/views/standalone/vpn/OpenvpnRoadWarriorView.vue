@@ -29,6 +29,7 @@ import RegenerateRWAllCertificatesModal from '@/components/standalone/openvpn_rw
 
 import ConnectionsHistory from '@/components/standalone/openvpn_rw/ConnectionsHistory.vue'
 import { useNotificationsStore } from '@/stores/notifications'
+import { faGlobe, faWrench } from '@fortawesome/free-solid-svg-icons'
 
 export type RWAuthenticationMode =
   'username_password' | 'certificate' | 'username_password_certificate' | 'username_otp_certificate'
@@ -288,18 +289,14 @@ onUnmounted(() => {
       <NeEmptyState
         v-if="!instanceData || !instanceData.ns_description"
         :title="t('standalone.openvpn_rw.no_openvpn_rw_server_found')"
-        :icon="['fas', 'globe']"
+        :icon="faGlobe"
         ><NeButton
           kind="primary"
           :loading="isInitializingInstance"
           :disabled="isInitializingInstance"
           @click="initAndConfigureServer()"
           ><template #prefix>
-            <font-awesome-icon
-              :icon="['fas', 'wrench']"
-              class="h-4 w-4"
-              aria-hidden="true"
-            /> </template
+            <font-awesome-icon :icon="faWrench" class="h-4 w-4" aria-hidden="true" /> </template
           >{{ t('standalone.openvpn_rw.create_server') }}</NeButton
         ></NeEmptyState
       >

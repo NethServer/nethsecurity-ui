@@ -8,6 +8,7 @@ import SimpleStat from '@/components/charts/SimpleStat.vue'
 import type { RWServer } from '@/views/standalone/vpn/OpenvpnRoadWarriorView.vue'
 import { NeCard } from '@nethesis/vue-components'
 import { useI18n } from 'vue-i18n'
+import { faCircleCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons'
 
 defineProps<{
   ovpnConfiguration?: RWServer
@@ -22,7 +23,7 @@ const { t } = useI18n()
     <SimpleStat class="mt-1">
       <div class="flex items-center justify-center gap-2">
         <font-awesome-icon
-          :icon="['fas', ovpnConfiguration?.enabled === '1' ? 'circle-check' : 'circle-xmark']"
+          :icon="ovpnConfiguration?.enabled === '1' ? faCircleCheck : faCircleXmark"
           aria-hidden="true"
         />
         <span>{{

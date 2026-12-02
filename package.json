@@ -32,7 +32,7 @@
     "@nethesis/nethesis-brands-svg-icons": "github:nethesis/Font-Awesome#ns-brands",
     "@nethesis/nethesis-light-svg-icons": "github:nethesis/Font-Awesome#ns-light",
     "@nethesis/nethesis-solid-svg-icons": "github:nethesis/Font-Awesome#ns-solid",
-    "@nethesis/vue-components": "^3.2.0",
+    "@nethesis/vue-components": "^3.18.0",
     "@tailwindcss/vite": "^4.1.8",
     "@tanstack/vue-query": "^5.92.9",
     "@tanstack/vue-virtual": "^3.13.52",

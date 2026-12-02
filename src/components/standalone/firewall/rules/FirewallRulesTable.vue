@@ -13,9 +13,13 @@ import { isEmpty } from 'lodash-es'
 import { type FirewallRule, type RuleType } from '@/stores/standalone/firewall'
 import SourceOrDestinationRuleColumn from './SourceOrDestinationRuleColumn.vue'
 import {
+  faArrowRight,
+  faBan,
   faCircleCheck,
+  faCircleQuestion,
   faCircleXmark,
   faCopy,
+  faEyeSlash,
   faGripVertical,
   faList,
   faTag,
@@ -191,14 +195,14 @@ function getRuleKebabMenuItems(rule: FirewallRule) {
 function getRuleActionIcon(ruleTarget: string) {
   switch (ruleTarget) {
     case 'ACCEPT':
-      return 'arrow-right'
+      return faArrowRight
     case 'DROP':
     case 'REJECT':
-      return 'ban'
+      return faBan
     case 'NOTRACK':
-      return 'eye-slash'
+      return faEyeSlash
     default:
-      return 'circle-question'
+      return faCircleQuestion
   }
 }
 
@@ -482,7 +486,7 @@ function searchStringInRule(rule: FirewallRule, queryText: string) {
                 <td :class="!isEnabled(rule) ? disabledRuleClasses : ''">
                   <span :class="['flex items-center gap-x-2', { 'opacity-50': !isEnabled(rule) }]">
                     <font-awesome-icon
-                      :icon="['fas', getRuleActionIcon(rule.target)]"
+                      :icon="getRuleActionIcon(rule.target)"
                       :class="getRuleActionColor(rule)"
                     />
                     {{ rule.target }}

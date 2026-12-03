@@ -17,6 +17,7 @@ import {
 } from '@nethesis/vue-components'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { faCircleCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons'
 
 interface Tunnel {
   id: string
@@ -65,7 +66,7 @@ const { currentPage, paginatedItems } = useItemPagination(() => props.tunnels, {
           <NeTableCell :data-label="t('common.status')">
             <div class="flex items-center gap-2">
               <font-awesome-icon
-                :icon="['fas', item.connected ? 'circle-check' : 'circle-xmark']"
+                :icon="item.connected ? faCircleCheck : faCircleXmark"
                 :class="[
                   'h-4 w-4',
                   item.connected

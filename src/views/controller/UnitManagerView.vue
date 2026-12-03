@@ -28,7 +28,15 @@ import ScheduleUpdateDrawer from '@/components/controller/units/ScheduleUpdateDr
 import AbortUpdateModal from '@/components/controller/units/CancelUpdateModal.vue'
 import UpdateUnitsPackagesModal from '@/components/controller/units/UpdateUnitsPackagesModal.vue'
 import BatchUnitImageUpdate from '@/components/controller/units/BatchUnitImageUpdate.vue'
-import { faArrowsRotate, faCircleMinus, faKey } from '@fortawesome/free-solid-svg-icons'
+import {
+  faArrowsRotate,
+  faChevronDown,
+  faCircleInfo,
+  faCircleMinus,
+  faCirclePlus,
+  faKey,
+  faServer
+} from '@fortawesome/free-solid-svg-icons'
 import { useLoginStore } from '@/stores/controller/controllerLogin'
 
 export type SendOrRevokeAction = 'send' | 'revoke'
@@ -239,7 +247,7 @@ function getBulkActionsKebabMenuItems() {
             @click="isShownAddUnitModal = true"
           >
             <template #prefix>
-              <FontAwesomeIcon :icon="['fas', 'circle-plus']" aria-hidden="true" />
+              <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
             </template>
             {{ t('controller.units.add_unit') }}
           </NeButton>
@@ -253,11 +261,7 @@ function getBulkActionsKebabMenuItems() {
               <NeButton kind="secondary">
                 {{ t('controller.units.actions') }}
                 <template #suffix>
-                  <font-awesome-icon
-                    :icon="['fas', 'chevron-down']"
-                    class="h-4 w-4"
-                    aria-hidden="true"
-                  />
+                  <font-awesome-icon :icon="faChevronDown" class="h-4 w-4" aria-hidden="true" />
                 </template>
               </NeButton>
             </template>
@@ -275,7 +279,7 @@ function getBulkActionsKebabMenuItems() {
         <template v-if="isEmpty(unitsStore.units)">
           <NeEmptyState
             :title="t('controller.units.no_units_configured')"
-            :icon="['fas', 'server']"
+            :icon="faServer"
             class="mt-4"
           >
             <NeButton
@@ -285,7 +289,7 @@ function getBulkActionsKebabMenuItems() {
               @click="isShownAddUnitModal = true"
             >
               <template #prefix>
-                <FontAwesomeIcon :icon="['fas', 'circle-plus']" aria-hidden="true" />
+                <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
               </template>
               {{ t('controller.units.add_unit') }}</NeButton
             >
@@ -296,7 +300,7 @@ function getBulkActionsKebabMenuItems() {
           <NeEmptyState
             :title="t('controller.units.no_units_found')"
             :description="t('common.try_changing_search_filter')"
-            :icon="['fas', 'circle-info']"
+            :icon="faCircleInfo"
             class="mt-4"
           >
             <NeButton kind="tertiary" @click="textFilter = ''">

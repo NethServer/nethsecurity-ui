@@ -25,6 +25,7 @@ import {
   type validationOutput
 } from '@/lib/validation'
 import { ValidationError, ubusCall } from '@/lib/standalone/ubus'
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps({
   currentRule: {
@@ -335,7 +336,7 @@ async function saveRule() {
             :disabled="loading.saveRule"
           />
           <!-- arrow icon -->
-          <FontAwesomeIcon :icon="['fas', 'arrow-right']" class="px-4" />
+          <FontAwesomeIcon :icon="faArrowRight" class="px-4" />
           <!-- mapFrom -->
           <NeTextInput
             ref="mapToRef"

@@ -22,6 +22,7 @@ import {
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ubusCall } from '@/lib/standalone/ubus'
+import { faTable } from '@fortawesome/free-solid-svg-icons'
 
 export type ClientSession = {
   common_name: string
@@ -91,7 +92,7 @@ async function getClientSessions() {
           <NeTableCell colspan="2">
             <NeEmptyState
               :title="t('standalone.real_time_monitor.no_sessions')"
-              :icon="['fas', 'table']"
+              :icon="faTable"
               class="bg-white dark:bg-gray-950"
             />
           </NeTableCell>

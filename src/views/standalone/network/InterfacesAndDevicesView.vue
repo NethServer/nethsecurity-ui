@@ -30,7 +30,7 @@ import {
   getName,
   getZoneBorderColorClasses,
   type DeviceOrIface,
-  getZoneIcon,
+  getIconFromZone,
   isIpsec,
   isHotspot,
   isOpenVpnTunnel,
@@ -66,7 +66,8 @@ import {
   faPenToSquare,
   faCirclePlus,
   faChevronUp,
-  faChevronDown
+  faChevronDown,
+  faCircleQuestion
 } from '@fortawesome/free-solid-svg-icons'
 
 const LIST_DEVICES_INTERVAL_TIME = 10000
@@ -343,13 +344,13 @@ function getDeviceBorderStyle(device: DeviceOrIface) {
   }
 }
 
-function getInterfaceIconName(device: DeviceOrIface) {
+function getInterfaceIcon(device: DeviceOrIface) {
   const zoneName = getUiZoneName(device, devicesByZone.value)
 
   if (zoneName) {
-    return getZoneIcon(zoneName)
+    return getIconFromZone(zoneName)
   } else {
-    return 'circle-question'
+    return faCircleQuestion
   }
 }
 
@@ -669,7 +670,7 @@ function formatPackets(packets: number) {
                             )}`"
                           >
                             <FontAwesomeIcon
-                              :icon="['fas', getInterfaceIconName(device)]"
+                              :icon="getInterfaceIcon(device)"
                               aria-hidden="true"
                               :class="`h-5 w-5 ${getIconForegroundStyle(device)}`"
                             />

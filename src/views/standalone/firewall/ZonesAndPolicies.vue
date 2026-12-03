@@ -37,8 +37,10 @@ import {
 import {
   faArrowRight,
   faBan,
+  faCirclePlus,
   faList,
   faPenToSquare,
+  faTable,
   faTrash
 } from '@fortawesome/free-solid-svg-icons'
 
@@ -60,12 +62,12 @@ onMounted(() => {
   firewallConfig.fetch()
 })
 
-function trafficIcon(trafficPolicy: TrafficPolicy): string {
+function trafficIcon(trafficPolicy: TrafficPolicy) {
   switch (trafficPolicy) {
     case TrafficPolicy.ACCEPT:
-      return 'arrow-right'
+      return faArrowRight
     default:
-      return 'ban'
+      return faBan
   }
 }
 
@@ -98,7 +100,7 @@ function editZone(zone: Zone) {
         <!-- TODO: add settings -->
         <NeButton kind="primary" size="lg" @click="createZone">
           <template #prefix>
-            <FontAwesomeIcon :icon="['fas', 'circle-plus']" />
+            <FontAwesomeIcon :icon="faCirclePlus" />
           </template>
           {{ t('standalone.zones_and_policies.add_zone') }}
         </NeButton>
@@ -139,7 +141,7 @@ function editZone(zone: Zone) {
           <NeTableCell colspan="9">
             <NeEmptyState
               :title="t('ne_table.no_items')"
-              :icon="['fas', 'table']"
+              :icon="faTable"
               class="bg-white dark:bg-gray-950"
             />
           </NeTableCell>
@@ -208,7 +210,7 @@ function editZone(zone: Zone) {
           <NeTableCell :data-label="t('standalone.zones_and_policies.traffic_to_firewall')">
             <div class="flex items-center gap-x-2">
               <FontAwesomeIcon
-                :icon="['fas', trafficIcon(item.input)]"
+                :icon="trafficIcon(item.input)"
                 :class="[
                   item.input === TrafficPolicy.ACCEPT
                     ? 'text-green-700 dark:text-green-500'
@@ -221,7 +223,7 @@ function editZone(zone: Zone) {
           <NeTableCell :data-label="t('standalone.zones_and_policies.traffic_to_same_zone')">
             <div class="flex items-center gap-x-2">
               <FontAwesomeIcon
-                :icon="['fas', trafficIcon(item.forward)]"
+                :icon="trafficIcon(item.forward)"
                 :class="[
                   item.forward === TrafficPolicy.ACCEPT
                     ? 'text-green-700 dark:text-green-500'

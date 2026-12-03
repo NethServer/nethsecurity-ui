@@ -19,7 +19,7 @@ import {
 } from '@nethesis/vue-components'
 import type { BanIpLocalAddress } from '@/views/standalone/security/ThreatShieldView.vue'
 import { ref } from 'vue'
-import { faTrash } from '@fortawesome/free-solid-svg-icons'
+import { faPenToSquare, faTrash } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 
@@ -95,11 +95,7 @@ function getDropdownItems(item: BanIpLocalAddress) {
           <div class="-ml-2.5 flex gap-2 md:justify-end xl:ml-0">
             <NeButton kind="tertiary" @click="emit('edit', item)">
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'pen-to-square']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faPenToSquare" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('common.edit') }}
             </NeButton>

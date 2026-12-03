@@ -37,6 +37,7 @@ import { useI18n } from 'vue-i18n'
 import type { ServerTunnel, ClientTunnel } from './TunnelManager.vue'
 import NeMultiTextInput from '../NeMultiTextInput.vue'
 import { ubusCall, ValidationError } from '@/lib/standalone/ubus'
+import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons'
 
 type TunnelDefaults = {
   secret: string
@@ -855,7 +856,7 @@ watch(
           {{ t('standalone.dns_dhcp.advanced_settings') }}
           <template #suffix>
             <font-awesome-icon
-              :icon="['fas', showAdvancedSettings ? 'chevron-up' : 'chevron-down']"
+              :icon="showAdvancedSettings ? faChevronUp : faChevronDown"
               class="h-4 w-4"
               aria-hidden="true"
             />

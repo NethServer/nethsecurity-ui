@@ -129,7 +129,7 @@ function clearFilter() {
           <NeEmptyState
             v-if="!tsStore.dnsBlocklists.length && !tsStore.loadingListDnsBlocklists"
             :title="t('standalone.threat_shield_dns.no_blocklists')"
-            :icon="['fas', 'circle-info']"
+            :icon="faCircleInfo"
             class="mt-4"
           />
           <!-- no blocklists matching filter -->
@@ -137,7 +137,7 @@ function clearFilter() {
             v-else-if="!filteredBlocklists.length && !tsStore.loadingListDnsBlocklists"
             :title="t('standalone.threat_shield_dns.no_blocklists_found')"
             :description="t('common.try_changing_search_filters')"
-            :icon="['fas', 'circle-info']"
+            :icon="faCircleInfo"
             class="mt-4"
           >
             <NeButton kind="tertiary" @click="clearFilter">

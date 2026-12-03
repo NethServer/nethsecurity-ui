@@ -24,7 +24,12 @@ import type { Wan } from '../ConnectivityMonitor.vue'
 import type { QoSInterface } from '@/views/standalone/network/QoSView.vue'
 import { ubusCall } from '@/lib/standalone/ubus'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faCircleCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons'
+import {
+  faArrowDown,
+  faArrowUp,
+  faCircleCheck,
+  faCircleXmark
+} from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps<{
   wanConnections: Wan[]
@@ -137,11 +142,7 @@ function getQosRule(item: Wan) {
             <!-- qos disabled -->
             <template v-else-if="!getQosRule(item) || getQosRule(item)?.disabled">
               <div class="flex items-center gap-2">
-                <font-awesome-icon
-                  :icon="['fas', 'circle-xmark']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faCircleXmark" class="h-4 w-4" aria-hidden="true" />
                 <span>{{ t('common.disabled') }}</span>
               </div>
             </template>
@@ -151,7 +152,7 @@ function getQosRule(item: Wan) {
                 <!-- download -->
                 <div class="flex items-center gap-2">
                   <font-awesome-icon
-                    :icon="['fas', 'arrow-down']"
+                    :icon="faArrowDown"
                     class="h-4 w-4"
                     :aria-label="t('common.download')"
                   />
@@ -160,7 +161,7 @@ function getQosRule(item: Wan) {
                 <!-- upload -->
                 <div class="flex items-center gap-2">
                   <font-awesome-icon
-                    :icon="['fas', 'arrow-up']"
+                    :icon="faArrowUp"
                     class="h-4 w-4"
                     :aria-label="t('common.upload')"
                   />

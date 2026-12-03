@@ -15,12 +15,17 @@ import {
 } from '@nethesis/vue-components'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
-  faCirclePlus,
   faCircleCheck,
-  faCircleXmark,
-  faWarning,
+  faCirclePlus,
   faCircleStop,
-  faClock
+  faCircleXmark,
+  faClock,
+  faLayerGroup,
+  faLock,
+  faPenToSquare,
+  faScaleBalanced,
+  faUserGear,
+  faWarning
 } from '@fortawesome/free-solid-svg-icons'
 import { useUciPendingChangesStore } from '@/stores/standalone/uciPendingChanges'
 import type { Member, Policy, Rule } from '@/composables/useMwan'
@@ -129,11 +134,11 @@ function badgeType(member: Member) {
 function policyIcon(policy: Policy) {
   switch (policy.type) {
     case 'balance':
-      return ['fas', 'scale-balanced']
+      return faScaleBalanced
     case 'backup':
-      return ['fas', 'layer-group']
+      return faLayerGroup
     default:
-      return ['fas', 'user-gear']
+      return faUserGear
   }
 }
 </script>
@@ -209,7 +214,7 @@ function policyIcon(policy: Policy) {
                 v-if="item.name == 'ns_default'"
                 class="flex h-8 w-8 items-center justify-center rounded-full dark:bg-gray-50 dark:text-gray-600"
               >
-                <FontAwesomeIcon :icon="['fas', 'lock']" />
+                <FontAwesomeIcon :icon="faLock" />
               </div>
               <p>{{ item.label ?? item.name }}</p>
             </div>
@@ -248,7 +253,7 @@ function policyIcon(policy: Policy) {
             <div class="flex items-center justify-end">
               <NeButton :kind="'tertiary'" @click="toEditPolicy = item">
                 <template #prefix>
-                  <FontAwesomeIcon :icon="['fas', 'edit']" />
+                  <FontAwesomeIcon :icon="faPenToSquare" />
                 </template>
                 {{ t('common.edit') }}
               </NeButton>

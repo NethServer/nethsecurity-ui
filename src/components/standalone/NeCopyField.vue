@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { faClone } from '@fortawesome/free-solid-svg-icons'
 const props = defineProps<{
   value: string
   label?: string
@@ -31,7 +32,7 @@ function copyValue() {
         @click="copyValue()"
       >
         <font-awesome-icon
-          :icon="['fas', 'clone']"
+          :icon="faClone"
           aria-hidden="true"
           :class="['h-4', 'w-4', copyValueLabel ? 'mr-2' : '']"
         />

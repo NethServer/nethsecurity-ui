@@ -18,7 +18,7 @@ import {
 import { useI18n } from 'vue-i18n'
 import { computed, onMounted, reactive, ref, toRef, watch } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faPlus } from '@fortawesome/free-solid-svg-icons'
+import { faPlus, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { MessageBag, validateRequired } from '@/lib/validation'
 import { useFirewallStore, Zone } from '@/stores/standalone/firewall'
 import { ubusCall, ValidationError } from '@/lib/standalone/ubus'
@@ -198,7 +198,7 @@ function create() {
                 :disabled="policyForm.isTrashButtonDisabled"
                 @click="policyForm.removePriority(priorityIndex, index)"
               >
-                <FontAwesomeIcon :icon="['fas', 'trash']" />
+                <FontAwesomeIcon :icon="faTrash" />
               </NeButton>
             </div>
           </template>

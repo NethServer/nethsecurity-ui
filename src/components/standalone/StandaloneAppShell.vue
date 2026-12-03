@@ -15,6 +15,7 @@ import NotificationDrawer from '../NotificationDrawer.vue'
 import StandaloneTopBar from './StandaloneTopBar.vue'
 import { useAlerts } from '@/composables/useAlerts'
 import { useAppLogo } from '@/composables/useAppLogo'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 const { logoUrl } = useAppLogo()
@@ -68,7 +69,7 @@ const sidebarOpen = ref(false)
                   <button type="button" class="-m-2.5 p-2.5" @click="sidebarOpen = false">
                     <span class="sr-only">{{ t('common.shell.close_sidebar') }}</span>
                     <font-awesome-icon
-                      :icon="['fas', 'xmark']"
+                      :icon="faXmark"
                       class="h-6 w-6 text-white"
                       aria-hidden="true"
                     />

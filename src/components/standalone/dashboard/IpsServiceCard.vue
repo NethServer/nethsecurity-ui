@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import { getStandaloneRoutePrefix } from '@/lib/router'
 import { useI18n } from 'vue-i18n'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faCheck, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faCheck, faShield, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { DASHBOARD_REFRESH_INTERVAL } from '@/composables/useDashboardOverview'
 import { useIpsStatus } from '@/composables/useIpsStatus'
 
@@ -25,7 +25,7 @@ const errorDescription = computed(() => (isError.value ? t(getAxiosErrorMessage(
   <NeCard
     :error-description="errorDescription"
     :error-title="errorTitle"
-    :icon="['fas', 'shield']"
+    :icon="faShield"
     :loading="isPending"
     :skeleton-lines="2"
   >

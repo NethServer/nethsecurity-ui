@@ -11,7 +11,6 @@ import {
   faCloud,
   faCircleQuestion
 } from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
 
 export type IpVersion = 'ipv4' | 'ipv6'
 
@@ -32,15 +31,6 @@ export type ObjectReference = {
  * @see objects.ts
  */
 export function useObjects() {
-  library.add(faDesktop)
-  library.add(faNetworkWired)
-  library.add(faArrowsLeftRightToLine)
-  library.add(faAddressCard)
-  library.add(faBoxArchive)
-  library.add(faGlobe)
-  library.add(faCircleQuestion)
-  library.add(faCloud)
-
   function getObjectIcon(subtype: string) {
     switch (subtype) {
       case 'host':

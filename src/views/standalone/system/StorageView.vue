@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ubusCall } from '@/lib/standalone/ubus'
-import { faDatabase, faHardDrive } from '@fortawesome/free-solid-svg-icons'
+import { faDatabase, faHardDrive, faTrash } from '@fortawesome/free-solid-svg-icons'
 import {
   NeHeading,
   NeInlineNotification,
@@ -132,11 +132,7 @@ onMounted(() => {
               class="mb-2 flex h-13 w-13 items-center justify-center rounded-full bg-gray-100 md:mr-5 md:mb-0 dark:bg-gray-500"
             >
               <font-awesome-icon
-                :icon="
-                  currentStorageConfiguration.type == 'disk'
-                    ? ['fas', 'database']
-                    : ['fas', 'hard-drive']
-                "
+                :icon="currentStorageConfiguration.type == 'disk' ? faDatabase : faHardDrive"
                 aria-hidden="true"
                 class="h-5 w-5 text-gray-500 dark:text-gray-50"
               />
@@ -174,7 +170,7 @@ onMounted(() => {
               <NeButton kind="danger" class="mt-2 sm:mt-0" @click="showDeleteModal = true">
                 <template #prefix>
                   <font-awesome-icon
-                    :icon="['fas', 'trash']"
+                    :icon="faTrash"
                     class="h-4 w-4"
                     aria-hidden="true"
                   /> </template
@@ -247,7 +243,7 @@ onMounted(() => {
       </div>
     </template>
     <template v-else>
-      <NeEmptyState :icon="['fas', 'database']" :title="t('standalone.storage.no_device_found')" />
+      <NeEmptyState :icon="faDatabase" :title="t('standalone.storage.no_device_found')" />
     </template>
   </div>
   <NeModal

@@ -7,7 +7,7 @@
 import NeTable from '@/components/standalone/NeTable.vue'
 import { ref, watch } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faCirclePlus, faGripVertical } from '@fortawesome/free-solid-svg-icons'
+import { faCirclePlus, faGripVertical, faPenToSquare } from '@fortawesome/free-solid-svg-icons'
 import { useI18n } from 'vue-i18n'
 import { useUciPendingChangesStore } from '@/stores/standalone/uciPendingChanges'
 import {
@@ -191,7 +191,7 @@ function saveState(): void {
                 <div class="flex justify-start gap-2">
                   <NeButton kind="tertiary" @click="$emit('edit', item)">
                     <template #prefix>
-                      <FontAwesomeIcon :icon="['fas', 'edit']" />
+                      <FontAwesomeIcon :icon="faPenToSquare" />
                     </template>
                     {{ t('Edit') }}
                   </NeButton>

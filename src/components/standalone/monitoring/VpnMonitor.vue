@@ -26,6 +26,7 @@ import ConfiguredTunnelsCard from './vpn/ConfiguredTunnelsCard.vue'
 import type { DeviceOrIface } from '@/lib/standalone/network'
 import InterfaceTrafficCard from './connectivity/InterfaceTrafficCard.vue'
 import type { RWServer } from '@/views/standalone/vpn/OpenvpnRoadWarriorView.vue'
+import { faGlobe } from '@fortawesome/free-solid-svg-icons'
 
 export type OvpnUser = {
   name: string
@@ -346,7 +347,7 @@ function getTunnelName(tunnelId: string) {
           !enabledTunnels.length
         "
         :title="t('standalone.real_time_monitor.no_vpn_network_configured')"
-        :icon="['fas', 'globe']"
+        :icon="faGlobe"
         class="col-span-full"
       >
       </NeEmptyState>

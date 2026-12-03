@@ -21,6 +21,7 @@ import NetmapTable from './NetmapTable.vue'
 import CreateOrEditNetmapRuleDrawer from './CreateOrEditNetmapRuleDrawer.vue'
 import DeleteNetmapModal from './DeleteNetmapModal.vue'
 import { useUciPendingChangesStore } from '@/stores/standalone/uciPendingChanges'
+import { faCirclePlus, faNetworkWired } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 const uciChangesStore = useUciPendingChangesStore()
@@ -106,13 +107,13 @@ function hideCreateOrEditRuleDrawer() {
       <div v-if="loading.listRules || netmapRules.length" class="shrink-0">
         <NeButton kind="secondary" size="lg" @click="showCreateRuleDrawer('src')">
           <template #prefix>
-            <FontAwesomeIcon :icon="['fas', 'circle-plus']" aria-hidden="true" />
+            <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
           </template>
           {{ t('standalone.netmap.add_source_netmap') }}
         </NeButton>
         <NeButton kind="secondary" size="lg" class="ml-4" @click="showCreateRuleDrawer('dest')">
           <template #prefix>
-            <FontAwesomeIcon :icon="['fas', 'circle-plus']" aria-hidden="true" />
+            <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
           </template>
           {{ t('standalone.netmap.add_destination_netmap') }}
         </NeButton>
@@ -138,13 +139,13 @@ function hideCreateOrEditRuleDrawer() {
           <!-- empty state -->
           <NeEmptyState
             :title="t('standalone.netmap.no_netmap_found')"
-            :icon="['fas', 'network-wired']"
+            :icon="faNetworkWired"
             class="mt-4"
           >
             <div class="flex flex-col">
               <NeButton kind="secondary" size="lg" @click="showCreateRuleDrawer('src')">
                 <template #prefix>
-                  <FontAwesomeIcon :icon="['fas', 'circle-plus']" aria-hidden="true" />
+                  <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
                 </template>
                 {{ t('standalone.netmap.add_source_netmap') }}
               </NeButton>
@@ -155,7 +156,7 @@ function hideCreateOrEditRuleDrawer() {
                 @click="showCreateRuleDrawer('dest')"
               >
                 <template #prefix>
-                  <FontAwesomeIcon :icon="['fas', 'circle-plus']" aria-hidden="true" />
+                  <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
                 </template>
                 {{ t('standalone.netmap.add_destination_netmap') }}
               </NeButton>

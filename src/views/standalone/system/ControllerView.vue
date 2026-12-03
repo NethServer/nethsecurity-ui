@@ -32,7 +32,14 @@ import {
 import { useRoute } from 'vue-router'
 import { getStandaloneRoutePrefix } from '@/lib/router'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faArrowCircleUp, faCheck, faXmark } from '@fortawesome/free-solid-svg-icons'
+import {
+  faArrowCircleUp,
+  faArrowsRotate,
+  faCheck,
+  faLink,
+  faLinkSlash,
+  faXmark
+} from '@fortawesome/free-solid-svg-icons'
 import { useNotificationsStore } from '@/stores/notifications.ts'
 
 type ControllerRegistrationStatus = {
@@ -441,7 +448,7 @@ function updateFields() {
         <div v-if="status === 'unregistered'">
           <NeButton kind="primary" :disabled="isPerformingAction" @click="promptConnectUnit">
             <template #prefix>
-              <font-awesome-icon :icon="['fas', 'link']" class="h-4 w-4" aria-hidden="true" />
+              <font-awesome-icon :icon="faLink" class="h-4 w-4" aria-hidden="true" />
             </template>
             {{ t('standalone.controller.connect_unit') }}
           </NeButton>
@@ -461,11 +468,7 @@ function updateFields() {
             </NeButton>
             <NeButton kind="secondary" :disabled="isPerformingAction" @click="restartConnection">
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'arrows-rotate']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faArrowsRotate" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('standalone.controller.restart_connection') }}
             </NeButton>
@@ -475,11 +478,7 @@ function updateFields() {
               @click="showDisconnectUnitModal = true"
             >
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'link-slash']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faLinkSlash" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('standalone.controller.disconnect_unit') }}
             </NeButton>

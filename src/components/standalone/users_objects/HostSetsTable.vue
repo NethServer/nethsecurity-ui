@@ -21,11 +21,13 @@ import {
 import { ref, type PropType } from 'vue'
 import { library as faLibrary } from '@fortawesome/fontawesome-svg-core'
 import {
-  faArrowsLeftRightToLine,
   faAddressCard,
-  faDesktop,
+  faArrowRight,
+  faArrowsLeftRightToLine,
   faBoxArchive,
+  faDesktop,
   faMagnifyingGlassPlus,
+  faPenToSquare,
   faTrash
 } from '@fortawesome/free-solid-svg-icons'
 import HostSetRecords from './HostSetRecords.vue'
@@ -196,11 +198,7 @@ function getManagementPageLabel(subtype: string) {
               @click="emit('editHostSet', item)"
             >
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'pen-to-square']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faPenToSquare" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('common.edit') }}
             </NeButton>
@@ -212,11 +210,7 @@ function getManagementPageLabel(subtype: string) {
               @click="goToManagementPage(item.subtype)"
             >
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'arrow-right']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faArrowRight" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ getManagementPageLabel(item.subtype) }}
             </NeButton>

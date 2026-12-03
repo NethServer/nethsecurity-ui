@@ -15,6 +15,7 @@ import {
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 
 type ObjectInfo = {
   id: string
@@ -151,11 +152,7 @@ function goToManagementPage(subtype: string) {
             @click="goToManagementPage(kindName)"
           >
             <template #prefix>
-              <font-awesome-icon
-                :icon="['fas', 'arrow-right']"
-                class="h-4 w-4"
-                aria-hidden="true"
-              />
+              <font-awesome-icon :icon="faArrowRight" class="h-4 w-4" aria-hidden="true" />
             </template>
             {{ getManagementPageLabel(kindName) }}
           </NeButton>

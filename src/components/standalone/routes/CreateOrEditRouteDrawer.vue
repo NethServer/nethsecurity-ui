@@ -30,6 +30,7 @@ import {
   validateIpv6Mtu
 } from '@/lib/validation'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons'
 const { t } = useI18n()
 
 /**
@@ -551,7 +552,7 @@ function submit() {
       >
         <template #suffix>
           <FontAwesomeIcon
-            :icon="['fas', isExpandedAdvancedSettings ? 'chevron-up' : 'chevron-down']"
+            :icon="isExpandedAdvancedSettings ? faChevronUp : faChevronDown"
             class="h-3 w-3"
             aria-hidden="true"
           />

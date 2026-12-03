@@ -22,6 +22,8 @@ import { useUciPendingChangesStore } from '@/stores/standalone/uciPendingChanges
 import { ubusCall } from '@/lib/standalone/ubus'
 import DeleteFirewallRuleModal from './DeleteFirewallRuleModal.vue'
 import FirewallRulesTable from './FirewallRulesTable.vue'
+import { faCircleInfo, faCirclePlus } from '@fortawesome/free-solid-svg-icons'
+import { faBlockBrickFire } from '@nethesis/nethesis-solid-svg-icons'
 
 const props = defineProps({
   rulesType: {
@@ -303,7 +305,7 @@ function searchStringInRule(rule: FirewallRule, queryText: string) {
         @click="showCreateRuleDrawer"
       >
         <template #prefix>
-          <FontAwesomeIcon :icon="['fas', 'circle-plus']" aria-hidden="true" />
+          <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
         </template>
         {{ addRuleLabel }}</NeButton
       >
@@ -376,10 +378,10 @@ function searchStringInRule(rule: FirewallRule, queryText: string) {
       </div>
       <!-- empty state -->
       <template v-if="!loading.listRules && isEmpty(rules)">
-        <NeEmptyState :title="emptyStateTitle" :icon="['fas', 'block-brick-fire']" class="mt-4">
+        <NeEmptyState :title="emptyStateTitle" :icon="faBlockBrickFire" class="mt-4">
           <NeButton kind="primary" size="lg" @click="showCreateRuleDrawer">
             <template #prefix>
-              <FontAwesomeIcon :icon="['fas', 'circle-plus']" aria-hidden="true" />
+              <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
             </template>
             {{ addRuleLabel }}</NeButton
           >
@@ -390,7 +392,7 @@ function searchStringInRule(rule: FirewallRule, queryText: string) {
         <NeEmptyState
           :title="t('standalone.firewall_rules.no_rule_found')"
           :description="t('standalone.firewall_rules.try_changing_search_filter')"
-          :icon="['fas', 'circle-info']"
+          :icon="faCircleInfo"
           class="mt-4"
         >
           <NeButton kind="tertiary" @click="clearFilters">

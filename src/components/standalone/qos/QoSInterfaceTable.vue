@@ -11,11 +11,16 @@ import { NeDropdown } from '@nethesis/vue-components'
 import { NeButton } from '@nethesis/vue-components'
 import type { Zone } from '@/stores/standalone/firewall'
 import {
-  getZoneIcon,
+  getIconFromZone,
   getZoneIconForegroundStyle,
   getZoneIconBackgroundStyle
 } from '@/lib/standalone/network'
-import { faCircleCheck, faCircleXmark, faTrash } from '@fortawesome/free-solid-svg-icons'
+import {
+  faCircleCheck,
+  faCircleXmark,
+  faPenToSquare,
+  faTrash
+} from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 
@@ -94,7 +99,7 @@ function getZoneForInterface(item: QoSInterface) {
           )}`"
         >
           <font-awesome-icon
-            :icon="['fas', getZoneIcon(getZoneForInterface(item))]"
+            :icon="getIconFromZone(getZoneForInterface(item))"
             aria-hidden="true"
             :class="`h-5 w-5 ${getZoneIconForegroundStyle(getZoneForInterface(item))}`"
           />
@@ -111,7 +116,7 @@ function getZoneForInterface(item: QoSInterface) {
     <template #status="{ item }: { item: QoSInterface }">
       <div :class="['flex', 'flex-row', 'items-center', ...getCellClasses(item)]">
         <font-awesome-icon
-          :icon="['fas', !item.disabled ? 'circle-check' : 'circle-xmark']"
+          :icon="!item.disabled ? faCircleCheck : faCircleXmark"
           :class="[
             'mr-2',
             'h-5',
@@ -127,11 +132,7 @@ function getZoneForInterface(item: QoSInterface) {
       <div class="align-center flex justify-end">
         <NeButton kind="tertiary" @click="emit('edit', item)">
           <template #prefix>
-            <font-awesome-icon
-              :icon="['fas', 'pen-to-square']"
-              class="h-4 w-4"
-              aria-hidden="true"
-            />
+            <font-awesome-icon :icon="faPenToSquare" class="h-4 w-4" aria-hidden="true" />
           </template>
           {{ t('common.edit') }}
         </NeButton>

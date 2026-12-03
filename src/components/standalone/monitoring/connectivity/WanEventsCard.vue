@@ -19,6 +19,7 @@ import {
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { WanEvent } from '../ConnectivityMonitor.vue'
+import { faCircleCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps<{
   wan: string
@@ -62,7 +63,7 @@ const { currentPage, paginatedItems } = useItemPagination(() => props.wanEvents,
           <NeTableCell :data-label="t('standalone.real_time_monitor.event')">
             <div class="flex items-center gap-2">
               <font-awesome-icon
-                :icon="['fas', item.status ? 'circle-check' : 'circle-xmark']"
+                :icon="item.status ? faCircleCheck : faCircleXmark"
                 :class="[
                   'h-4 w-4',
                   item.status

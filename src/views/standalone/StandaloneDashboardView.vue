@@ -24,6 +24,13 @@ import { useAccountInfo } from '@/composables/useAccountInfo'
 import { isManagedByController } from '@/lib/deployment'
 import HideAdminsWarningModal from '@/components/standalone/dashboard/HideAdminsWarningModal.vue'
 import { ref } from 'vue'
+import {
+  faCircleInfo,
+  faEarthAmericas,
+  faGlobe,
+  faShield,
+  faWifi
+} from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -79,7 +86,7 @@ function goTo(path: string) {
       <!-- internet connection -->
       <InternetConnectionCard />
       <!-- multiwan -->
-      <ServiceCard service-name="mwan" has-status :icon="['fas', 'earth-americas']">
+      <ServiceCard service-name="mwan" has-status :icon="faEarthAmericas">
         <template #title>
           <NeLink @click="goTo('/network/multi-wan')">
             {{ t('standalone.dashboard.multiwan') }}
@@ -96,7 +103,7 @@ function goTo(path: string) {
           name: 'openvpn_rw',
           label: t('standalone.dashboard.clients_connected')
         }"
-        :icon="['fas', 'globe']"
+        :icon="faGlobe"
       >
         <template #title>
           <NeLink @click="goTo('/vpn/openvpn-rw')">
@@ -135,7 +142,7 @@ function goTo(path: string) {
       <!-- IPS -->
       <IpsServiceCard />
       <!-- threat shield dns -->
-      <ServiceCard service-name="threat_shield_dns" has-status :icon="['fas', 'shield']">
+      <ServiceCard service-name="threat_shield_dns" has-status :icon="faShield">
         <template #title>
           <NeLink @click="goTo('/security/threat-shield-dns')">
             {{ t('standalone.threat_shield_dns.title') }}
@@ -143,7 +150,7 @@ function goTo(path: string) {
         </template>
       </ServiceCard>
       <!-- hotspot -->
-      <ServiceCard service-name="dedalo" has-status :icon="['fas', 'wifi']">
+      <ServiceCard service-name="dedalo" has-status :icon="faWifi">
         <template #title>
           <NeLink @click="goTo('/network/hotspot')">
             {{ t('standalone.dashboard.hotspot') }}
@@ -157,7 +164,7 @@ function goTo(path: string) {
           label: ''
         }"
         :title="t('standalone.dashboard.known_hosts')"
-        :icon="['fas', 'circle-info']"
+        :icon="faCircleInfo"
       />
       <BackupStatusCard />
       <HaStatusCard />

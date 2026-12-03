@@ -46,6 +46,7 @@ import {
 import { cloneDeep, isEmpty, toUpper } from 'lodash-es'
 import { ref, watch, computed, type PropType, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons'
 
 export type DeviceType = 'physical' | 'logical'
 
@@ -1177,7 +1178,7 @@ async function listZonesForDeviceConfig() {
           >
             <template #suffix>
               <font-awesome-icon
-                :icon="['fas', isExpandedAdvancedSettings ? 'chevron-up' : 'chevron-down']"
+                :icon="isExpandedAdvancedSettings ? faChevronUp : faChevronDown"
                 class="h-3 w-3"
                 aria-hidden="true"
               />

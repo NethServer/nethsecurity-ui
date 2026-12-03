@@ -20,7 +20,12 @@ import {
 } from '@nethesis/vue-components'
 import { ref, type PropType } from 'vue'
 import { library as faLibrary } from '@fortawesome/fontawesome-svg-core'
-import { faCloud, faMagnifyingGlassPlus, faTrash } from '@fortawesome/free-solid-svg-icons'
+import {
+  faCloud,
+  faMagnifyingGlassPlus,
+  faPenToSquare,
+  faTrash
+} from '@fortawesome/free-solid-svg-icons'
 import type { DomainSet } from '@/composables/useDomainSets'
 
 const props = defineProps({
@@ -95,7 +100,7 @@ function getKebabMenuItems(domainSet: DomainSet) {
         <!-- name -->
         <NeTableCell :data-label="t('standalone.objects.name')">
           <div class="flex items-center gap-2">
-            <font-awesome-icon :icon="['fas', 'cloud']" class="h-4 w-4" aria-hidden="true" />
+            <font-awesome-icon :icon="faCloud" class="h-4 w-4" aria-hidden="true" />
             {{ item.name }}
             <NeBadge
               v-if="!item.used"
@@ -122,11 +127,7 @@ function getKebabMenuItems(domainSet: DomainSet) {
             <!-- edit button -->
             <NeButton kind="tertiary" size="lg" @click="emit('editDomainSet', item)">
               <template #prefix>
-                <font-awesome-icon
-                  :icon="['fas', 'pen-to-square']"
-                  class="h-4 w-4"
-                  aria-hidden="true"
-                />
+                <font-awesome-icon :icon="faPenToSquare" class="h-4 w-4" aria-hidden="true" />
               </template>
               {{ t('common.edit') }}
             </NeButton>

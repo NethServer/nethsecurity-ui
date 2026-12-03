@@ -4,7 +4,7 @@ import { getAxiosErrorMessage, NeBadgeV2, NeCard, NeLink } from '@nethesis/vue-c
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faCheck, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faCheck, faNetworkWired, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useQuery } from '@tanstack/vue-query'
 import { ubusCall } from '@/lib/standalone/ubus.ts'
 import { DASHBOARD_REFRESH_INTERVAL } from '@/composables/useDashboardOverview'
@@ -40,7 +40,7 @@ const errorDescription = computed(() => (isError.value ? t(getAxiosErrorMessage(
   <NeCard
     :error-description="errorDescription"
     :error-title="errorTitle"
-    :icon="['fas', 'network-wired']"
+    :icon="faNetworkWired"
     :loading="isPending"
     :skeleton-lines="2"
   >

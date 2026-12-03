@@ -23,7 +23,7 @@ import { usePolicyForm } from '@/composables/usePolicyForm'
 import { MessageBag, validateRequired } from '@/lib/validation'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { useFirewallStore, Zone } from '@/stores/standalone/firewall'
-import { faPlus } from '@fortawesome/free-solid-svg-icons'
+import { faPlus, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { ubusCall, ValidationError } from '@/lib/standalone/ubus'
 import type { AxiosError } from 'axios'
 
@@ -185,7 +185,7 @@ function submit() {
                 :disabled="policyForm.isTrashButtonDisabled"
                 @click="policyForm.removePriority(priorityIndex, index)"
               >
-                <FontAwesomeIcon :icon="['fas', 'trash']" />
+                <FontAwesomeIcon :icon="faTrash" />
               </NeButton>
             </div>
           </template>

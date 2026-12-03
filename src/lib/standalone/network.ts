@@ -273,41 +273,6 @@ export function getIconFromZone(zone?: string): IconDefinition {
   }
 }
 
-/**
- * Get the icon name for a specific zone
- * @param zoneName
- * @deprecated Use getIconFromZone instead
- * @see getIconFromZone
- */
-export function getZoneIcon(zoneName: string) {
-  if (isWireguardZone(zoneName)) {
-    zoneName = 'vpn'
-  }
-  switch (zoneName) {
-    case 'lan':
-      return 'location-dot'
-    case 'wan':
-      return 'earth-americas'
-    case 'guest':
-      return 'users'
-    case 'dmz':
-      return 'shield'
-    case 'hotspot':
-      return 'wifi'
-    case 'rwopenvpn':
-    case 'openvpn':
-    case 'ipsec':
-    case 'vpn':
-      return 'globe'
-    case 'unassigned':
-      return 'unlock'
-    case 'unknown':
-      return 'warning'
-    default:
-      return 'star'
-  }
-}
-
 export function getZoneIconBackgroundStyle(zoneName: string | undefined) {
   if (!zoneName) {
     return 'bg-gray-100 dark:bg-gray-500'

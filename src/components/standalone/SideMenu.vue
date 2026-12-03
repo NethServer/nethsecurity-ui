@@ -11,11 +11,36 @@ import { isEmpty } from 'lodash-es'
 import { onMounted, ref, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+import {
+  faChevronDown,
+  faChevronUp,
+  faChartLine as fasChartLine,
+  faGlobe as fasGlobe,
+  faHouse as fasHouse,
+  faList as fasList,
+  faNetworkWired as fasNetworkWired,
+  faServer as fasServer,
+  faShieldHalved as fasShieldHalved,
+  faUserGroup as fasUserGroup
+} from '@fortawesome/free-solid-svg-icons'
+import { faBlockBrickFire as fasBlockBrickFire } from '@nethesis/nethesis-solid-svg-icons'
+import {
+  faBlockBrickFire as falBlockBrickFire,
+  faChartLine as falChartLine,
+  faGlobe as falGlobe,
+  faHouse as falHouse,
+  faList as falList,
+  faNetworkWired as falNetworkWired,
+  faServer as falServer,
+  faShieldHalved as falShieldHalved,
+  faUserGroup as falUserGroup
+} from '@nethesis/nethesis-light-svg-icons'
 
 interface MenuItem {
   name: string
   to: string
-  icon?: string
+  icon?: { active: IconDefinition; inactive: IconDefinition }
   children?: MenuItem[]
 }
 
@@ -34,11 +59,15 @@ const menuExpanded: any = ref({
 })
 
 const navigation: Ref<MenuItem[]> = ref([
-  { name: 'standalone.dashboard.title', to: 'dashboard', icon: 'house' },
+  {
+    name: 'standalone.dashboard.title',
+    to: 'dashboard',
+    icon: { active: fasHouse, inactive: falHouse }
+  },
   {
     name: 'standalone.monitoring.title',
     to: 'monitoring',
-    icon: 'chart-line',
+    icon: { active: fasChartLine, inactive: falChartLine },
     children: [
       {
         name: 'standalone.real_time_monitor.title',
@@ -64,7 +93,7 @@ const navigation: Ref<MenuItem[]> = ref([
   },
   {
     name: 'standalone.system.title',
-    icon: 'server',
+    icon: { active: fasServer, inactive: falServer },
     to: 'system',
     children: [
       { name: 'standalone.subscription.title', to: 'system/subscription' },
@@ -106,7 +135,7 @@ const navigation: Ref<MenuItem[]> = ref([
   {
     name: 'standalone.network.title',
     to: 'network',
-    icon: 'network-wired',
+    icon: { active: fasNetworkWired, inactive: falNetworkWired },
     children: [
       {
         name: 'standalone.interfaces_and_devices.title',
@@ -141,7 +170,7 @@ const navigation: Ref<MenuItem[]> = ref([
   {
     name: 'standalone.user_objects.title',
     to: 'users-objects',
-    icon: 'user-group',
+    icon: { active: fasUserGroup, inactive: falUserGroup },
     children: [
       {
         name: 'standalone.users_database.title',
@@ -156,7 +185,7 @@ const navigation: Ref<MenuItem[]> = ref([
   {
     name: 'standalone.firewall.title',
     to: 'firewall',
-    icon: 'block-brick-fire',
+    icon: { active: fasBlockBrickFire, inactive: falBlockBrickFire },
     children: [
       {
         name: 'standalone.port_forward.title',
@@ -183,7 +212,7 @@ const navigation: Ref<MenuItem[]> = ref([
   {
     name: 'standalone.security.title',
     to: 'security',
-    icon: 'shield-halved',
+    icon: { active: fasShieldHalved, inactive: falShieldHalved },
     children: [
       {
         name: 'standalone.threat_shield.title',
@@ -211,7 +240,7 @@ const navigation: Ref<MenuItem[]> = ref([
   {
     name: 'standalone.vpn.title',
     to: 'vpn',
-    icon: 'globe',
+    icon: { active: fasGlobe, inactive: falGlobe },
     children: [
       {
         name: 'standalone.openvpn_rw.title',
@@ -231,7 +260,7 @@ const navigation: Ref<MenuItem[]> = ref([
       }
     ]
   },
-  { name: 'standalone.logs.title', to: 'logs', icon: 'list' }
+  { name: 'standalone.logs.title', to: 'logs', icon: { active: fasList, inactive: falList } }
 ])
 
 onMounted(() => {
@@ -279,7 +308,7 @@ function loadMenuItemsExpanded() {
         ]"
       >
         <font-awesome-icon
-          :icon="[isCurrentRoute(item.to) ? 'fas' : 'fal', item.icon]"
+          :icon="isCurrentRoute(item.to) ? item.icon?.active : item.icon?.inactive"
           class="h-6 w-8 shrink-0"
           aria-hidden="true"
         />
@@ -299,7 +328,7 @@ function loadMenuItemsExpanded() {
       >
         <div class="flex items-center gap-x-3">
           <font-awesome-icon
-            :icon="[isCurrentRoute(item.to) ? 'fas' : 'fal', item.icon]"
+            :icon="isCurrentRoute(item.to) ? item.icon?.active : item.icon?.inactive"
             class="h-6 w-8 shrink-0"
             aria-hidden="true"
           />
@@ -308,7 +337,7 @@ function loadMenuItemsExpanded() {
           </span>
         </div>
         <font-awesome-icon
-          :icon="['fas', menuExpanded[item.to] ? 'chevron-up' : 'chevron-down']"
+          :icon="menuExpanded[item.to] ? faChevronUp : faChevronDown"
           class="ml-2 h-3 w-3 shrink-0"
           aria-hidden="true"
         />

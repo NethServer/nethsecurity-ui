@@ -23,7 +23,7 @@ import { ref, computed, watch } from 'vue'
 import { useQuery, keepPreviousData } from '@tanstack/vue-query'
 import { useRouteQuery } from '@vueuse/router'
 import { refDebounced } from '@vueuse/core'
-import { faClockRotateLeft } from '@fortawesome/free-solid-svg-icons'
+import { faCircleArrowDown, faClockRotateLeft } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 
@@ -263,11 +263,7 @@ async function downloadAllHistory() {
           @click="downloadAllHistory()"
         >
           <template #prefix>
-            <font-awesome-icon
-              :icon="['fas', 'fa-circle-arrow-down']"
-              class="h-4 w-4"
-              aria-hidden="true"
-            />
+            <font-awesome-icon :icon="faCircleArrowDown" class="h-4 w-4" aria-hidden="true" />
           </template>
           {{ t('standalone.openvpn_rw.history.download_history') }}
         </NeButton>

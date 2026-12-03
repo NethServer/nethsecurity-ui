@@ -35,7 +35,7 @@ function getRecord(record: string) {
   <NeTooltip placement="top" class="shrink-0">
     <template #trigger>
       <NeLink class="flex items-center gap-1.5">
-        <font-awesome-icon :icon="['fas', 'cloud']" class="h-4 w-4" aria-hidden="true" />
+        <font-awesome-icon :icon="faCloud" class="h-4 w-4" aria-hidden="true" />
         {{ getRecord(domainSetId)?.name || '-' }}
       </NeLink>
     </template>

@@ -18,6 +18,7 @@ import {
   validateRequiredOption
 } from '@/lib/validation'
 import { useThreatShieldStore } from '@/stores/standalone/threatShield'
+import { faFloppyDisk } from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 const tsStore = useThreatShieldStore()
@@ -243,11 +244,7 @@ onMounted(() => {
                 @click="saveSettings()"
               >
                 <template #prefix>
-                  <font-awesome-icon
-                    :icon="['fas', 'floppy-disk']"
-                    class="h-4 w-4"
-                    aria-hidden="true"
-                  />
+                  <font-awesome-icon :icon="faFloppyDisk" class="h-4 w-4" aria-hidden="true" />
                 </template>
                 {{ t('common.save') }}
               </NeButton>

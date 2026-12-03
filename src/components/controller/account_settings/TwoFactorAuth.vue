@@ -21,6 +21,15 @@ import {
 import ConfigureTwoFaDrawer from '@/components/controller/account_settings/two_fa/ConfigureTwoFaDrawer.vue'
 import RevokeTwoFaModal from '@/components/controller/account_settings/two_fa/RevokeTwoFaModal.vue'
 import { useLoginStore } from '@/stores/controller/controllerLogin'
+import {
+  faCheck,
+  faChevronDown,
+  faChevronUp,
+  faCircleCheck,
+  faCircleInfo,
+  faCopy,
+  faWrench
+} from '@fortawesome/free-solid-svg-icons'
 
 const { t } = useI18n()
 const loginStore = useLoginStore()
@@ -123,7 +132,7 @@ function hideStoreRecoveryCodesReminder() {
     <template v-else>
       <div class="flex items-center">
         <font-awesome-icon
-          :icon="['fas', isTwoFaEnabled ? 'circle-check' : 'circle-info']"
+          :icon="isTwoFaEnabled ? faCircleCheck : faCircleInfo"
           :class="[
             'mr-2',
             'h-4',
@@ -147,7 +156,7 @@ function hideStoreRecoveryCodesReminder() {
         <div class="flex gap-6">
           <NeButton kind="secondary" size="lg" @click="showConfigureTwoFaDrawer">
             <template #prefix>
-              <font-awesome-icon :icon="['fas', 'wrench']" aria-hidden="true" />
+              <font-awesome-icon :icon="faWrench" aria-hidden="true" />
             </template>
             {{ t('standalone.two_fa.reconfigure_two_fa') }}
           </NeButton>
@@ -191,7 +200,7 @@ function hideStoreRecoveryCodesReminder() {
             {{ t('standalone.two_fa.show_codes') }}
             <template #suffix>
               <font-awesome-icon
-                :icon="['fas', isShownRecoveryCodes ? 'chevron-up' : 'chevron-down']"
+                :icon="isShownRecoveryCodes ? faChevronUp : faChevronDown"
                 class="h-4 w-4"
                 aria-hidden="true"
               />
@@ -211,7 +220,7 @@ function hideStoreRecoveryCodesReminder() {
               <NeButton kind="tertiary" size="lg" class="mt-2 -ml-2.5" @click="copyRecoveryCodes">
                 <template #prefix>
                   <font-awesome-icon
-                    :icon="['fas', recoveryCodesJustCopied ? 'check' : 'copy']"
+                    :icon="recoveryCodesJustCopied ? faCheck : faCopy"
                     class="h-4 w-4"
                     aria-hidden="true"
                   />

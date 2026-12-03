@@ -22,6 +22,7 @@ import {
 import { cloneDeep } from 'lodash-es'
 import { ref, watch, computed, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps({
   networkConfig: {
@@ -259,7 +260,7 @@ function validate() {
           {{ t('common.advanced_settings') }}
           <template #suffix>
             <font-awesome-icon
-              :icon="['fas', showAdvancedSettings ? 'chevron-up' : 'chevron-down']"
+              :icon="showAdvancedSettings ? faChevronUp : faChevronDown"
               class="h-4 w-4"
               aria-hidden="true"
             />

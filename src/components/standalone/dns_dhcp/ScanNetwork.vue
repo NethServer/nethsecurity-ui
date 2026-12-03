@@ -23,7 +23,7 @@ import ScanResultsTable from './ScanResultsTable.vue'
 import CreateOrEditStaticLeaseDrawer from './CreateOrEditStaticLeaseDrawer.vue'
 import CreateOrEditDnsRecordDrawer from './CreateOrEditDnsRecordDrawer.vue'
 import { ubusCall } from '@/lib/standalone/ubus'
-import { faSearch } from '@fortawesome/free-solid-svg-icons'
+import { faCircleInfo, faNetworkWired, faSearch } from '@fortawesome/free-solid-svg-icons'
 import type { StaticLease } from './StaticLeases.vue'
 
 export interface ScanInterface {
@@ -216,7 +216,7 @@ function addDnsRecord(scanResult: ScanResult) {
         <NeEmptyState
           v-if="!isLoadingData && Object.keys(interfaces).length == 0"
           :title="t('standalone.dns_dhcp.no_interface_configured')"
-          :icon="['fas', 'circle-info']"
+          :icon="faCircleInfo"
         />
         <div v-else class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
           <!-- interface cards skeleton -->
@@ -252,13 +252,13 @@ function addDnsRecord(scanResult: ScanResult) {
             :title="
               t('standalone.dns_dhcp.scan_no_results_empty_state', { iface: scanningInterface })
             "
-            :icon="['fas', 'circle-info']"
+            :icon="faCircleInfo"
           />
           <!-- scan not requested yet -->
           <NeEmptyState
             v-else
             :title="t('standalone.dns_dhcp.scan_not_requested_empty_state')"
-            :icon="['fas', 'network-wired']"
+            :icon="faNetworkWired"
           />
         </template>
         <template v-else>

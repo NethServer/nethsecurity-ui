@@ -21,7 +21,12 @@ import { getProductName } from '@/lib/config'
 import { useNotificationsStore } from '@/stores/notifications'
 import { useSystemActionStore } from '@/stores/standalone/systemAction'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faBoxOpen, faCircleArrowUp } from '@fortawesome/free-solid-svg-icons'
+import {
+  faArrowsRotate,
+  faBoxOpen,
+  faCircleArrowUp,
+  faCircleInfo
+} from '@fortawesome/free-solid-svg-icons'
 import { useAccountInfo } from '@/composables/useAccountInfo'
 import SuperuserOnlyTooltip from '@/components/standalone/SuperuserOnlyTooltip.vue'
 export type PackageUpdate = {
@@ -255,7 +260,7 @@ onMounted(() => {
         >
           <template #prefix>
             <font-awesome-icon
-              :icon="['fas', 'arrows-rotate']"
+              :icon="faArrowsRotate"
               class="h-4 w-4"
               aria-hidden="true" /></template
           >{{ t('standalone.update.check_for_fixes') }}</NeButton
@@ -292,7 +297,7 @@ onMounted(() => {
       </p>
       <div class="mb-4 flex flex-row items-start gap-x-2">
         <FontAwesomeIcon
-          :icon="['fas', 'circle-info']"
+          :icon="faCircleInfo"
           class="h-4 w-4 text-indigo-500 dark:text-indigo-300"
         />
         <p class="text-sm font-normal text-gray-500 dark:text-gray-400">
@@ -301,7 +306,7 @@ onMounted(() => {
       </div>
       <div class="mb-4 flex flex-row items-start gap-x-2">
         <FontAwesomeIcon
-          :icon="['fas', 'circle-info']"
+          :icon="faCircleInfo"
           class="h-4 w-4 text-indigo-500 dark:text-indigo-300"
         />
         <p class="text-sm font-normal text-gray-500 dark:text-gray-400">
@@ -360,7 +365,7 @@ onMounted(() => {
           @click="showEditScheduleDrawer"
           ><template #prefix>
             <font-awesome-icon
-              :icon="['fas', 'arrows-rotate']"
+              :icon="faArrowsRotate"
               class="h-4 w-4"
               aria-hidden="true" /></template
           >{{ t('standalone.update.update_system') }}</NeButton

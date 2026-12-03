@@ -8,6 +8,7 @@ import { NeBadgeV2, NeCard, getAxiosErrorMessage } from '@nethesis/vue-component
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import {
   useDashboardOverview,
   type DashboardCounterName,
@@ -25,7 +26,7 @@ const props = defineProps<{
   hasStatus?: boolean
   counter?: CardCounter
   title?: string
-  icon?: string[]
+  icon?: IconDefinition
 }>()
 
 const { t } = useI18n()

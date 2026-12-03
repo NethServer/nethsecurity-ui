@@ -9,7 +9,12 @@ import {
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faCheck, faTriangleExclamation, faXmark } from '@fortawesome/free-solid-svg-icons'
+import {
+  faCheck,
+  faServer,
+  faTriangleExclamation,
+  faXmark
+} from '@fortawesome/free-solid-svg-icons'
 import { useQuery } from '@tanstack/vue-query'
 import { ubusCall } from '@/lib/standalone/ubus'
 import { DASHBOARD_REFRESH_INTERVAL } from '@/composables/useDashboardOverview'
@@ -99,7 +104,7 @@ function getBadgeIcon(status: string) {
   <NeCard
     :error-description="errorDescription"
     :error-title="errorTitle"
-    :icon="['fas', 'server']"
+    :icon="faServer"
     :loading="isPending"
     :skeleton-lines="2"
   >

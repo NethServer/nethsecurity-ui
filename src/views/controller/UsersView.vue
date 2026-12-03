@@ -21,6 +21,7 @@ import CreateOrEditUserDrawer from '@/components/controller/users/CreateOrEditUs
 import DeleteUserModal from '@/components/controller/users/DeleteUserModal.vue'
 import { useNotificationsStore } from '@/stores/notifications'
 import { useUnitGroupsStore } from '@/stores/controller/unit_groups'
+import { faCirclePlus, faUserGroup } from '@fortawesome/free-solid-svg-icons'
 
 const accountsStore = useAccountsStore()
 const notificationsStore = useNotificationsStore()
@@ -91,7 +92,7 @@ onMounted(() => {
           @click="openCreateEditDrawer()"
         >
           <template #prefix>
-            <font-awesome-icon :icon="['fas', 'circle-plus']" class="h-4 w-4" aria-hidden="true" />
+            <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" />
           </template>
           {{ t('controller.users.add_user') }}
         </NeButton>
@@ -123,22 +124,18 @@ onMounted(() => {
       <NeEmptyState
         v-if="accountsStore.accounts.length == 0"
         :title="t('controller.users.no_users_found')"
-        :icon="['fas', 'user-group']"
+        :icon="faUserGroup"
       >
         <NeButton kind="primary" @click="openCreateEditDrawer()"
           ><template #prefix>
-            <font-awesome-icon
-              :icon="['fas', 'circle-plus']"
-              class="h-4 w-4"
-              aria-hidden="true"
-            /> </template
+            <font-awesome-icon :icon="faCirclePlus" class="h-4 w-4" aria-hidden="true" /> </template
           >{{ t('controller.users.add_user') }}</NeButton
         >
       </NeEmptyState>
       <NeEmptyState
         v-else-if="filteredAccounts.length == 0"
         :title="t('controller.users.no_users_found')"
-        :icon="['fas', 'user-group']"
+        :icon="faUserGroup"
       />
       <UsersTable
         v-else

@@ -762,6 +762,8 @@ const error = computed(
           :options="rangeOptions"
           :selected="customRange ? '' : preset"
           :label="rangeLabel"
+          :start="selectedRange.start"
+          :end="selectedRange.end"
           @select="selectPreset"
           @apply="setCustomRange"
         />

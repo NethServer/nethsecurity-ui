@@ -4,64 +4,100 @@
 -->
 
 <script setup lang="ts">
-import { ref, watch, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { NeInlineNotification, NeModal, NeSkeleton } from '@nethesis/vue-components'
+import { useQuery } from '@tanstack/vue-query'
+import { refDebounced } from '@vueuse/core'
+import {
+  NeHeading,
+  NeInlineNotification,
+  NeModal,
+  NeSkeleton,
+  NeSpinner,
+  byteFormat1024,
+  formatDateLoc,
+  getAxiosErrorMessage
+} from '@nethesis/vue-components'
 import { getControllerApiEndpoint } from '@/lib/config'
 import { useLoginStore } from '@/stores/controller/controllerLogin'
 import axios from 'axios'
+
+type PlatformInfo = Record<string, string | number>
+
+type PlatformInfoResponse = {
+  data: PlatformInfo
+}
 
 const props = defineProps<{
   visible: boolean
 }>()
 
 const emit = defineEmits(['close'])
-const platformInfo = ref<Record<string, string | number>>({})
-const platformInfoError = ref<string | null>(null)
-const isLoading = ref(false)
 const loginStore = useLoginStore()
 
 const { t } = useI18n()
 
+// storage fields, shown in their own section in this order
+const STORAGE_BYTES_KEYS = [
+  'logs_storage_bytes',
+  'system_metrics_storage_bytes',
+  'traffic_metrics_storage_bytes',
+  'total_storage_bytes'
+]
+const STORAGE_UPDATED_AT_KEY = 'storage_updated_at'
+
+// loaded every time the modal opens
+const {
+  data: platformInfo,
+  isPending,
+  isFetching,
+  isError,
+  error
+} = useQuery({
+  queryKey: ['controller', 'platform'],
+  queryFn: async ({ signal }) => {
+    const res = await axios.get<PlatformInfoResponse>(`${getControllerApiEndpoint()}/platform`, {
+      headers: {
+        Authorization: `Bearer ${loginStore.token}`
+      },
+      signal
+    })
+    return res.data
+  },
+  select: (res) => res.data,
+  enabled: computed(() => props.visible)
+})
+
+// shown only when a refresh takes more than 500 ms, and for at least 500 ms
+const isUpdating = refDebounced(
+  computed(() => isFetching.value && !isPending.value),
+  500
+)
+
+const generalInfo = computed(() =>
+  Object.entries(platformInfo.value ?? {}).filter(
+    ([key]) => !STORAGE_BYTES_KEYS.includes(key) && key !== STORAGE_UPDATED_AT_KEY
+  )
+)
+
+// missing until the controller calculates the storage usage the first time
+const storageInfo = computed(() => {
+  const info = platformInfo.value ?? {}
+  const rows = STORAGE_BYTES_KEYS.filter((key) => key in info).map((key) => [
+    key,
+    byteFormat1024(Number(info[key]))
+  ])
+  if (rows.length && STORAGE_UPDATED_AT_KEY in info) {
+    // the API returns a unix timestamp in seconds
+    const updatedAt = new Date(Number(info[STORAGE_UPDATED_AT_KEY]) * 1000)
+    rows.push([STORAGE_UPDATED_AT_KEY, formatDateLoc(updatedAt, 'PPpp')])
+  }
+  return rows
+})
+
 function close() {
   emit('close')
 }
-
-async function loadPlatformInfo() {
-  try {
-    isLoading.value = true
-    platformInfoError.value = null
-
-    const { data } = await axios.get(`${getControllerApiEndpoint()}/platform`, {
-      headers: {
-        Authorization: `Bearer ${loginStore.token}`
-      }
-    })
-    platformInfo.value = data.data
-  } catch (err: any) {
-    platformInfoError.value = err?.message || t('error.generic_error')
-  } finally {
-    isLoading.value = false
-  }
-}
-
-// Watch the visible prop and load platform info when it becomes true
-watch(
-  () => props.visible,
-  (isVisible) => {
-    if (isVisible) {
-      loadPlatformInfo()
-    }
-  },
-  { immediate: true }
-)
-
-// Also load on component mount as a fallback
-onMounted(() => {
-  if (props.visible) {
-    loadPlatformInfo()
-  }
-})
 </script>
 
 <template>
@@ -75,27 +111,39 @@ onMounted(() => {
     @close="close"
     @primary-click="close"
   >
-    <div class="d-flex flex-column align-items-center my-3">
-      <div v-if="isLoading" class="w-100">
-        <NeSkeleton v-if="isLoading" :lines="4" />
+    <div class="my-3 space-y-6">
+      <div v-if="isUpdating" class="flex items-center gap-2 text-sm text-secondary-neutral">
+        <NeSpinner size="4" />
+        {{ t('common.updating') }}
       </div>
       <NeInlineNotification
-        v-else-if="platformInfoError"
+        v-if="isError"
         kind="error"
-        :title="t('error.generic_error')"
-        :description="platformInfoError"
-        class="my-2"
+        :title="t('error.cannot_retrieve_controller_info')"
+        :description="t(getAxiosErrorMessage(error))"
       />
-      <div v-else class="w-100">
-        <table class="table-sm table">
-          <tbody>
-            <tr v-for="(value, key) in platformInfo" :key="key">
-              <th class="pe-3">{{ t(`common.platform.${key}`, key) }}</th>
-              <td>{{ value }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <NeSkeleton v-if="isPending && !isError" :lines="4" />
+      <template v-else-if="platformInfo">
+        <dl class="flex flex-col gap-1 text-sm">
+          <div v-for="[key, value] in generalInfo" :key="key" class="flex gap-6">
+            <dt class="w-40 shrink-0 font-medium text-secondary-neutral">
+              {{ t(`common.platform.${key}`, key) }}
+            </dt>
+            <dd class="text-primary-neutral">{{ value }}</dd>
+          </div>
+        </dl>
+        <div v-if="storageInfo.length">
+          <NeHeading tag="h6" class="mb-3">{{ t('common.platform.storage') }}</NeHeading>
+          <dl class="flex flex-col gap-1 text-sm">
+            <div v-for="[key, value] in storageInfo" :key="key" class="flex gap-6">
+              <dt class="w-40 shrink-0 font-medium text-secondary-neutral">
+                {{ t(`common.platform.${key}`) }}
+              </dt>
+              <dd class="text-primary-neutral">{{ value }}</dd>
+            </div>
+          </dl>
+        </div>
+      </template>
     </div>
   </NeModal>
 </template>

@@ -34,11 +34,6 @@
       "count": 2
     }
   },
-  "src/components/controller/PlatformInfoModal.vue": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    }
-  },
   "src/components/controller/account_settings/ChangePasswordDrawer.vue": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1

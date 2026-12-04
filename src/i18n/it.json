@@ -48,7 +48,13 @@
     "platform": {
       "controller_version": "Versione controller",
       "logs_retention_days": "Giorni retention dei log",
+      "logs_storage_bytes": "Log",
       "metrics_retention_days": "Giorni retention delle metriche",
+      "storage": "Storage",
+      "storage_updated_at": "Ultimo aggiornamento",
+      "system_metrics_storage_bytes": "Metriche di sistema",
+      "total_storage_bytes": "Totale",
+      "traffic_metrics_storage_bytes": "Metriche di traffico",
       "vpn_network": "Rete VPN",
       "vpn_port": "Porta VPN"
     },
@@ -81,7 +87,8 @@
     "reset_filters": "Azzera filtri",
     "time_range": "Intervallo di tempo",
     "absolute_time_range": "Intervallo di tempo assoluto",
-    "quick_ranges": "Intervalli rapidi"
+    "quick_ranges": "Intervalli rapidi",
+    "updating": "Aggiornamento…"
   },
   "error": {
     "generic_error": "Qualcosa è andato storto",
@@ -483,7 +490,8 @@
     "url_already_present": "Questo URL è già usato da un'altra allowlist",
     "invalid_duration": "Durata non valida",
     "session_busy": "Un'altra sessione di Live trace è già in corso",
-    "collector_not_started": "Impossibile avviare Live trace. Riprova tra qualche secondo."
+    "collector_not_started": "Impossibile avviare Live trace. Riprova tra qualche secondo.",
+    "cannot_retrieve_controller_info": "Impossibile recuperare le informazioni del controller"
   },
   "login": {
     "sign_in": "Accedi",

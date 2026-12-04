@@ -296,13 +296,34 @@ function checkIsClientTunnel(item: ServerTunnel | ClientTunnel): item is ClientT
           </template>
         </NeTableCell>
         <NeTableCell :data-label="t('standalone.openvpn_tunnel.topology')">
-          <p :class="[...getCellClasses(item)]">
-            {{
-              item.topology === 'subnet'
-                ? t('standalone.openvpn_tunnel.subnet')
-                : t('standalone.openvpn_tunnel.p2p')
-            }}
+          <p v-if="item.topology === 'subnet'" :class="[...getCellClasses(item)]">
+            {{ t('standalone.openvpn_tunnel.subnet') }}
           </p>
+          <span v-else class="flex items-center gap-2">
+            <p :class="[...getCellClasses(item)]">{{ t('standalone.openvpn_tunnel.p2p') }}</p>
+            <NeTooltip class="flex">
+              <template #trigger>
+                <button
+                  type="button"
+                  class="-my-1 inline-flex rounded-md p-1 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden dark:focus-visible:ring-primary-300"
+                  :aria-label="t('standalone.openvpn_tunnel.p2p_deprecated_topology')"
+                >
+                  <FontAwesomeIcon
+                    :icon="faTriangleExclamation"
+                    class="h-4 w-4 text-amber-700 dark:text-amber-500"
+                    aria-hidden="true"
+                  />
+                </button>
+              </template>
+              <template #content>
+                {{
+                  checkIsClientTunnel(item)
+                    ? t('standalone.openvpn_tunnel.p2p_deprecated_client_tooltip')
+                    : t('standalone.openvpn_tunnel.p2p_deprecated_server_tooltip')
+                }}
+              </template>
+            </NeTooltip>
+          </span>
         </NeTableCell>
         <NeTableCell
           v-if="!checkIsClientTunnel(item)"

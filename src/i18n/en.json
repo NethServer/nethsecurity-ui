@@ -486,7 +486,8 @@
     "cannot_delete_custom_feed": "Cannot delete custom feed",
     "invalid_duration": "Invalid duration",
     "session_busy": "Another live trace session is already running",
-    "collector_not_started": "Live trace could not start. Try again in a few seconds."
+    "collector_not_started": "Live trace could not start. Try again in a few seconds.",
+    "static_key_deprecated": "The P2P topology is deprecated. Use the subnet topology."
   },
   "ne_text_input": {
     "show_password": "Show password",
@@ -2403,6 +2404,8 @@
       "auto": "Auto",
       "server_client_negotiation": "Server/client negotiation",
       "p2p": "P2P",
+      "p2p_deprecated": "Deprecated",
+      "p2p_deprecated_new_server": "Deprecated, not available for new server tunnels",
       "tcp": "TCP",
       "udp": "UDP",
       "local_p2p_ip": "Local P2P IP",

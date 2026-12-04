@@ -4,7 +4,7 @@
 -->
 
 <script setup lang="ts">
-import { ref, toRefs, watch } from 'vue'
+import { computed, ref, toRefs, watch } from 'vue'
 import {
   MessageBag,
   validateHost,
@@ -162,16 +162,22 @@ const compressionOptions = [
   }
 ]
 
-const topologyOptions = [
+// static key (p2p) servers are deprecated: existing tunnels and clients can still use it
+const isNewServerTunnel = computed(() => !props.isClientTunnel && !props.itemToEdit)
+const topologyOptions = computed(() => [
   {
     id: 'subnet',
     label: t('standalone.openvpn_tunnel.subnet')
   },
   {
     id: 'p2p',
-    label: t('standalone.openvpn_tunnel.p2p')
+    label: t('standalone.openvpn_tunnel.p2p'),
+    description: isNewServerTunnel.value
+      ? t('standalone.openvpn_tunnel.p2p_deprecated_new_server')
+      : t('standalone.openvpn_tunnel.p2p_deprecated'),
+    disabled: isNewServerTunnel.value
   }
-]
+])
 
 const authenticationOptions = [
   {
@@ -777,6 +783,7 @@ watch(
         v-model="topology"
         :label="t('standalone.openvpn_tunnel.topology')"
         :options="topologyOptions"
+        :invalid-message="t(validationErrorBag.getFirstI18nKeyFor('topology'))"
         ><template #tooltip>
           <NeTooltip
             ><template #content>

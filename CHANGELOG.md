@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.32.0](https://github.com/NethServer/nethsecurity-ui/compare/2.31.0...2.32.0) (2026-12-04)
+
+
+### Features
+
+* **controller:** show storage usage in platform info ([#870](https://github.com/NethServer/nethsecurity-ui/issues/870)) ([39f0ca4](https://github.com/NethServer/nethsecurity-ui/commit/39f0ca4cd2ad29b3f9c3ea02cca94f372cd89768))
+
+
+### Bug Fixes
+
+* **firewall:** show NOTRACK rule icon ([#873](https://github.com/NethServer/nethsecurity-ui/issues/873)) ([aaba3ce](https://github.com/NethServer/nethsecurity-ui/commit/aaba3ce52391a13d67fe39fccf0ea9a891580dae))
+
 ## [2.31.0](https://github.com/NethServer/nethsecurity-ui/compare/2.30.0...2.31.0) (2026-12-01)
 
 

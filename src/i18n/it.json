@@ -496,7 +496,7 @@
     "session_busy": "Un'altra sessione di Live trace è già in corso",
     "collector_not_started": "Impossibile avviare Live trace. Riprova tra qualche secondo.",
     "cannot_retrieve_controller_info": "Impossibile recuperare le informazioni del controller",
-    "static_key_deprecated": "La topologia P2P è deprecata. Usa la topologia subnet."
+    "static_key_deprecated": "La topologia P2P è deprecata. Seleziona la topologia subnet."
   },
   "login": {
     "sign_in": "Accedi",

@@ -155,6 +155,10 @@ const tlsOptions = [
   {
     id: '1.2',
     label: '1.2'
+  },
+  {
+    id: '1.3',
+    label: '1.3'
   }
 ]
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.32.0](https://github.com/NethServer/nethsecurity-ui/compare/2.31.0...2.32.0) (2026-12-09)
+
+
+### Features
+
+* **controller:** show storage usage in platform info ([#870](https://github.com/NethServer/nethsecurity-ui/issues/870)) ([39f0ca4](https://github.com/NethServer/nethsecurity-ui/commit/39f0ca4cd2ad29b3f9c3ea02cca94f372cd89768))
+* **openvpn_tunnel:** deprecate P2P topology ([#876](https://github.com/NethServer/nethsecurity-ui/issues/876)) ([a9c547c](https://github.com/NethServer/nethsecurity-ui/commit/a9c547c75763fbb277d583cab43c78b248cd08a5))
+
+
+### Bug Fixes
+
+* **firewall:** show NOTRACK rule icon ([#873](https://github.com/NethServer/nethsecurity-ui/issues/873)) ([aaba3ce](https://github.com/NethServer/nethsecurity-ui/commit/aaba3ce52391a13d67fe39fccf0ea9a891580dae))
+* **openvpn_tunnel:** keep TLS 1.3 minimum on edit ([#880](https://github.com/NethServer/nethsecurity-ui/issues/880)) ([91b232e](https://github.com/NethServer/nethsecurity-ui/commit/91b232e23ac98ff751ac905fc4539dafc28b8e70))
+
 ## [2.31.0](https://github.com/NethServer/nethsecurity-ui/compare/2.30.0...2.31.0) (2026-12-01)
 
 

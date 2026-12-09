@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.32.1](https://github.com/NethServer/nethsecurity-ui/compare/2.32.0...2.32.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **openvpn_rw:** offer TLS 1.3 minimum version ([#882](https://github.com/NethServer/nethsecurity-ui/issues/882)) ([7a107d5](https://github.com/NethServer/nethsecurity-ui/commit/7a107d566ee9903ba9a470b73bff697b53da5844))
+
 ## [2.32.0](https://github.com/NethServer/nethsecurity-ui/compare/2.31.0...2.32.0) (2026-12-09)
 
 

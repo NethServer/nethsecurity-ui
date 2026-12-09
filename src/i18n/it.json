@@ -495,7 +495,8 @@
     "invalid_duration": "Durata non valida",
     "session_busy": "Un'altra sessione di Live trace è già in corso",
     "collector_not_started": "Impossibile avviare Live trace. Riprova tra qualche secondo.",
-    "cannot_retrieve_controller_info": "Impossibile recuperare le informazioni del controller"
+    "cannot_retrieve_controller_info": "Impossibile recuperare le informazioni del controller",
+    "static_key_deprecated": "La topologia P2P è deprecata. Seleziona la topologia subnet."
   },
   "login": {
     "sign_in": "Accedi",
@@ -1719,6 +1720,11 @@
       "port": "Porta",
       "server_tunnel_description": "In questa pagina è possibile configurare il server OpenVPN tunnel. I tunnel OpenVPN sono utilizzati per collegare in modo sicuro le reti remote. Dopo che la configurazione sarà completa, è possibile esportare le impostazioni, che possono essere importate in un altro dispositivo {product} nella sezione client OpenVPN.",
       "p2p": "P2P",
+      "p2p_deprecated": "Deprecata",
+      "p2p_deprecated_new_server": "Deprecata, non disponibile per i nuovi tunnel server",
+      "p2p_deprecated_topology": "Topologia deprecata",
+      "p2p_deprecated_server_tooltip": "La topologia P2P è deprecata e verrà rimossa in una prossima versione. Passa questo tunnel alla topologia subnet, poi importa la nuova configurazione nei suoi client.",
+      "p2p_deprecated_client_tooltip": "La topologia P2P è deprecata e verrà rimossa in una prossima versione. Passa il tunnel server alla topologia subnet, poi importa la sua nuova configurazione in questo client.",
       "topology_tooltip_p2p_description": "Implementare una tipologia point-to-point in cui l'interfaccia tun del client punta costantemente all'endpoint locale dell'interfaccia tun del server. Questa configurazione assegna un singolo indirizzo IP a ogni client connesso. Utilizzare questa modalità esclusivamente quando nessuno dei client collegati operano su sistemi Windows.",
       "enable": "Abilita",
       "preshared_key": "Chiave condivisa",

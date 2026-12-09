@@ -224,6 +224,10 @@ const tlsOptions = [
   {
     id: '1.2',
     label: '1.2'
+  },
+  {
+    id: '1.3',
+    label: '1.3'
   }
 ]
 
@@ -330,6 +334,7 @@ async function resetForm() {
         ? serverTunnelData.ns_public_ip
         : ['']
       vpnNetwork.value = serverTunnelData.server ?? ''
+      minimumTLSVersion.value = serverTunnelData.tls_version_min || 'auto'
     }
   } else {
     id.value = ''
@@ -344,7 +349,7 @@ async function resetForm() {
     dco.value = true
 
     if (!props.isClientTunnel) {
-      minimumTLSVersion.value = 'auto'
+      minimumTLSVersion.value = '1.3'
     } else {
       remoteHosts.value = ['']
       authentication.value = 'certificate'

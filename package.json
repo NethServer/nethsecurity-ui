@@ -1,7 +1,7 @@
 {
   "name": "nethsecurity-ui",
   "version": "2.32.1",
-  "config": {
+  "nethsecurity": {
     "requiredApiVersion": "~3.9.0",
     "minUiVersionForDirectServe": "2.25.0"
   },

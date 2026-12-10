@@ -499,7 +499,11 @@
     "session_busy": "Another live trace session is already running",
     "collector_not_started": "Live trace could not start. Try again in a few seconds.",
     "cannot_retrieve_controller_info": "Cannot retrieve controller information",
-    "static_key_deprecated": "The P2P topology is deprecated. Select the subnet topology."
+    "static_key_deprecated": "The P2P topology is deprecated. Select the subnet topology.",
+    "invalid_days": "Select valid days",
+    "duplicated_days": "Select each day only once",
+    "invalid_hour": "Select a valid start time",
+    "invalid_random_delay": "Select a valid random delay"
   },
   "ne_text_input": {
     "show_password": "Show password",
@@ -1018,7 +1022,27 @@
       "generic_error": "Error while checking for updates",
       "generic_error_description": "An error occurred while checking for updates. Try again later.",
       "repository_url_not_set": "Repository URL not set",
-      "repository_url_not_set_description": "The repository URL appears not to be set. Please check the underlying configuration."
+      "repository_url_not_set_description": "The repository URL appears not to be set. Please check the underlying configuration.",
+      "automatic_image_updates": "Automatic image updates",
+      "automatic_image_updates_description": "On the selected days and time, the unit checks for a new image. If one is available, the unit installs it and reboots. You can still update the unit manually.",
+      "edit_automatic_image_updates": "Edit automatic image updates",
+      "automatic_image_updates_ha_title": "Not available with high availability",
+      "automatic_image_updates_ha_description": "Updating only one node would leave the cluster with two different versions. Update the image manually on this unit, primary or backup.",
+      "days": "Days",
+      "time": "Time",
+      "time_window": "Between {start} and {end}, {timezone}",
+      "next_check": "Next check",
+      "next_check_description": "{date}, between {start} and {end} ({timezone}).",
+      "select_at_least_one_day": "Select at least one day",
+      "start_time": "Start time",
+      "start_time_helper": "In the unit time zone, {timezone}.",
+      "random_delay": "Random delay",
+      "random_delay_helper": "The check starts at a random moment within this time after the start time.",
+      "random_delay_minutes": "{minutes} minutes",
+      "automatic_image_updates_reboot_title": "The unit reboots after the update",
+      "automatic_image_updates_reboot_description": "The network is unavailable for a few minutes during the reboot. Choose a time when this is acceptable.",
+      "cannot_load_automatic_image_updates": "Cannot load automatic image updates",
+      "cannot_save_automatic_image_updates": "Cannot save automatic image updates"
     },
     "storage": {
       "title": "Storage",

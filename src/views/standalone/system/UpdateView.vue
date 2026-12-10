@@ -29,6 +29,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { useAccountInfo } from '@/composables/useAccountInfo'
 import SuperuserOnlyTooltip from '@/components/standalone/SuperuserOnlyTooltip.vue'
+import AutomaticSystemUpdates from '@/components/standalone/update/AutomaticSystemUpdates.vue'
 export type PackageUpdate = {
   package: string
   currentVersion: string
@@ -386,6 +387,8 @@ onMounted(() => {
       </div>
     </template>
   </FormLayout>
+  <hr class="my-6" />
+  <AutomaticSystemUpdates />
 
   <!-- Confirm cancel schedule modal -->
   <NeModal
@@ -407,7 +410,7 @@ onMounted(() => {
     </p>
     <NeInlineNotification
       v-if="cancelScheduleError.notificationDescription"
-      :title="t('error.cannot_cancel_schedule')"
+      :title="t('error.cannot_cancel_update_schedule')"
       :description="cancelScheduleError.notificationDescription"
       kind="error"
       class="my-6"

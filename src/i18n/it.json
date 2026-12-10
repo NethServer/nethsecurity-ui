@@ -1940,7 +1940,8 @@
       "cannot_save_automatic_image_updates": "Impossibile salvare gli aggiornamenti automatici dell'immagine",
       "description": "Mantieni l'unità aggiornata con correzioni di bug, correzioni di sicurezza e nuove release di {productName}.",
       "last_check": "Ultimo controllo: {date}",
-      "show_installed_packages": "Mostra pacchetti installati"
+      "show_installed_packages": "Mostra pacchetti installati",
+      "edit_schedule": "Modifica programmazione"
     },
     "factory_reset": {
       "title": "Factory reset",

@@ -86,42 +86,41 @@ const schedule = computed(() => {
       :description="t(getAxiosErrorMessage(loadingError))"
     />
     <div v-else-if="config" class="space-y-6">
-      <div class="flex min-h-7 items-center gap-2 text-sm text-primary-neutral">
-        <FontAwesomeIcon
-          :icon="isEnabled ? faCircleCheck : faCircleXmark"
-          :class="isEnabled ? 'text-enabled' : 'text-danger'"
-          class="h-4 w-4"
-          aria-hidden="true"
-        />
-        {{ isEnabled ? t('common.enabled') : t('common.disabled') }}
-      </div>
-      <dl v-if="schedule" class="flex flex-col gap-4 text-sm leading-5">
-        <div class="flex gap-6">
-          <dt class="w-28 shrink-0 font-medium text-secondary-neutral">
-            {{ t('standalone.update.days') }}
-          </dt>
-          <dd class="text-primary-neutral">{{ schedule.days }}</dd>
-        </div>
-        <div class="flex gap-6">
-          <dt class="w-28 shrink-0 font-medium text-secondary-neutral">
-            {{ t('standalone.update.time') }}
-          </dt>
-          <dd class="text-primary-neutral">
-            {{
-              t('standalone.update.time_window', {
-                start: schedule.start,
-                end: schedule.end,
-                timezone: config.timezone
-              })
-            }}
+      <dl class="max-w-sm divide-y divide-gray-200 text-sm leading-5 dark:divide-gray-700">
+        <div class="flex gap-6" :class="{ 'justify-between pb-2.5': schedule }">
+          <dt class="text-tertiary-neutral">{{ t('common.status') }}</dt>
+          <dd class="flex items-center gap-2 font-medium text-primary-neutral">
+            <FontAwesomeIcon
+              :icon="isEnabled ? faCircleCheck : faCircleXmark"
+              :class="isEnabled ? 'text-enabled' : 'text-disabled'"
+              class="h-4 w-4"
+              aria-hidden="true"
+            />
+            {{ isEnabled ? t('common.enabled') : t('common.disabled') }}
           </dd>
         </div>
-        <div class="flex gap-6">
-          <dt class="w-28 shrink-0 font-medium text-secondary-neutral">
-            {{ t('standalone.update.next_check') }}
-          </dt>
-          <dd class="text-primary-neutral">{{ schedule.nextCheck }}</dd>
-        </div>
+        <template v-if="schedule">
+          <div class="flex justify-between gap-6 py-2.5">
+            <dt class="text-tertiary-neutral">{{ t('standalone.update.days') }}</dt>
+            <dd class="text-right font-medium text-primary-neutral">{{ schedule.days }}</dd>
+          </div>
+          <div class="flex justify-between gap-6 py-2.5">
+            <dt class="text-tertiary-neutral">{{ t('standalone.update.time') }}</dt>
+            <dd class="text-right font-medium text-primary-neutral">
+              {{
+                t('standalone.update.time_window', {
+                  start: schedule.start,
+                  end: schedule.end,
+                  timezone: config.timezone
+                })
+              }}
+            </dd>
+          </div>
+          <div class="flex justify-between gap-6 py-2.5">
+            <dt class="text-tertiary-neutral">{{ t('standalone.update.next_check') }}</dt>
+            <dd class="text-right font-medium text-primary-neutral">{{ schedule.nextCheck }}</dd>
+          </div>
+        </template>
       </dl>
       <NeInlineNotification
         v-if="config.ha_enabled"
@@ -133,7 +132,7 @@ const schedule = computed(() => {
         <template #prefix>
           <FontAwesomeIcon :icon="faPenToSquare" class="h-4 w-4" aria-hidden="true" />
         </template>
-        {{ t('common.edit') }}
+        {{ t('standalone.update.edit_schedule') }}
       </NeButton>
     </div>
   </FormLayout>

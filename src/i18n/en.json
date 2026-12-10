@@ -1044,7 +1044,8 @@
       "cannot_save_automatic_image_updates": "Cannot save automatic image updates",
       "description": "Keep the unit up to date with bug fixes, security fixes and new {productName} releases.",
       "last_check": "Last check: {date}",
-      "show_installed_packages": "Show installed packages"
+      "show_installed_packages": "Show installed packages",
+      "edit_schedule": "Edit schedule"
     },
     "storage": {
       "title": "Storage",

@@ -15,17 +15,17 @@ Contributing it's not a matter of coding, please feel free to open issues or dis
 
 ### Build
 
-To run a build, it's not suggested to run `npm run build` inside the development instance. Instead, a containerized build is provided to ease this process, this will only need `podman` to be installed.
-
-You can just execute:
+The build needs the Node.js version pinned in `.nvmrc`, [nvm](https://github.com/nvm-sh/nvm) picks it up automatically:
 
 ```bash
-./build.sh
+nvm install
+npm ci
+npm run build
 ```
 
-and that's all you need, if build passes you'll find the build in `./dist`, placed inside the root directory of the project.
+If build passes you'll find the build in `./dist`. The Standalone UI is built by default, to build the Controller UI run `VITE_UI_MODE=controller npm run build` instead.
 
-Alternatively, you can fetch the latests builds from the "Artifacts" section of the [GitHub builds](https://github.com/NethServer/nethsecurity-ui/actions/workflows/build.yml).
+Alternatively, you can fetch the latest builds from the "Artifacts" section of the [GitHub builds](https://github.com/NethServer/nethsecurity-ui/actions/workflows/ci.yml).
 
 ## Release
 

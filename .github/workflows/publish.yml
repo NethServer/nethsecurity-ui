@@ -6,14 +6,21 @@ on:
       - '*'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   tag:
     name: Tag
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: |
-          ./build.sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - run: npm run build
       - name: Compressing and relabeling build
         run: |
           mkdir -p ui-dist

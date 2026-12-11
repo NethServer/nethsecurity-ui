@@ -1909,8 +1909,6 @@
       "threat_shield_status": "Estado de Threat shield IP",
       "threat_shield_status_description": "Si está habilitado, Threat shield IP bloquea todas las conexiones nuevas hacia y desde direcciones IP maliciosas. Las conexiones bloqueadas se registran con la etiqueta 'banIP/{'<'}direction{'>'}-{'<'}zone{'>'}/{'<'}action{'>'}/{'<'}blocklist{'>'}'.",
       "status": "Estado",
-      "blocklist_description": "Threat shield IP te protege bloqueando los ataques procedentes de direcciones IP maliciosas conocidas. Estas direcciones se recopilan en listas de bloqueo, cada una con un nombre claro que indica su finalidad y quién la mantiene. La puntuación de confianza es un valor del 1 al 10 que indica la calidad de la lista. Cuanto más alto es el número, menor es la probabilidad de falsos positivos. Esta puntuación no está disponible para las listas 'Community'.",
-      "blocklist_subscription_description": "Las listas de bloqueo de Nethesis y Yoroi solo están disponibles si la unidad tiene una suscripción válida que incluya el servicio Threat shield.",
       "threat_shield_enabled": "Threat shield IP habilitado",
       "threat_shield_disabled": "Threat shield IP está deshabilitado",
       "threat_shield_disabled_description": "Habilita Threat shield en Configuración para configurar y gestionar las funciones de seguridad.",
@@ -1952,11 +1950,6 @@
       "block_brute_force": "Bloquear ataques de fuerza bruta",
       "block_brute_force_description": "La protección contra ataques de fuerza bruta evita los intentos repetidos de inicio de sesión no autorizados bloqueando o limitando el acceso tras varios intentos fallidos.",
       "block_brute_force_tooltip": "Si está habilitado, el sistema analizará los registros en busca de patrones de intentos de acceso fallidos.",
-      "ban_after_n_attempts": "Bloquear tras N accesos fallidos",
-      "ban_after_n_attempts_tooltip": "Número de veces que una IP debe aparecer en el registro antes de marcarse como sospechosa y bloquearse.",
-      "attack_patterns": "Patrones para detectar ataques",
-      "attack_patterns_tooltip": "Introduce una expresión regular para buscar en los registros; si hay coincidencia, la IP de origen se marcará como sospechosa.",
-      "add_pattern": "Añadir patrón",
       "block_dos": "Bloquear DoS",
       "block_dos_description": "La protección contra DoS (denegación de servicio) supervisa todo el tráfico WAN entrante para detectar y bloquear ataques procedentes de la WAN. Limita el tráfico excesivo de determinados protocolos y lo bloquea hasta que la situación se normaliza. ",
       "block_icmp_dos": "Bloquear DoS ICMP",
@@ -1981,12 +1974,9 @@
       "filter_blocklists": "Filtrar listas de bloqueo",
       "banned_ips": "IP bloqueadas",
       "banned_ips_description": "Esta página muestra las direcciones IP que el firewall ha bloqueado temporalmente. Estas direcciones han realizado varios intentos fallidos de acceso al sistema, lo que indica posibles ataques de fuerza bruta.",
-      "ban_start": "Inicio del bloqueo",
-      "ban_expiration": "Fin del bloqueo",
       "ip_address_not_found": "No se ha encontrado la dirección IP",
       "no_banned_ips": "No hay IP bloqueadas",
       "the_firewall_is_not_currently_blocking_any_ips": "Actualmente el firewall no está bloqueando ninguna dirección IP",
-      "ip_is_not_currently_banned": "La IP {ip} no está bloqueada actualmente",
       "unban": "Desbloquear",
       "cannot_retrieve_banned_ips": "No se han podido obtener las IP bloqueadas",
       "unban_ip_modal_title": "Desbloquear IP",
@@ -2497,14 +2487,7 @@
       "wireguard": "WireGuard"
     },
     "logs": {
-      "title": "Registros",
-      "limit_rows": "Límite de líneas",
-      "wrap_row": "Ajustar líneas",
-      "search": "Buscar",
-      "search_placeholder": "Buscar en los registros",
-      "pooling": "Seguir registros",
-      "search_error": "Expresión regular no válida.",
-      "search_tooltip": "La búsqueda usa el formato de expresión regular."
+      "title": "Registros"
     },
     "monitoring": {
       "title": "Monitorización"

@@ -1696,8 +1696,6 @@
       "threat_shield_status": "Status van Threat shield IP",
       "threat_shield_status_description": "Indien ingeschakeld, blokkeert Threat shield IP alle nieuwe verbindingen van en naar kwaadaardige IP-adressen. Geblokkeerde verbindingen worden gelogd met de tag 'banIP/{'<'}direction{'>'}-{'<'}zone{'>'}/{'<'}action{'>'}/{'<'}blocklist{'>'}'.",
       "status": "Status",
-      "blocklist_description": "Threat shield IP beschermt je door aanvallen van bekende kwaadaardige IP-adressen te blokkeren. Deze adressen zijn verzameld in blocklists, elk met een duidelijke naam die het doel en de beheerder ervan aangeeft. De betrouwbaarheidsscore is een waarde van 1 tot 10 die de kwaliteit van de lijst aangeeft. Een hoger getal betekent een lagere kans op valse positieven. Deze score is niet beschikbaar voor 'Community'-lijsten.",
-      "blocklist_subscription_description": "Nethesis- en Yoroi-blocklists zijn alleen beschikbaar als de unit een geldig abonnement heeft dat de Threat shield-service omvat.",
       "threat_shield_enabled": "Threat shield IP ingeschakeld",
       "threat_shield_disabled": "Threat shield IP is uitgeschakeld",
       "threat_shield_disabled_description": "Schakel Threat Shield in via Instellingen om beveiligingsfuncties te configureren en te beheren.",
@@ -1734,11 +1732,6 @@
       "block_brute_force": "Brute-force-aanvallen blokkeren",
       "block_brute_force_description": "Bescherming tegen brute-force-aanvallen beschermt tegen herhaalde ongeautoriseerde inlogpogingen door de toegang te blokkeren of te beperken na meerdere mislukte pogingen.",
       "block_brute_force_tooltip": "Indien ingeschakeld, doorzoekt het systeem de logs op patronen van mislukte toegangspogingen.",
-      "ban_after_n_attempts": "Blokkeren na N mislukte pogingen",
-      "ban_after_n_attempts_tooltip": "Het aantal keren dat een IP-adres in het log moet voorkomen voordat het als verdacht wordt gemarkeerd en geblokkeerd.",
-      "attack_patterns": "Patronen om aanvallen te detecteren",
-      "attack_patterns_tooltip": "Voer een reguliere expressie in om de logs te doorzoeken; bij een match wordt het bron-IP-adres als verdacht gemarkeerd.",
-      "add_pattern": "Patroon toevoegen",
       "block_dos": "DoS blokkeren",
       "block_dos_description": "DoS-bescherming (Denial of Service) monitort al het inkomende WAN-verkeer om WAN-gebaseerde aanvallen te detecteren en te blokkeren. Het beperkt overmatig verkeer voor specifieke protocollen en blokkeert dit totdat de situatie normaliseert. ",
       "block_icmp_dos": "ICMP DoS blokkeren",
@@ -1763,12 +1756,9 @@
       "filter_blocklists": "Blocklists filteren",
       "banned_ips": "Geblokkeerde IP's",
       "banned_ips_description": "Deze pagina toont IP-adressen die tijdelijk zijn geblokkeerd door de firewall. Deze adressen hebben meerdere mislukte pogingen gedaan om toegang te krijgen tot het systeem, wat kan wijzen op mogelijke brute-force-aanvallen.",
-      "ban_start": "Start van blokkering",
-      "ban_expiration": "Einde van blokkering",
       "ip_address_not_found": "IP-adres niet gevonden",
       "no_banned_ips": "Geen geblokkeerde IP's",
       "the_firewall_is_not_currently_blocking_any_ips": "De firewall blokkeert momenteel geen IP-adressen",
-      "ip_is_not_currently_banned": "IP-adres {ip} is momenteel niet geblokkeerd",
       "unban": "Deblokkeren",
       "cannot_retrieve_banned_ips": "Kan geblokkeerde IP's niet ophalen",
       "unban_ip_modal_title": "IP-adres deblokkeren",
@@ -2279,14 +2269,7 @@
       "wireguard": "WireGuard"
     },
     "logs": {
-      "title": "Logs",
-      "limit_rows": "Limiet aantal regels",
-      "wrap_row": "Regels afbreken",
-      "search": "Zoeken",
-      "search_placeholder": "Logs doorzoeken",
-      "pooling": "Logs volgen",
-      "search_error": "Ongeldige reguliere expressie.",
-      "search_tooltip": "De zoekopdracht gebruikt het formaat van reguliere expressies."
+      "title": "Logs"
     },
     "monitoring": {
       "title": "Monitoring"

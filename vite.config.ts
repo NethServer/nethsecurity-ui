@@ -6,6 +6,7 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
+import packageJson from './package.json' with { type: 'json' }
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -55,9 +56,9 @@ export default defineConfig(({ mode }) => {
     },
     define: {
       UI_VERSION: JSON.stringify(process.env.npm_package_version),
-      REQUIRED_API_VERSION: JSON.stringify(process.env.npm_package_config_requiredApiVersion),
+      REQUIRED_API_VERSION: JSON.stringify(packageJson.nethsecurity.requiredApiVersion),
       MIN_UI_VERSION_FOR_DIRECT_SERVE: JSON.stringify(
-        process.env.npm_package_config_minUiVersionForDirectServe
+        packageJson.nethsecurity.minUiVersionForDirectServe
       )
     }
   }

@@ -118,8 +118,9 @@ function getBadgeIcon(status: string) {
       </NeBadgeV2>
       <ul v-if="ha?.status === 'enabled'">
         <li>
-          <span class="mr-3 font-semibold">{{ t('standalone.ha.role') }}</span
-          ><span>{{ t('standalone.ha.' + ha.role) }}</span>
+          <span class="mr-3 font-semibold">{{ t('standalone.ha.role') }}</span><span>{{
+            t('standalone.ha.' + ha.role)
+          }}</span>
         </li>
         <li>
           <span class="mr-3 font-semibold">{{ t('standalone.ha.state') }}</span>
@@ -127,8 +128,9 @@ function getBadgeIcon(status: string) {
             >{{ t('standalone.ha.' + ha.state) }}
             <NeTooltip>
               <template #content>
-                <span class="mr-3 font-semibold">{{ t('standalone.ha.last_sync_status') }}</span
-                ><span>{{
+                <span class="mr-3 font-semibold">{{
+                  t('standalone.ha.last_sync_status')
+                }}</span><span>{{
                   lastSyncStatus
                     ? t('standalone.ha.' + lastSyncStatus)
                     : t('standalone.dashboard.unavailable')

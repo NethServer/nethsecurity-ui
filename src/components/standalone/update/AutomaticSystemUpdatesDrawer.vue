@@ -26,7 +26,6 @@ import {
 } from '@/composables/useAutomaticSystemUpdates'
 import { ubusCall, ValidationError } from '@/lib/standalone/ubus.ts'
 import { MessageBag } from '@/lib/validation.ts'
-import { useUciPendingChangesStore } from '@/stores/standalone/uciPendingChanges.ts'
 
 type SetAutomaticSystemUpdatesPayload = Pick<
   AutomaticSystemUpdates,
@@ -45,7 +44,6 @@ const RANDOM_DELAYS = [15, 30, 45]
 
 const { t, locale } = useI18n()
 const queryClient = useQueryClient()
-const uci = useUciPendingChangesStore()
 
 const enabled = ref(false)
 const days = ref<NeMultiselectComboboxOption[]>([])
@@ -179,10 +177,7 @@ const {
   mutationFn: (payload: SetAutomaticSystemUpdatesPayload) =>
     ubusCall('ns.update', 'set-automatic-system-updates', payload),
   onSuccess: async () => {
-    await Promise.all([
-      uci.getChanges(),
-      queryClient.invalidateQueries({ queryKey: AUTOMATIC_SYSTEM_UPDATES_KEY })
-    ])
+    await queryClient.invalidateQueries({ queryKey: AUTOMATIC_SYSTEM_UPDATES_KEY })
     emit('close')
   },
   onError: (e: Error) => {

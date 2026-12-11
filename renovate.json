@@ -8,6 +8,25 @@
       "allowedVersions": "<= 22.23.2"
     },
     {
+      "description": "The tsconfig base follows the Node.js version above.",
+      "matchPackageNames": ["@tsconfig/node22"],
+      "matchUpdateTypes": ["replacement"],
+      "enabled": false
+    },
+    {
+      "description": "TypeScript 7 is not yet supported by typescript-eslint.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
+      "description": "Font Awesome must match the version used by @nethesis/vue-components.",
+      "matchPackageNames": [
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons"
+      ],
+      "allowedVersions": "<7"
+    },
+    {
       "matchDatasources": ["npm"],
       "matchUpdateTypes": ["lockFileMaintenance"],
       "automerge": true

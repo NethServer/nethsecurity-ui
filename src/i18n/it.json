@@ -499,8 +499,7 @@
     "static_key_deprecated": "La topologia P2P è deprecata. Seleziona la topologia subnet.",
     "invalid_days": "Seleziona giorni validi",
     "duplicated_days": "Seleziona ogni giorno una sola volta",
-    "invalid_hour": "Seleziona un orario di inizio valido",
-    "invalid_random_delay": "Seleziona un ritardo casuale valido"
+    "invalid_hour": "Seleziona un orario di inizio valido"
   },
   "login": {
     "sign_in": "Accedi",
@@ -1931,9 +1930,6 @@
       "select_at_least_one_day": "Seleziona almeno un giorno",
       "start_time": "Orario di inizio",
       "start_time_helper": "Nel fuso orario dell'unità, {timezone}.",
-      "random_delay": "Ritardo casuale",
-      "random_delay_helper": "Il controllo parte in un momento casuale entro questo tempo dopo l'orario di inizio.",
-      "random_delay_minutes": "{minutes} minuti",
       "automatic_image_updates_reboot_title": "L'unità si riavvia dopo l'aggiornamento",
       "automatic_image_updates_reboot_description": "Durante il riavvio la rete non è disponibile per alcuni minuti. Scegli un orario in cui è accettabile.",
       "cannot_load_automatic_image_updates": "Impossibile caricare gli aggiornamenti automatici dell'immagine",

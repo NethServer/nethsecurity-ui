@@ -22,15 +22,13 @@ import {
   AUTOMATIC_SYSTEM_UPDATES_KEY,
   type AutomaticSystemUpdates,
   getNextCheckDate,
+  RANDOM_DELAY_MINUTES,
   WEEK_DAYS_FROM_MONDAY
 } from '@/composables/useAutomaticSystemUpdates'
 import { ubusCall, ValidationError } from '@/lib/standalone/ubus.ts'
 import { MessageBag } from '@/lib/validation.ts'
 
-type SetAutomaticSystemUpdatesPayload = Pick<
-  AutomaticSystemUpdates,
-  'enabled' | 'days' | 'hour' | 'random_delay'
->
+type SetAutomaticSystemUpdatesPayload = Pick<AutomaticSystemUpdates, 'enabled' | 'days' | 'hour'>
 
 const { isShown, config } = defineProps<{
   isShown: boolean
@@ -40,7 +38,6 @@ const { isShown, config } = defineProps<{
 const emit = defineEmits<{ close: [] }>()
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour)
-const RANDOM_DELAYS = [15, 30, 45]
 
 const { t, locale } = useI18n()
 const queryClient = useQueryClient()
@@ -48,12 +45,10 @@ const queryClient = useQueryClient()
 const enabled = ref(false)
 const days = ref<NeMultiselectComboboxOption[]>([])
 const hour = ref('')
-const randomDelay = ref('')
 const validationBag = ref(new MessageBag())
 
 const daysCombobox = useTemplateRef<{ focus: () => void }>('daysCombobox')
 const hourListbox = useTemplateRef<{ focus: () => void }>('hourListbox')
-const randomDelayListbox = useTemplateRef<{ focus: () => void }>('randomDelayListbox')
 
 // times of day and days of the week are formatted as moments of this week, from today at
 // 00:00 in UTC: UTC has no daylight saving time, so every hour exists
@@ -79,13 +74,6 @@ const hourOptions = computed(() =>
   }))
 )
 
-const randomDelayOptions = computed(() =>
-  RANDOM_DELAYS.map((minutes) => ({
-    id: String(minutes),
-    label: t('standalone.update.random_delay_minutes', { minutes })
-  }))
-)
-
 const selectedDays = computed(() => days.value.map((day) => Number(day.id)))
 
 // fill the form with the saved configuration every time the drawer opens
@@ -96,7 +84,6 @@ watch(
       enabled.value = config.enabled
       days.value = dayOptions.value.filter((option) => config.days.includes(Number(option.id)))
       hour.value = String(config.hour)
-      randomDelay.value = String(config.random_delay)
       validationBag.value.clear()
       reset()
     }
@@ -105,7 +92,7 @@ watch(
 )
 
 const nextCheck = computed(() => {
-  if (!enabled.value || hour.value === '' || randomDelay.value === '') {
+  if (!enabled.value || hour.value === '') {
     return ''
   }
   const date = getNextCheckDate(selectedDays.value, Number(hour.value), config.timezone)
@@ -121,7 +108,7 @@ const nextCheck = computed(() => {
     }).format(date),
     start: timeFormat.value.format(midnight + Number(hour.value) * 3_600_000),
     end: timeFormat.value.format(
-      midnight + (Number(hour.value) * 60 + Number(randomDelay.value)) * 60_000
+      midnight + (Number(hour.value) * 60 + RANDOM_DELAY_MINUTES) * 60_000
     ),
     timezone: config.timezone
   })
@@ -129,8 +116,7 @@ const nextCheck = computed(() => {
 
 const schema = v.object({
   days: v.pipe(v.array(v.number()), v.minLength(1, 'standalone.update.select_at_least_one_day')),
-  hour: v.pipe(v.string(), v.minLength(1, 'error.required')),
-  randomDelay: v.pipe(v.string(), v.minLength(1, 'error.required'))
+  hour: v.pipe(v.string(), v.minLength(1, 'error.required'))
 })
 
 function validate(): boolean {
@@ -140,15 +126,13 @@ function validate(): boolean {
   }
   const result = v.safeParse(schema, {
     days: selectedDays.value,
-    hour: hour.value,
-    randomDelay: randomDelay.value
+    hour: hour.value
   })
   if (!result.success) {
     for (const issue of result.issues) {
       const field = issue.path?.[0]?.key
       if (typeof field === 'string') {
-        // server errors use the API names
-        validationBag.value.set(field === 'randomDelay' ? 'random_delay' : field, issue.message)
+        validationBag.value.set(field, issue.message)
       }
     }
   }
@@ -162,8 +146,6 @@ async function focusFirstInvalidField() {
     daysCombobox.value?.focus()
   } else if (validationBag.value.has('hour')) {
     hourListbox.value?.focus()
-  } else if (validationBag.value.has('random_delay')) {
-    randomDelayListbox.value?.focus()
   }
 }
 
@@ -196,8 +178,7 @@ function save() {
   mutate({
     enabled: enabled.value,
     days: [...selectedDays.value].sort((a, b) => a - b),
-    hour: Number(hour.value),
-    random_delay: Number(randomDelay.value)
+    hour: Number(hour.value)
   })
 }
 
@@ -247,17 +228,6 @@ const fieldsDisabled = computed(() => !enabled.value || isSaving.value)
         :disabled="fieldsDisabled"
         :helper-text="t('standalone.update.start_time_helper', { timezone: config.timezone })"
         :invalid-message="t(validationBag.getFirstI18nKeyFor('hour'))"
-        :no-options-label="t('ne_dropdown_filter.no_options')"
-        :optional-label="t('common.optional')"
-      />
-      <NeListbox
-        ref="randomDelayListbox"
-        v-model="randomDelay"
-        :label="t('standalone.update.random_delay')"
-        :options="randomDelayOptions"
-        :disabled="fieldsDisabled"
-        :helper-text="t('standalone.update.random_delay_helper')"
-        :invalid-message="t(validationBag.getFirstI18nKeyFor('random_delay'))"
         :no-options-label="t('ne_dropdown_filter.no_options')"
         :optional-label="t('common.optional')"
       />

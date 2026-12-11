@@ -502,8 +502,7 @@
     "static_key_deprecated": "The P2P topology is deprecated. Select the subnet topology.",
     "invalid_days": "Select valid days",
     "duplicated_days": "Select each day only once",
-    "invalid_hour": "Select a valid start time",
-    "invalid_random_delay": "Select a valid random delay"
+    "invalid_hour": "Select a valid start time"
   },
   "ne_text_input": {
     "show_password": "Show password",
@@ -1035,9 +1034,6 @@
       "select_at_least_one_day": "Select at least one day",
       "start_time": "Start time",
       "start_time_helper": "In the unit time zone, {timezone}.",
-      "random_delay": "Random delay",
-      "random_delay_helper": "The check starts at a random moment within this time after the start time.",
-      "random_delay_minutes": "{minutes} minutes",
       "automatic_image_updates_reboot_title": "The unit reboots after the update",
       "automatic_image_updates_reboot_description": "The network is unavailable for a few minutes during the reboot. Choose a time when this is acceptable.",
       "cannot_load_automatic_image_updates": "Cannot load automatic image updates",

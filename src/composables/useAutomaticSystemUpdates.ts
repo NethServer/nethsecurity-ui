@@ -10,7 +10,6 @@ export type AutomaticSystemUpdates = {
   // cron numbering: 0 is Sunday, 6 is Saturday
   days: number[]
   hour: number
-  random_delay: number
   timezone: string
   ha_enabled: boolean
 }
@@ -18,6 +17,9 @@ export type AutomaticSystemUpdates = {
 export type GetAutomaticSystemUpdatesResponse = { data: AutomaticSystemUpdates }
 
 export const AUTOMATIC_SYSTEM_UPDATES_KEY = ['update', 'automatic-system-updates']
+
+// the check starts at a random moment within these minutes from the start hour
+export const RANDOM_DELAY_MINUTES = 30
 
 // days of the week from Monday, in the cron numbering: 0 is Sunday, 6 is Saturday
 export const WEEK_DAYS_FROM_MONDAY = [1, 2, 3, 4, 5, 6, 0]

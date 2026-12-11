@@ -18,6 +18,7 @@ import FormLayout from '@/components/standalone/FormLayout.vue'
 import AutomaticSystemUpdatesDrawer from '@/components/standalone/update/AutomaticSystemUpdatesDrawer.vue'
 import {
   getNextCheckDate,
+  RANDOM_DELAY_MINUTES,
   useAutomaticSystemUpdates,
   WEEK_DAYS_FROM_MONDAY
 } from '@/composables/useAutomaticSystemUpdates'
@@ -51,7 +52,7 @@ const schedule = computed(() => {
   if (!config.value || !isEnabled.value) {
     return null
   }
-  const { days, hour, random_delay, timezone } = config.value
+  const { days, hour, timezone } = config.value
   const nextCheck = getNextCheckDate(days, hour, timezone)
   if (!nextCheck) {
     return null
@@ -61,7 +62,7 @@ const schedule = computed(() => {
       .map((day) => weekdayFormat.value.format(startOfWeek + day * 86_400_000))
       .join(', '),
     start: timeFormat.value.format(midnight + hour * 3_600_000),
-    end: timeFormat.value.format(midnight + (hour * 60 + random_delay) * 60_000),
+    end: timeFormat.value.format(midnight + (hour * 60 + RANDOM_DELAY_MINUTES) * 60_000),
     nextCheck: new Intl.DateTimeFormat(locale.value, {
       weekday: 'long',
       day: 'numeric',

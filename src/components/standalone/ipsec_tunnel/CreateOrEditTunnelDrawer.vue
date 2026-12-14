@@ -206,6 +206,8 @@ const dpdActionOptions: NeComboboxOption[] = [
 const encryptionOptions = ref<NeComboboxOption[]>([])
 const integrityOptions = ref<NeComboboxOption[]>([])
 const diffieHellmanOptions = ref<NeComboboxOption[]>([])
+// ids of the algorithms the API flags as deprecated
+const weakAlgorithmIds = ref(new Set<string>())
 const keyExchangeOptions = ref<NeComboboxOption[]>([])
 const isKeyExchangeSupported = computed(() => keyExchangeOptions.value.length > 0)
 const isKeRequiredSupported = ref(false)
@@ -243,10 +245,7 @@ const fallbackProposalDefaults: ProposalDefaults = {
 function algorithmToOption(algorithm: IpsecAlgorithm): NeComboboxOption {
   return {
     id: algorithm.id,
-    label: algorithm.name,
-    description: algorithm.deprecated
-      ? t('standalone.ipsec_tunnel.weak_not_recommended')
-      : undefined
+    label: algorithm.name
   }
 }
 
@@ -261,8 +260,12 @@ function setKeyExchange(proposal: { ke?: string; ke_required?: boolean }, id: st
   }
 }
 
-function weakAlgorithmHelperText(id: string, options: NeComboboxOption[]): string {
-  return options.find((x) => x.id == id)?.description ?? ''
+// label of the chosen algorithm when it is weak, empty otherwise
+function weakAlgorithmLabel(algorithmId: string, options: NeComboboxOption[]): string {
+  if (!weakAlgorithmIds.value.has(algorithmId)) {
+    return ''
+  }
+  return options.find((x) => x.id == algorithmId)?.label ?? ''
 }
 
 async function fetchOptions() {
@@ -289,6 +292,11 @@ async function fetchOptions() {
       label:
         x.name == '-' ? t('standalone.ipsec_tunnel.pfs_perfect_forward_secrecy_disabled') : x.name
     }))
+    weakAlgorithmIds.value = new Set(
+      [...algsResponse.data.encryption, ...algsResponse.data.integrity, ...algsResponse.data.dh]
+        .filter((x) => x.deprecated)
+        .map((x) => x.id)
+    )
     keyExchangeOptions.value = (algsResponse.data.ke ?? []).map((x) => ({
       ...algorithmToOption(x),
       label: x.id == '' ? t('standalone.ipsec_tunnel.disabled') : x.name
@@ -839,45 +847,81 @@ watch(
           :user-input-label="t('ne_combobox.user_input_label')"
           :optional-label="t('common.optional')"
         />
-        <NeCombobox
-          v-model="ikeEncryptionAlgorithm"
-          :label="t('standalone.ipsec_tunnel.encryption_algorithm')"
-          :invalid-message="validationErrorBag.getFirstFor('ikeEncryptionAlgorithm')"
-          :helper-text="weakAlgorithmHelperText(ikeEncryptionAlgorithm, encryptionOptions)"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="encryptionOptions"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        />
-        <NeCombobox
-          v-model="ikeIntegrityAlgorithm"
-          :label="t('standalone.ipsec_tunnel.integrity_algorithm')"
-          :invalid-message="validationErrorBag.getFirstFor('ikeIntegrityAlgorithm')"
-          :helper-text="weakAlgorithmHelperText(ikeIntegrityAlgorithm, integrityOptions)"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="integrityOptions"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        />
-        <NeCombobox
-          v-model="ikeDiffieHellmanGroup"
-          :label="t('standalone.ipsec_tunnel.diffie_hellman_group')"
-          :invalid-message="validationErrorBag.getFirstFor('ikeDiffieHellmanGroup')"
-          :helper-text="weakAlgorithmHelperText(ikeDiffieHellmanGroup, diffieHellmanOptions)"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="diffieHellmanOptions.filter((x: NeComboboxOption) => x.id != '')"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        />
+        <div>
+          <NeCombobox
+            v-model="ikeEncryptionAlgorithm"
+            :label="t('standalone.ipsec_tunnel.encryption_algorithm')"
+            :invalid-message="validationErrorBag.getFirstFor('ikeEncryptionAlgorithm')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="encryptionOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(ikeEncryptionAlgorithm, encryptionOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(ikeEncryptionAlgorithm, encryptionOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
+        <div>
+          <NeCombobox
+            v-model="ikeIntegrityAlgorithm"
+            :label="t('standalone.ipsec_tunnel.integrity_algorithm')"
+            :invalid-message="validationErrorBag.getFirstFor('ikeIntegrityAlgorithm')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="integrityOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(ikeIntegrityAlgorithm, integrityOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(ikeIntegrityAlgorithm, integrityOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
+        <div>
+          <NeCombobox
+            v-model="ikeDiffieHellmanGroup"
+            :label="t('standalone.ipsec_tunnel.diffie_hellman_group')"
+            :invalid-message="validationErrorBag.getFirstFor('ikeDiffieHellmanGroup')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="diffieHellmanOptions.filter((x: NeComboboxOption) => x.id != '')"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(ikeDiffieHellmanGroup, diffieHellmanOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(ikeDiffieHellmanGroup, diffieHellmanOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
         <NeCombobox
           v-if="isKeyExchangeEnabled"
           v-model="ikeKeyExchange"
@@ -908,53 +952,89 @@ watch(
         <NeHeading tag="h6" class="mb-1.5">{{
           t('standalone.ipsec_tunnel.phase_two_esp')
         }}</NeHeading>
-        <NeCombobox
-          v-model="espEncryptionAlgorithm"
-          :label="t('standalone.ipsec_tunnel.encryption_algorithm')"
-          :invalid-message="validationErrorBag.getFirstFor('espEncryptionAlgorithm')"
-          :helper-text="weakAlgorithmHelperText(espEncryptionAlgorithm, encryptionOptions)"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="encryptionOptions"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        />
-        <NeCombobox
-          v-model="espIntegrityAlgorithm"
-          :label="t('standalone.ipsec_tunnel.integrity_algorithm')"
-          :invalid-message="validationErrorBag.getFirstFor('espIntegrityAlgorithm')"
-          :helper-text="weakAlgorithmHelperText(espIntegrityAlgorithm, integrityOptions)"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="integrityOptions"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        />
-        <NeCombobox
-          v-model="espDiffieHellmanGroup"
-          :label="t('standalone.ipsec_tunnel.diffie_hellman_group_pfs')"
-          :invalid-message="validationErrorBag.getFirstFor('espDiffieHellmanGroup')"
-          :helper-text="weakAlgorithmHelperText(espDiffieHellmanGroup, diffieHellmanOptions)"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="diffieHellmanOptions"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        >
-          <template #tooltip>
-            <NeTooltip>
-              <template #content>
-                {{ t('standalone.ipsec_tunnel.diffie_hellman_group_tooltip') }}
-              </template>
-            </NeTooltip>
-          </template>
-        </NeCombobox>
+        <div>
+          <NeCombobox
+            v-model="espEncryptionAlgorithm"
+            :label="t('standalone.ipsec_tunnel.encryption_algorithm')"
+            :invalid-message="validationErrorBag.getFirstFor('espEncryptionAlgorithm')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="encryptionOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(espEncryptionAlgorithm, encryptionOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(espEncryptionAlgorithm, encryptionOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
+        <div>
+          <NeCombobox
+            v-model="espIntegrityAlgorithm"
+            :label="t('standalone.ipsec_tunnel.integrity_algorithm')"
+            :invalid-message="validationErrorBag.getFirstFor('espIntegrityAlgorithm')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="integrityOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(espIntegrityAlgorithm, integrityOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(espIntegrityAlgorithm, integrityOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
+        <div>
+          <NeCombobox
+            v-model="espDiffieHellmanGroup"
+            :label="t('standalone.ipsec_tunnel.diffie_hellman_group_pfs')"
+            :invalid-message="validationErrorBag.getFirstFor('espDiffieHellmanGroup')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="diffieHellmanOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          >
+            <template #tooltip>
+              <NeTooltip>
+                <template #content>
+                  {{ t('standalone.ipsec_tunnel.diffie_hellman_group_tooltip') }}
+                </template>
+              </NeTooltip>
+            </template>
+          </NeCombobox>
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(espDiffieHellmanGroup, diffieHellmanOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(espDiffieHellmanGroup, diffieHellmanOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
         <NeCombobox
           v-if="isKeyExchangeEnabled"
           v-model="espKeyExchange"

@@ -40,7 +40,8 @@ export function useAutomaticSystemUpdates() {
 
 /**
  * Return the date of the next automatic check, or null without days.
- * The check starts at `hour`:00 in `timeZone`, on the given days.
+ * The check starts at a random moment between `hour`:00 and `hour`:30 in `timeZone`,
+ * on the given days: today counts until that window ends.
  */
 export function getNextCheckDate(
   days: number[],
@@ -51,13 +52,16 @@ export function getNextCheckDate(
   if (!days.length) {
     return null
   }
-  // ISO day of the week (1 is Monday, 7 is Sunday) and hour in the time zone of the unit
+  // ISO day of the week (1 is Monday, 7 is Sunday) and time in the time zone of the unit
   const today = Number(formatInTimeZoneLoc(now, 'i', timeZone)) % 7
-  const currentHour = Number(formatInTimeZoneLoc(now, 'H', timeZone))
+  const currentMinutes =
+    Number(formatInTimeZoneLoc(now, 'H', timeZone)) * 60 +
+    Number(formatInTimeZoneLoc(now, 'm', timeZone))
+  const windowEndMinutes = hour * 60 + RANDOM_DELAY_MINUTES
 
   for (let offset = 0; offset < 8; offset++) {
     const day = (today + offset) % 7
-    if (days.includes(day) && (offset > 0 || currentHour < hour)) {
+    if (days.includes(day) && (offset > 0 || currentMinutes < windowEndMinutes)) {
       return new Date(now.getTime() + offset * 24 * 60 * 60 * 1000)
     }
   }

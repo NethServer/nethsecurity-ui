@@ -20,10 +20,18 @@ describe('getNextCheckDate', () => {
     expect(dayOf(getNextCheckDate([3], 14, 'UTC', NOW))).toBe('2026-12-09')
   })
 
-  it('skips today when the start hour has already started', () => {
-    // cron starts at hour:00, 13:40 is too late for 13
+  it('uses today while the check window is still open', () => {
+    // the check starts between hour:00 and hour:30, 13:20 is still within the window of 13
+    const withinWindow = new Date('2026-12-09T13:20:00Z')
+    expect(dayOf(getNextCheckDate([3], 13, 'UTC', withinWindow))).toBe('2026-12-09')
+  })
+
+  it('skips today when the check window has already ended', () => {
+    // the window of 13 ends at 13:30, 13:40 is too late
     expect(dayOf(getNextCheckDate([3], 13, 'UTC', NOW))).toBe('2026-12-16')
     expect(dayOf(getNextCheckDate([3], 3, 'UTC', NOW))).toBe('2026-12-16')
+    const windowEnd = new Date('2026-12-09T13:30:00Z')
+    expect(dayOf(getNextCheckDate([3], 13, 'UTC', windowEnd))).toBe('2026-12-16')
   })
 
   it('treats 0 as Sunday', () => {
@@ -36,7 +44,7 @@ describe('getNextCheckDate', () => {
   })
 
   it('uses the day and hour of the unit time zone, not of the browser', () => {
-    // 13:40 UTC is 14:40 in Rome: 14 has already started there
+    // 13:40 UTC is 14:40 in Rome: the window of 14 has already ended there
     expect(dayOf(getNextCheckDate([3], 14, 'Europe/Rome', NOW), 'Europe/Rome')).toBe('2026-12-16')
     // 23:30 UTC on Wednesday is already Thursday in Rome
     const lateNight = new Date('2026-12-09T23:30:00Z')

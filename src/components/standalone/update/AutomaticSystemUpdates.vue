@@ -87,7 +87,7 @@ const schedule = computed(() => {
       :description="t(getAxiosErrorMessage(loadingError))"
     />
     <div v-else-if="config" class="space-y-6">
-      <dl class="max-w-sm divide-y divide-gray-200 text-sm leading-5 dark:divide-gray-700">
+      <dl class="divide-y divide-gray-200 text-sm leading-5 dark:divide-gray-700">
         <div class="flex gap-6" :class="{ 'justify-between pb-2.5': schedule }">
           <dt class="text-tertiary-neutral">{{ t('common.status') }}</dt>
           <dd class="flex items-center gap-2 font-medium text-primary-neutral">

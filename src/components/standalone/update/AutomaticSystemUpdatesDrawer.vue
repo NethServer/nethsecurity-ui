@@ -27,6 +27,7 @@ import {
 } from '@/composables/useAutomaticSystemUpdates'
 import { ubusCall, ValidationError } from '@/lib/standalone/ubus.ts'
 import { MessageBag } from '@/lib/validation.ts'
+import { useNotificationsStore } from '@/stores/notifications'
 
 type SetAutomaticSystemUpdatesPayload = Pick<AutomaticSystemUpdates, 'enabled' | 'days' | 'hour'>
 
@@ -41,6 +42,7 @@ const HOURS = Array.from({ length: 24 }, (_, hour) => hour)
 
 const { t, locale } = useI18n()
 const queryClient = useQueryClient()
+const notificationsStore = useNotificationsStore()
 
 const enabled = ref(false)
 const days = ref<NeMultiselectComboboxOption[]>([])
@@ -158,9 +160,15 @@ const {
 } = useMutation({
   mutationFn: (payload: SetAutomaticSystemUpdatesPayload) =>
     ubusCall('ns.update', 'set-automatic-system-updates', payload),
-  onSuccess: async () => {
+  onSuccess: async (_, payload) => {
+    const title = getSavedTitle(config.enabled, payload.enabled)
     await queryClient.invalidateQueries({ queryKey: AUTOMATIC_SYSTEM_UPDATES_KEY })
     emit('close')
+    notificationsStore.addNotification({
+      id: 'save-automatic-image-updates',
+      kind: 'success',
+      title
+    })
   },
   onError: (e: Error) => {
     if (e instanceof ValidationError) {
@@ -169,6 +177,15 @@ const {
     }
   }
 })
+
+function getSavedTitle(wasEnabled: boolean, isEnabled: boolean): string {
+  if (!isEnabled) {
+    return t('standalone.update.automatic_image_updates_disabled')
+  }
+  return wasEnabled
+    ? t('standalone.update.automatic_image_updates_schedule_updated')
+    : t('standalone.update.automatic_image_updates_enabled')
+}
 
 function save() {
   if (!validate()) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.33.0](https://github.com/NethServer/nethsecurity-ui/compare/2.32.1...2.33.0) (2026-12-14)
+
+
+### Features
+
+* **update:** add automatic image updates ([#884](https://github.com/NethServer/nethsecurity-ui/issues/884)) ([6f5f7cc](https://github.com/NethServer/nethsecurity-ui/commit/6f5f7ccd5e4b80297cd72df3cbad929bea57b713))
+
 ## [2.32.1](https://github.com/NethServer/nethsecurity-ui/compare/2.32.0...2.32.1) (2026-12-09)
 
 

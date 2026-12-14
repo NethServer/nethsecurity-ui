@@ -21,14 +21,10 @@ import { getProductName } from '@/lib/config'
 import { useNotificationsStore } from '@/stores/notifications'
 import { useSystemActionStore } from '@/stores/standalone/systemAction'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import {
-  faArrowsRotate,
-  faBoxOpen,
-  faCircleArrowUp,
-  faCircleInfo
-} from '@fortawesome/free-solid-svg-icons'
+import { faArrowsRotate, faCircleArrowUp, faCircleInfo } from '@fortawesome/free-solid-svg-icons'
 import { useAccountInfo } from '@/composables/useAccountInfo'
 import SuperuserOnlyTooltip from '@/components/standalone/SuperuserOnlyTooltip.vue'
+import AutomaticSystemUpdates from '@/components/standalone/update/AutomaticSystemUpdates.vue'
 export type PackageUpdate = {
   package: string
   currentVersion: string
@@ -41,7 +37,7 @@ export type SystemUpdate = {
   scheduledAt: number
 }
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const notificationsStore = useNotificationsStore()
 const systemActionStore = useSystemActionStore()
 const { data: accountInfo } = useAccountInfo()
@@ -177,6 +173,10 @@ async function checkPackageUpdates() {
     isCheckingPackageUpdates.value = true
     noPackageUpdatesAvailable.value = false
     packageUpdates.value = (await ubusCall('ns.update', 'check-package-updates')).data.updates
+    const lastCheck = (await ubusCall('ns.update', 'get-package-updates-last-check')).data.lastCheck
+    if (lastCheck > 0) {
+      lastPackageUpdateCheck.value = new Date(lastCheck * 1000)
+    }
 
     if (packageUpdates.value.length == 0) {
       noPackageUpdatesAvailable.value = true
@@ -221,6 +221,9 @@ onMounted(() => {
 
 <template>
   <NeHeading tag="h3" class="mb-7">{{ t('standalone.update.title') }}</NeHeading>
+  <p class="mb-6 max-w-2xl text-sm font-normal text-secondary-neutral">
+    {{ t('standalone.update.description', { productName: getProductName() }) }}
+  </p>
   <NeInlineNotification
     v-if="error.notificationTitle"
     :title="error.notificationTitle"
@@ -239,19 +242,25 @@ onMounted(() => {
   >
     <NeSkeleton v-if="loading" :lines="5" />
     <template v-else
-      ><p v-if="lastPackageUpdateCheck" class="mb-4 text-sm text-gray-500 dark:text-gray-400">
-        {{
-          t('standalone.update.updated_at', {
-            lastCheck: lastPackageUpdateCheck.toLocaleString([], {
+      ><i18n-t
+        v-if="lastPackageUpdateCheck"
+        keypath="standalone.update.last_check"
+        tag="p"
+        scope="global"
+        class="mb-4 text-sm text-tertiary-neutral"
+      >
+        <template #date>
+          <span class="font-medium text-primary-neutral">{{
+            new Intl.DateTimeFormat(locale, {
               year: 'numeric',
-              month: 'numeric',
+              month: 'long',
               day: 'numeric',
               hour: '2-digit',
               minute: '2-digit'
-            })
-          })
-        }}
-      </p>
+            }).format(lastPackageUpdateCheck)
+          }}</span>
+        </template>
+      </i18n-t>
       <div class="flex flex-wrap items-center gap-3">
         <NeButton
           :disabled="isCheckingPackageUpdates || disableRemoteUpdates"
@@ -266,10 +275,7 @@ onMounted(() => {
           >{{ t('standalone.update.check_for_fixes') }}</NeButton
         >
         <NeButton kind="tertiary" @click="showInstalledPackagesModal = true">
-          <template #prefix>
-            <FontAwesomeIcon :icon="faBoxOpen" class="h-4 w-4" aria-hidden="true" />
-          </template>
-          {{ t('standalone.update.installed_packages') }}
+          {{ t('standalone.update.show_installed_packages') }}
         </NeButton>
       </div>
       <NeInlineNotification
@@ -301,7 +307,7 @@ onMounted(() => {
           class="h-4 w-4 text-indigo-500 dark:text-indigo-300"
         />
         <p class="text-sm font-normal text-gray-500 dark:text-gray-400">
-          {{ t('standalone.update.system_update_first_tip', { productName: getProductName() }) }}
+          {{ t('standalone.update.system_update_first_tip') }}
         </p>
       </div>
       <div class="mb-4 flex flex-row items-start gap-x-2">
@@ -317,9 +323,19 @@ onMounted(() => {
 
     <NeSkeleton v-if="loading" :lines="5" />
     <template v-else>
-      <p v-if="systemUpdateData?.currentVersion" class="text-sm text-gray-500 dark:text-gray-400">
-        {{ t('standalone.update.installed_release', { release: systemUpdateData.currentVersion }) }}
-      </p>
+      <i18n-t
+        v-if="systemUpdateData?.currentVersion"
+        keypath="standalone.update.installed_release"
+        tag="p"
+        scope="global"
+        class="text-sm text-tertiary-neutral"
+      >
+        <template #release>
+          <span class="font-medium text-primary-neutral">{{
+            systemUpdateData.currentVersion
+          }}</span>
+        </template>
+      </i18n-t>
       <NeInlineNotification
         v-if="scheduleDate"
         kind="info"
@@ -386,6 +402,8 @@ onMounted(() => {
       </div>
     </template>
   </FormLayout>
+  <hr class="my-6" />
+  <AutomaticSystemUpdates />
 
   <!-- Confirm cancel schedule modal -->
   <NeModal
@@ -407,7 +425,7 @@ onMounted(() => {
     </p>
     <NeInlineNotification
       v-if="cancelScheduleError.notificationDescription"
-      :title="t('error.cannot_cancel_schedule')"
+      :title="t('error.cannot_cancel_update_schedule')"
       :description="cancelScheduleError.notificationDescription"
       kind="error"
       class="my-6"

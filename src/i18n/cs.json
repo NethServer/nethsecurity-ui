@@ -847,7 +847,6 @@
       "title": "Aktualizace",
       "bug_security_fixes": "Opravy chyb a zabezpečení",
       "bug_security_fixes_description": "Zabezpečení a opravy drobných chyb jsou šířeny pomocí balíčků.",
-      "updated_at": "Aktualizováno v {lastCheck}",
       "check_for_fixes": "Zjistit dostupnost oprav",
       "installed_packages": "Nainstalované balíčky",
       "installed_packages_description": "Vypsat balíčky, které jsou v tuto chvíli na jednotce nainstalované.",

@@ -926,7 +926,6 @@
       "title": "Updates",
       "bug_security_fixes": "Fehler- und Sicherheitskorrekturen",
       "bug_security_fixes_description": "Sicherheitskorrekturen und kleinere Fehlerbehebungen werden über Pakete bereitgestellt.",
-      "updated_at": "Aktualisiert am {lastCheck}",
       "check_for_fixes": "Auf Korrekturen prüfen",
       "installed_packages": "Installierte Pakete",
       "installed_packages_description": "Liste der derzeit auf dem Gerät installierten Pakete.",

@@ -888,7 +888,6 @@
       "title": "Actualizaciones",
       "bug_security_fixes": "Correcciones de errores y de seguridad",
       "bug_security_fixes_description": "Las correcciones de seguridad y de errores menores se distribuyen mediante paquetes.",
-      "updated_at": "Actualizado el {lastCheck}",
       "check_for_fixes": "Buscar correcciones",
       "installed_packages": "Paquetes instalados",
       "installed_packages_description": "Lista de los paquetes instalados actualmente en la unidad.",

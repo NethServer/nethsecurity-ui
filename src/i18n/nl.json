@@ -845,7 +845,6 @@
       "title": "Updates",
       "bug_security_fixes": "Bugfixes en beveiligingsupdates",
       "bug_security_fixes_description": "Beveiligings- en kleine bugfixes worden verspreid via pakketten.",
-      "updated_at": "Bijgewerkt op {lastCheck}",
       "check_for_fixes": "Controleren op fixes",
       "system_update": "Systeemupdate",
       "system_update_description": "Nieuwe functies worden uitgebracht via images. Als er een nieuwe image beschikbaar is, kun je het systeem bijwerken naar een nieuwe versie. Je kunt ook een compatibele firmware-image uploaden.",

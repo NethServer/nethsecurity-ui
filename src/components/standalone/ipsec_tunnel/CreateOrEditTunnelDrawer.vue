@@ -245,7 +245,8 @@ const fallbackProposalDefaults: ProposalDefaults = {
 function algorithmToOption(algorithm: IpsecAlgorithm): NeComboboxOption {
   return {
     id: algorithm.id,
-    label: algorithm.name
+    label: algorithm.name,
+    description: algorithm.deprecated ? t('standalone.ipsec_tunnel.weak') : undefined
   }
 }
 

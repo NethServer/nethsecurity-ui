@@ -9,6 +9,7 @@ import { useRoute } from 'vue-router'
 import { useResizeObserver } from '@vueuse/core'
 import { useQuery } from '@tanstack/vue-query'
 import axios from 'axios'
+import { coerce, gte } from 'semver'
 import { Terminal } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
 import { useI18n } from 'vue-i18n'
@@ -84,6 +85,12 @@ const {
 const unitConnected = computed(() => unit.value?.vpn.connected_since !== 0)
 const sshEnabled = computed(() => !!unit.value?.info.ssh_port)
 const unitReachable = computed(() => !!unit.value && unitConnected.value && sshEnabled.value)
+const sshKeysMethod = computed(() => {
+  const apiVersion = coerce(unit.value?.info.api_version)
+  return apiVersion != null && gte(apiVersion, MIN_API_VERSION_FOR_SSH_GET_CONFIGURATION)
+    ? 'get-configuration'
+    : 'list-keys'
+})
 
 const {
   data: unitKeys,
@@ -91,7 +98,7 @@ const {
   error: unitKeysError
 } = useQuery({
   queryKey: ['controller', 'units', unitId, 'ssh-keys'],
-  queryFn: () => ubusCallFromController('ns.ssh', 'list-keys', {}, unitId),
+  queryFn: () => ubusCallFromController('ns.ssh', sshKeysMethod.value, {}, unitId),
   select: (res): UnitSshKey[] => res.data.keys,
   enabled: unitReachable,
   staleTime: Infinity

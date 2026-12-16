@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.33.1](https://github.com/NethServer/nethsecurity-ui/compare/2.33.0...2.33.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **controller:** read unit SSH keys on ns-api 3.12 ([#890](https://github.com/NethServer/nethsecurity-ui/issues/890)) ([6872c0b](https://github.com/NethServer/nethsecurity-ui/commit/6872c0b10cd950ecefd768e016b2bdb3a42cd268))
+
 ## [2.33.0](https://github.com/NethServer/nethsecurity-ui/compare/2.32.1...2.33.0) (2026-12-14)
 
 

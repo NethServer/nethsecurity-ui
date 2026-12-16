@@ -85,24 +85,30 @@ const {
 const unitConnected = computed(() => unit.value?.vpn.connected_since !== 0)
 const sshEnabled = computed(() => !!unit.value?.info.ssh_port)
 const unitReachable = computed(() => !!unit.value && unitConnected.value && sshEnabled.value)
-const sshKeysMethod = computed(() => {
+// newer units block uci get on dropbear, get-configuration returns keys and root password login
+const hasSshGetConfiguration = computed(() => {
   const apiVersion = coerce(unit.value?.info.api_version)
   return apiVersion != null && gte(apiVersion, MIN_API_VERSION_FOR_SSH_GET_CONFIGURATION)
-    ? 'get-configuration'
-    : 'list-keys'
 })
 
 const {
-  data: unitKeys,
+  data: unitSsh,
   isPending: unitKeysPending,
   error: unitKeysError
 } = useQuery({
   queryKey: ['controller', 'units', unitId, 'ssh-keys'],
-  queryFn: () => ubusCallFromController('ns.ssh', sshKeysMethod.value, {}, unitId),
-  select: (res): UnitSshKey[] => res.data.keys,
+  queryFn: () =>
+    ubusCallFromController(
+      'ns.ssh',
+      hasSshGetConfiguration.value ? 'get-configuration' : 'list-keys',
+      {},
+      unitId
+    ),
+  select: (res): { keys: UnitSshKey[]; configuration?: { RootPasswordAuth: string } } => res.data,
   enabled: unitReachable,
   staleTime: Infinity
 })
+const unitKeys = computed(() => unitSsh.value?.keys)
 
 // the key comment plays no part in authentication
 const keyOnUnit = computed(() => {
@@ -110,11 +116,12 @@ const keyOnUnit = computed(() => {
   return !!key && !!unitKeys.value?.some((unitKey) => unitKey.type === type && unitKey.key === key)
 })
 const needsRootPassword = computed(() => !!unitKeys.value && !keyOnUnit.value)
+const needsDropbearConfig = computed(() => needsRootPassword.value && !hasSshGetConfiguration.value)
 
 // dropbear options read as booleans, unset means on
 const dropbearOff = ['0', 'off', 'false', 'no', 'disabled']
 const {
-  data: rootPasswordLogin,
+  data: dropbearRootPasswordLogin,
   isPending: dropbearPending,
   error: dropbearError
 } = useQuery({
@@ -125,16 +132,21 @@ const {
   select: (res): boolean =>
     !dropbearOff.includes(res.data.values.PasswordAuth) &&
     !dropbearOff.includes(res.data.values.RootPasswordAuth),
-  enabled: needsRootPassword,
+  enabled: needsDropbearConfig,
   staleTime: Infinity
 })
+const rootPasswordLogin = computed(() =>
+  hasSshGetConfiguration.value
+    ? unitSsh.value?.configuration?.RootPasswordAuth === 'on'
+    : dropbearRootPasswordLogin.value
+)
 
 const loading = computed(
   () =>
     unitPending.value ||
     sshKeyPending.value ||
     (unitReachable.value && unitKeysPending.value) ||
-    (needsRootPassword.value && dropbearPending.value)
+    (needsDropbearConfig.value && dropbearPending.value)
 )
 const canConnect = computed(
   () =>

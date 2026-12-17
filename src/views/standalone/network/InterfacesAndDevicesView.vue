@@ -514,12 +514,7 @@ function getIpv6Gateway(device: any) {
   }
 }
 
-function getRxBytes(device: any, allDevices: DeviceOrIface[]) {
-  // get parent device if it's a vlan
-  if (isVlan(device)) {
-    device = getVlanParent(device, allDevices)
-  }
-
+function getRxBytes(device: any) {
   if (device?.stats?.rx_bytes) {
     return byteFormat1000(device.stats.rx_bytes)
   } else {
@@ -527,12 +522,7 @@ function getRxBytes(device: any, allDevices: DeviceOrIface[]) {
   }
 }
 
-function getTxBytes(device: any, allDevices: DeviceOrIface[]) {
-  // get parent device if it's a vlan
-  if (isVlan(device)) {
-    device = getVlanParent(device, allDevices)
-  }
-
+function getTxBytes(device: any) {
   if (device?.stats?.tx_bytes) {
     return byteFormat1000(device.stats.tx_bytes)
   } else {
@@ -906,16 +896,16 @@ function formatPackets(packets: number) {
                       </div>
                       <!-- third column -->
                       <div>
-                        <div v-if="getRxBytes(device, allDevices)">
+                        <div v-if="getRxBytes(device)">
                           <span class="font-medium">RX: </span>
-                          <span>{{ getRxBytes(device, allDevices) || '-' }}</span>
+                          <span>{{ getRxBytes(device) || '-' }}</span>
                           <span v-if="device.stats?.rx_packets">
                             ({{ formatPackets(device.stats.rx_packets) }} pkts)</span
                           >
                         </div>
-                        <div v-if="getTxBytes(device, allDevices)">
+                        <div v-if="getTxBytes(device)">
                           <span class="font-medium">TX: </span>
-                          <span>{{ getTxBytes(device, allDevices) || '-' }}</span>
+                          <span>{{ getTxBytes(device) || '-' }}</span>
                           <span v-if="device.stats?.tx_packets">
                             ({{ formatPackets(device.stats.tx_packets) }} pkts)</span
                           >

@@ -377,7 +377,7 @@ function deleteRecord(index: number) {
                 class="grow"
               />
               <NeButton kind="tertiary" size="md" :disabled="i < 1" @click="deleteRecord(i)">
-                <font-awesome-icon :icon="faTrash" class="h-4 w-4 py-1" aria-hidden="true" />
+                <font-awesome-icon :icon="faTrash" class="h-4 w-4" aria-hidden="true" />
               </NeButton>
             </div>
             <!-- records invalid message -->

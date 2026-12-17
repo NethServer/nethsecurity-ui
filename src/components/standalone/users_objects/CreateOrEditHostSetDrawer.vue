@@ -66,6 +66,8 @@ const portForwardsUsingHostSet = ref('')
 const { t } = useI18n()
 const name = ref('')
 const nameRef = ref()
+const DESCRIPTION_MAX_LENGTH = 64
+const description = ref('')
 const ipVersion = ref<IpVersion>('ipv4')
 const records = ref<string[]>([''])
 const recordRef = ref()
@@ -117,11 +119,13 @@ watch(
       if (props.currentHostSet) {
         // editing host or host set
         name.value = props.currentHostSet.name
+        description.value = props.currentHostSet.description ?? ''
         ipVersion.value = props.currentHostSet.family as IpVersion
         records.value = cloneDeep(props.currentHostSet.ipaddr) // deep clone to avoid modifying the original array
       } else {
         // creating host or host set, reset form to defaults
         name.value = ''
+        description.value = ''
         ipVersion.value = 'ipv4'
         records.value = ['']
       }
@@ -274,6 +278,7 @@ async function saveHostSet() {
 
   const payload: any = {
     name: name.value,
+    description: description.value,
     family: ipVersion.value,
     ipaddr: records.value
   }
@@ -394,6 +399,19 @@ function deleteRecord(index: number) {
             </NeButton>
           </div>
         </div>
+        <!-- description -->
+        <NeTextInput
+          v-model.trim="description"
+          :label="t('standalone.objects.description')"
+          :helper-text="t('standalone.objects.description_helper', { max: DESCRIPTION_MAX_LENGTH })"
+          :invalid-message="
+            t(errorBag.getFirstI18nKeyFor('description'), { max: DESCRIPTION_MAX_LENGTH })
+          "
+          :disabled="loading.saveHostSet"
+          :maxlength="DESCRIPTION_MAX_LENGTH"
+          optional
+          :optional-label="t('common.optional')"
+        />
         <!-- saveHostSet error notification -->
         <NeInlineNotification
           v-if="error.saveHostSet"

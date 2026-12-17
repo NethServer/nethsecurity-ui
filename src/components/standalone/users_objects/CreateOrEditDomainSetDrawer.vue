@@ -44,6 +44,8 @@ const emit = defineEmits(['close', 'reloadData'])
 const { t } = useI18n()
 const name = ref('')
 const nameRef = ref()
+const DESCRIPTION_MAX_LENGTH = 64
+const description = ref('')
 const ipVersion = ref<IpVersion>('ipv4')
 const records = ref<string[]>([''])
 const recordRef = ref()
@@ -85,11 +87,13 @@ watch(
       if (props.currentDomainSet) {
         // editing domain set
         name.value = props.currentDomainSet.name
+        description.value = props.currentDomainSet.description ?? ''
         ipVersion.value = props.currentDomainSet.family as IpVersion
         records.value = props.currentDomainSet.domain
       } else {
         // creating domain set, reset form to defaults
         name.value = ''
+        description.value = ''
         ipVersion.value = 'ipv4'
         records.value = ['']
       }
@@ -192,6 +196,7 @@ async function saveDomainSet() {
 
   const payload: any = {
     name: name.value,
+    description: description.value,
     family: ipVersion.value,
     domain: records.value
   }
@@ -276,6 +281,19 @@ async function saveDomainSet() {
         >
           {{ t(errorBag.getFirstI18nKeyFor('domain')) }}
         </p>
+        <!-- description -->
+        <NeTextInput
+          v-model.trim="description"
+          :label="t('standalone.objects.description')"
+          :helper-text="t('standalone.objects.description_helper', { max: DESCRIPTION_MAX_LENGTH })"
+          :invalid-message="
+            t(errorBag.getFirstI18nKeyFor('description'), { max: DESCRIPTION_MAX_LENGTH })
+          "
+          :disabled="loading.saveDomainSet"
+          :maxlength="DESCRIPTION_MAX_LENGTH"
+          optional
+          :optional-label="t('common.optional')"
+        />
         <!-- save domain set error notification -->
         <NeInlineNotification
           v-if="error.saveDomainSet"

@@ -1625,7 +1625,7 @@
       "source_description": "Scegli a quali indirizzi IP o reti si applica questa regola.",
       "rules": "Regole",
       "no_rules_configured": "Nessuna regola DPI configurata",
-      "no_rules_configured_description": "Aggiungi regole per consentire o bloccare il traffico in base all'indice di rischio, alla versione SSL/TLS, al gruppo di applicazioni o alla lista di domini. I gruppi di applicazioni e le liste di domini devono essere creati prima.",
+      "no_rules_configured_description": "Aggiungi regole per consentire o bloccare il traffico in base al gruppo di applicazioni. I gruppi di applicazioni devono essere creati prima di poter essere utilizzati.",
       "go_to_application_group": "Vai a Gruppi di applicazioni",
       "general": "Generale",
       "general_description": "Definisci il nome e lo stato della regola",

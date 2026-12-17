@@ -10,6 +10,7 @@ import type { IpVersion } from './useObjects'
 export type DomainSet = {
   id: string
   name: string
+  description?: string
   family?: IpVersion
   domain: string[]
   timeout: string
@@ -52,9 +53,9 @@ export function useDomainSets() {
     let found = false
 
     // search in string attributes
-    found = ['name'].some((attrName) => {
+    found = ['name', 'description'].some((attrName) => {
       const attrValue = domainSet[attrName as keyof DomainSet] as string
-      return new RegExp(queryText, 'i').test(attrValue?.replace(regex, ''))
+      return new RegExp(queryText, 'i').test((attrValue ?? '').replace(regex, ''))
     })
 
     if (found) {

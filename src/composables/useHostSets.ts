@@ -10,6 +10,7 @@ import { useObjects, type IpVersion } from './useObjects'
 export type HostSet = {
   id: string
   name: string
+  description?: string
   family?: IpVersion
   ipaddr: string[]
   singleton: boolean
@@ -65,9 +66,9 @@ export function useHostSets() {
     let found = false
 
     // search in string attributes
-    found = ['name', 'subtype'].some((attrName) => {
+    found = ['name', 'description', 'subtype'].some((attrName) => {
       const attrValue = hostSet[attrName as keyof HostSet] as string
-      return new RegExp(queryText, 'i').test(attrValue?.replace(regex, ''))
+      return new RegExp(queryText, 'i').test((attrValue ?? '').replace(regex, ''))
     })
 
     if (found) {

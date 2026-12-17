@@ -66,6 +66,7 @@ const portForwardsUsingHostSet = ref('')
 const { t } = useI18n()
 const name = ref('')
 const nameRef = ref()
+// Keep in sync with DESCRIPTION_MAX_LENGTH in CreateOrEditDomainSetDrawer.vue: both match the ns.objects API limit
 const DESCRIPTION_MAX_LENGTH = 64
 const description = ref('')
 const ipVersion = ref<IpVersion>('ipv4')

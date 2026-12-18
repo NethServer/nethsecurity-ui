@@ -1941,7 +1941,7 @@
       "selected_protocol_category": "{name} (protocols category)",
       "remove_selection": "Remove from the selection",
       "no_rules_configured": "No DPI rules configured",
-      "no_rules_configured_description": "Add rules to allow or block traffic by risk index, SSL/TLS version, application group or domain list. Application groups and domain lists must be created first.",
+      "no_rules_configured_description": "Add rules to allow or block traffic by application group. Application groups must be created before they can be used.",
       "add_rule": "Add rule",
       "go_to_application_group": "Go to Application groups",
       "general": "General",

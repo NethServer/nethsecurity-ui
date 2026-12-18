@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.33.2](https://github.com/NethServer/nethsecurity-ui/compare/2.33.1...2.33.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **i18n:** update DPI rules description for clarity ([#895](https://github.com/NethServer/nethsecurity-ui/issues/895)) ([3869657](https://github.com/NethServer/nethsecurity-ui/commit/3869657cb1ab85e1fb268539df6017dfcbc119bc))
+* **interfaces:** showing VLAN's own RX/TX bytes ([#892](https://github.com/NethServer/nethsecurity-ui/issues/892)) ([56c6cf5](https://github.com/NethServer/nethsecurity-ui/commit/56c6cf5c244e51172605261574666dd073f5afc5))
+
 ## [2.33.1](https://github.com/NethServer/nethsecurity-ui/compare/2.33.0...2.33.1) (2026-12-16)
 
 

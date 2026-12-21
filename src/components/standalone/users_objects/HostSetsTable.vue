@@ -16,7 +16,8 @@ import {
   NeTableCell,
   NePaginator,
   useItemPagination,
-  NeBadge
+  NeBadge,
+  NeTooltip
 } from '@nethesis/vue-components'
 import { ref, type PropType } from 'vue'
 import { library as faLibrary } from '@fortawesome/fontawesome-svg-core'
@@ -141,6 +142,9 @@ function getManagementPageLabel(subtype: string) {
         {{ t('standalone.objects.name') }}
       </NeTableHeadCell>
       <NeTableHeadCell>
+        {{ t('standalone.objects.description') }}
+      </NeTableHeadCell>
+      <NeTableHeadCell>
         {{ t('standalone.objects.type') }}
       </NeTableHeadCell>
       <NeTableHeadCell>
@@ -172,6 +176,29 @@ function getManagementPageLabel(subtype: string) {
               class="shrink-0"
             />
           </div>
+        </NeTableCell>
+        <!-- description -->
+        <NeTableCell :data-label="t('standalone.objects.description')">
+          <!-- long text is cut, the tooltip shows all of it -->
+          <NeTooltip
+            v-if="item.description && item.description.length > 30"
+            trigger-event="mouseenter focus"
+            placement="top-start"
+          >
+            <template #trigger>
+              <span
+                tabindex="0"
+                class="focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden dark:focus-visible:ring-primary-300"
+              >
+                <span aria-hidden="true">{{ item.description.slice(0, 30) }}…</span>
+                <span class="sr-only">{{ item.description }}</span>
+              </span>
+            </template>
+            <template #content>
+              <span class="wrap-break-word">{{ item.description }}</span>
+            </template>
+          </NeTooltip>
+          <template v-else>{{ item.description || '-' }}</template>
         </NeTableCell>
         <!-- type -->
         <NeTableCell :data-label="t('standalone.objects.type')">

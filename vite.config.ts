@@ -62,6 +62,9 @@ export default defineConfig(({ mode }) => {
       ),
       MIN_API_VERSION_FOR_SSH_GET_CONFIGURATION: JSON.stringify(
         packageJson.nethsecurity.minApiVersionForSshGetConfiguration
+      ),
+      MIN_API_VERSION_FOR_AUTOMATIC_SYSTEM_UPDATES: JSON.stringify(
+        packageJson.nethsecurity.minApiVersionForAutomaticSystemUpdates
       )
     }
   }

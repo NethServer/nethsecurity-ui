@@ -3531,7 +3531,19 @@
       "updating_image_description": "The unit is updating the image. The unit may be not available for a few minutes while the update is being installed.",
       "groups": "Groups",
       "description": "Description",
-      "unit_in_group": "Additionally, it will be removed from the following groups: {groups}"
+      "unit_in_group": "Additionally, it will be removed from the following groups: {groups}",
+      "automatic_image_updates_batch_description": "On the selected days and time, each selected unit checks for a new image. If one is available, the unit installs it and reboots. Saving replaces the schedule already set on the selected units.",
+      "automatic_image_updates_not_supported": "Scheduled automatic image updates not supported by the installed version",
+      "automatic_image_updates_units_tooltip": "Units whose installed version doesn't support automatic image updates can't be selected.",
+      "not_supported": "Not supported",
+      "automatic_image_updates_start_time_helper": "In the time zone of each unit.",
+      "cannot_save_automatic_image_updates_on_n_units": "Cannot save automatic image updates on {n} unit | Cannot save automatic image updates on {n} units",
+      "cannot_save_automatic_image_updates_on_n_units_description": "Automatic image updates have been saved on the other units. The units listed in the details are still selected: check them and try again.",
+      "automatic_image_updates_saved": "Automatic image updates saved",
+      "automatic_image_updates_saved_on_unit": "Saved on unit {unit}.",
+      "automatic_image_updates_saved_on_n_units": "Saved on {n} unit. | Saved on {n} units.",
+      "automatic_image_updates_unit_description": "On the selected days and time, unit {unit} checks for a new image. If one is available, the unit installs it and reboots. You can still update the unit manually.",
+      "cannot_retrieve_automatic_image_updates": "Cannot retrieve automatic image updates"
     },
     "unit_groups": {
       "title": "Unit groups",

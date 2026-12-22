@@ -2,7 +2,7 @@
 //  SPDX-License-Identifier: GPL-3.0-or-later
 
 import { describe, expect, it } from 'vitest'
-import { getNextCheckDate } from '@/composables/useAutomaticSystemUpdates'
+import { formatSchedule, getNextCheckDate } from '@/composables/useAutomaticSystemUpdates'
 
 // Wednesday 9 December 2026, 13:40 UTC
 const NOW = new Date('2026-12-09T13:40:00Z')
@@ -51,5 +51,23 @@ describe('getNextCheckDate', () => {
     expect(dayOf(getNextCheckDate([4], 3, 'Europe/Rome', lateNight), 'Europe/Rome')).toBe(
       '2026-12-10'
     )
+  })
+})
+
+describe('formatSchedule', () => {
+  it('lists the days from Monday and the time window', () => {
+    expect(formatSchedule([0, 6, 1], 3, 'en-GB')).toEqual({
+      days: 'Monday, Saturday, Sunday',
+      start: '03:00',
+      end: '03:30'
+    })
+  })
+
+  it('keeps the window within the day at the last hour', () => {
+    expect(formatSchedule([3], 23, 'it-IT')).toEqual({
+      days: 'mercoledì',
+      start: '23:00',
+      end: '23:30'
+    })
   })
 })

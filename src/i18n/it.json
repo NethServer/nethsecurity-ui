@@ -3461,7 +3461,19 @@
       "updating_image": "Aggiornamento in corso",
       "groups": "Gruppi",
       "description": "Descrizione",
-      "unit_in_group": "Inoltre, sarà rimosso dai seguenti gruppi: {groups}"
+      "unit_in_group": "Inoltre, sarà rimosso dai seguenti gruppi: {groups}",
+      "automatic_image_updates_batch_description": "Nei giorni e nell'orario selezionati ogni unità selezionata controlla se c'è una nuova immagine. Se è disponibile, l'unità la installa e si riavvia. Il salvataggio sostituisce la programmazione già impostata sulle unità selezionate.",
+      "automatic_image_updates_not_supported": "Programmazione degli aggiornamenti automatici dell'immagine non supportata nella versione installata",
+      "automatic_image_updates_units_tooltip": "Le unità con una versione installata che non supporta gli aggiornamenti automatici dell'immagine non si possono selezionare.",
+      "not_supported": "Non supportata",
+      "automatic_image_updates_start_time_helper": "Nel fuso orario di ogni unità.",
+      "cannot_save_automatic_image_updates_on_n_units": "Impossibile salvare gli aggiornamenti automatici dell'immagine su {n} unità | Impossibile salvare gli aggiornamenti automatici dell'immagine su {n} unità",
+      "cannot_save_automatic_image_updates_on_n_units_description": "Sulle altre unità gli aggiornamenti automatici dell'immagine sono stati salvati. Le unità elencate nei dettagli restano selezionate: controllale e riprova.",
+      "automatic_image_updates_saved": "Aggiornamenti automatici salvati",
+      "automatic_image_updates_saved_on_unit": "Salvati sull'unità {unit}.",
+      "automatic_image_updates_saved_on_n_units": "Salvati su {n} unità. | Salvati su {n} unità.",
+      "automatic_image_updates_unit_description": "Nei giorni e nell'orario selezionati l'unità {unit} controlla se c'è una nuova immagine. Se è disponibile, l'unità la installa e si riavvia. Puoi comunque aggiornare l'unità manualmente.",
+      "cannot_retrieve_automatic_image_updates": "Impossibile recuperare gli aggiornamenti automatici dell'immagine"
     },
     "unit_terminal": {
       "connection_status_active": "Attiva",

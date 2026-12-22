@@ -3,7 +3,9 @@
 
 import { formatInTimeZoneLoc } from '@nethesis/vue-components'
 import { useQuery } from '@tanstack/vue-query'
+import { coerce, gte } from 'semver'
 import { ubusCall } from '@/lib/standalone/ubus'
+import type { Unit } from '@/stores/controller/units'
 
 export type AutomaticSystemUpdates = {
   enabled: boolean
@@ -23,6 +25,11 @@ export const RANDOM_DELAY_MINUTES = 30
 
 // days of the week from Monday, in the cron numbering: 0 is Sunday, 6 is Saturday
 export const WEEK_DAYS_FROM_MONDAY = [1, 2, 3, 4, 5, 6, 0]
+
+export function supportsAutomaticSystemUpdates(unit: Unit): boolean {
+  const apiVersion = coerce(unit.info?.api_version)
+  return apiVersion != null && gte(apiVersion, MIN_API_VERSION_FOR_AUTOMATIC_SYSTEM_UPDATES)
+}
 
 export function useAutomaticSystemUpdates() {
   return useQuery({
@@ -66,4 +73,32 @@ export function getNextCheckDate(
     }
   }
   return null
+}
+
+const DAY_MS = 86_400_000
+
+/**
+ * Format the days and the time window of a schedule in `locale`. Times and days are formatted as
+ * moments of this week in UTC, which has no daylight saving time: every hour exists.
+ */
+export function formatSchedule(
+  days: number[],
+  hour: number,
+  locale: string
+): { days: string; start: string; end: string } {
+  const midnight = new Date().setUTCHours(0, 0, 0, 0)
+  const startOfWeek = midnight - new Date(midnight).getUTCDay() * DAY_MS
+  const timeFormat = new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'UTC'
+  })
+  const weekdayFormat = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' })
+  return {
+    days: WEEK_DAYS_FROM_MONDAY.filter((day) => days.includes(day))
+      .map((day) => weekdayFormat.format(startOfWeek + day * DAY_MS))
+      .join(', '),
+    start: timeFormat.format(midnight + hour * 3_600_000),
+    end: timeFormat.format(midnight + (hour * 60 + RANDOM_DELAY_MINUTES) * 60_000)
+  }
 }

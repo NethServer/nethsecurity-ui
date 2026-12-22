@@ -28,8 +28,10 @@ import ScheduleUpdateDrawer from '@/components/controller/units/ScheduleUpdateDr
 import AbortUpdateModal from '@/components/controller/units/CancelUpdateModal.vue'
 import UpdateUnitsPackagesModal from '@/components/controller/units/UpdateUnitsPackagesModal.vue'
 import BatchUnitImageUpdate from '@/components/controller/units/BatchUnitImageUpdate.vue'
+import AutomaticImageUpdatesUnitsDrawer from '@/components/controller/units/AutomaticImageUpdatesUnitsDrawer.vue'
 import {
   faArrowsRotate,
+  faCalendarCheck,
   faChevronDown,
   faCircleInfo,
   faCircleMinus,
@@ -57,6 +59,8 @@ const unitToUpdate = ref<Unit>()
 const unitToAbortUpdate = ref<Unit>()
 const unitToUpgradePackages = ref<Unit>()
 const showBatchUnitImageUpdate = ref(false)
+const isShownAutomaticImageUpdatesDrawer = ref(false)
+const unitToEditAutomaticImageUpdates = ref<Unit>()
 
 const filteredUnits = computed(() => {
   if (!textFilter.value) {
@@ -140,6 +144,11 @@ function showRevokeSshKeyDrawer() {
   isShownSendOrRevokeSshKeyDrawer.value = true
 }
 
+function showAutomaticImageUpdatesDrawer(unit?: Unit) {
+  unitToEditAutomaticImageUpdates.value = unit
+  isShownAutomaticImageUpdatesDrawer.value = true
+}
+
 function getBulkActionsKebabMenuItems() {
   return [
     {
@@ -147,6 +156,12 @@ function getBulkActionsKebabMenuItems() {
       label: t('standalone.update.update_system', 2),
       icon: faArrowsRotate,
       action: () => (showBatchUnitImageUpdate.value = true)
+    },
+    {
+      id: 'editAutomaticImageUpdates',
+      label: t('standalone.update.edit_automatic_image_updates'),
+      icon: faCalendarCheck,
+      action: () => showAutomaticImageUpdatesDrawer()
     },
     {
       id: 'sendSshKey',
@@ -316,6 +331,7 @@ function getBulkActionsKebabMenuItems() {
           @schedule-update="unitToUpdate = $event"
           @abort-update="unitToAbortUpdate = $event"
           @upgrade-unit-packages="unitToUpgradePackages = $event"
+          @edit-automatic-image-updates="showAutomaticImageUpdatesDrawer"
         />
       </template>
     </div>
@@ -346,6 +362,12 @@ function getBulkActionsKebabMenuItems() {
     <BatchUnitImageUpdate
       :show="showBatchUnitImageUpdate"
       @close="showBatchUnitImageUpdate = false"
+    />
+
+    <AutomaticImageUpdatesUnitsDrawer
+      :is-shown="isShownAutomaticImageUpdatesDrawer"
+      :unit="unitToEditAutomaticImageUpdates"
+      @close="isShownAutomaticImageUpdatesDrawer = false"
     />
   </div>
 </template>

@@ -11,6 +11,7 @@ import { useRoute } from 'vue-router'
 import { getAxiosErrorMessage, getJsonFromStorage, saveToStorage } from '@nethesis/vue-components'
 import { isEmpty } from 'lodash-es'
 import { jwtDecode } from 'jwt-decode'
+import type { AutomaticSystemUpdates } from '@/composables/useAutomaticSystemUpdates'
 
 export interface Unit {
   id: string
@@ -36,6 +37,8 @@ interface UnitInfo {
   ui_version?: string
   version_update: string
   scheduled_update: number
+  // missing if the unit doesn't support it or the controller hasn't read it yet
+  automatic_system_updates?: AutomaticSystemUpdates
   description?: string
 }
 

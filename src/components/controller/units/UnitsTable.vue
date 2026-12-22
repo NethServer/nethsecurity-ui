@@ -24,7 +24,7 @@ import {
   NeTableHeadCell,
   NeTableRow,
   NeTooltip,
-  NeBadge,
+  NeBadgeV2,
   savePreference,
   useItemPagination,
   type NeDropdownItem
@@ -32,17 +32,23 @@ import {
 import { type Unit, useUnitsStore } from '@/stores/controller/units'
 import { useDefaultsStore } from '@/stores/controller/defaults'
 import router from '@/router'
-import { onMounted, type PropType, ref } from 'vue'
+import { computed, onMounted, type PropType, ref } from 'vue'
 import { useLoginStore } from '@/stores/controller/controllerLogin'
 import RemoveUnitModal from '@/components/controller/units/RemoveUnitModal.vue'
 import { coerce, gte, outside, satisfies } from 'semver'
+import {
+  formatSchedule,
+  supportsAutomaticSystemUpdates
+} from '@/composables/useAutomaticSystemUpdates'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
   faArrowsRotate,
   faArrowUpRightFromSquare,
   faAward,
+  faCalendarCheck,
   faCircleArrowUp,
   faCircleCheck,
+  faCircleInfo,
   faCircleXmark,
   faClock,
   faCloudArrowUp,
@@ -51,8 +57,8 @@ import {
   faSync,
   faTerminal,
   faTrash,
-  faUsers,
-  faWarning
+  faTriangleExclamation,
+  faUsers
 } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps({
@@ -69,9 +75,10 @@ const emit = defineEmits<{
   scheduleUpdate: [unit: Unit]
   abortUpdate: [unit: Unit]
   upgradeUnitPackages: [unit: Unit]
+  editAutomaticImageUpdates: [unit: Unit]
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const unitsStore = useUnitsStore()
 const defaultsStore = useDefaultsStore()
 const loginStore = useLoginStore()
@@ -79,6 +86,46 @@ const pageSize = ref(10)
 const { currentPage, paginatedItems } = useItemPagination(() => props.filteredUnits, {
   itemsPerPage: pageSize
 })
+
+// schedule of the units of the page with automatic image updates enabled, by unit id
+const automaticImageUpdatesSchedules = computed(() => {
+  const schedules = new Map<string, ReturnType<typeof formatSchedule>>()
+  for (const unit of paginatedItems.value) {
+    const config = unit.info.automatic_system_updates
+    if (config?.enabled && !config.ha_enabled) {
+      schedules.set(unit.id, formatSchedule(config.days, config.hour, locale.value))
+    }
+  }
+  return schedules
+})
+
+// status of automatic image updates of a connected unit: undefined when it is not known yet
+function getAutomaticImageUpdatesStatus(
+  unit: Unit
+): 'enabled' | 'disabled' | 'not_supported' | undefined {
+  if (!unit.connected || !unit.info.api_version) {
+    return undefined
+  }
+  if (!supportsAutomaticSystemUpdates(unit)) {
+    return 'not_supported'
+  }
+  const config = unit.info.automatic_system_updates
+  if (!config) {
+    return undefined
+  }
+  // automatic image updates are not available on units with high availability
+  if (config.ha_enabled) {
+    return 'not_supported'
+  }
+  return automaticImageUpdatesSchedules.value.has(unit.id) ? 'enabled' : 'disabled'
+}
+
+// why automatic image updates are not available on a unit
+function getAutomaticImageUpdatesNotSupportedReason(unit: Unit): string {
+  return unit.info.automatic_system_updates?.ha_enabled
+    ? t('standalone.update.automatic_image_updates_ha_title')
+    : t('controller.units.automatic_image_updates_not_supported')
+}
 
 const hideOpenUnitPopupsTooltip = ref(false)
 const currentUnit = ref<Unit>()
@@ -208,6 +255,15 @@ function getKebabMenuItems(unit: Unit) {
       label: t('controller.units.cancel_scheduled_image_update'),
       icon: faCircleXmark,
       action: () => emit('abortUpdate', unit),
+      disabled: !unit.connected
+    })
+  }
+  if (unit.registered && supportsAutomaticSystemUpdates(unit)) {
+    menuItems.push({
+      id: 'editAutomaticImageUpdates',
+      label: t('standalone.update.edit_automatic_image_updates'),
+      icon: faCalendarCheck,
+      action: () => emit('editAutomaticImageUpdates', unit),
       disabled: !unit.connected
     })
   }
@@ -451,15 +507,13 @@ function showRemoveUnitModal(unit: Unit) {
             </div>
           </NeTableCell>
           <NeTableCell :data-label="t('controller.units.description')">
-            <span class="truncate">{{ item.info.description || '-' }}</span>
+            {{ item.info.description || '-' }}
           </NeTableCell>
           <NeTableCell>
-            <span class="truncate">
-              <template v-if="item.groups == undefined || item.groups.length < 1"> - </template>
-              <template v-else>
-                {{ item.groups.map((group: string) => group).join(', ') }}
-              </template>
-            </span>
+            <template v-if="item.groups == undefined || item.groups.length < 1"> - </template>
+            <template v-else>
+              {{ item.groups.map((group: string) => group).join(', ') }}
+            </template>
           </NeTableCell>
           <!-- status -->
           <NeTableCell :data-label="t('controller.units.status')">
@@ -491,14 +545,17 @@ function showRemoveUnitModal(unit: Unit) {
               <span>{{ item.info.version }}</span>
               <template v-if="item.connected">
                 <template v-if="unitsStore.unitUpgradingImage.find((id) => id == item.id)">
-                  <NeTooltip>
+                  <!-- the wrapper of the tooltip gets the focus: only there the focus opens the tooltip -->
+                  <NeTooltip
+                    trigger-event="mouseenter focus"
+                    tabindex="0"
+                    class="flex rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300"
+                  >
                     <template #trigger>
-                      <NeBadge
-                        :icon="faSync"
-                        :text="t('controller.units.updating_image')"
-                        clickable
-                        kind="info"
-                      />
+                      <NeBadgeV2 kind="blue">
+                        <FontAwesomeIcon :icon="faSync" class="size-4" aria-hidden="true" />
+                        {{ t('controller.units.updating_image') }}
+                      </NeBadgeV2>
                     </template>
                     <template #content>
                       <div>
@@ -508,14 +565,17 @@ function showRemoveUnitModal(unit: Unit) {
                   </NeTooltip>
                 </template>
                 <template v-else-if="item.info.scheduled_update > 0">
-                  <NeTooltip>
+                  <!-- the wrapper of the tooltip gets the focus: only there the focus opens the tooltip -->
+                  <NeTooltip
+                    trigger-event="mouseenter focus"
+                    tabindex="0"
+                    class="flex rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300"
+                  >
                     <template #trigger>
-                      <NeBadge
-                        :icon="faClock"
-                        :text="t('controller.units.scheduled_image_update')"
-                        clickable
-                        kind="info"
-                      />
+                      <NeBadgeV2 kind="blue">
+                        <FontAwesomeIcon :icon="faClock" class="size-4" aria-hidden="true" />
+                        {{ t('controller.units.scheduled_image_update') }}
+                      </NeBadgeV2>
                     </template>
                     <template #content>
                       <div>
@@ -530,26 +590,92 @@ function showRemoveUnitModal(unit: Unit) {
                   </NeTooltip>
                 </template>
                 <template v-else-if="item.info.version_update">
-                  <NeTooltip>
+                  <!-- the wrapper of the tooltip gets the focus: only there the focus opens the tooltip -->
+                  <NeTooltip
+                    trigger-event="mouseenter focus"
+                    tabindex="0"
+                    class="flex rounded-xs focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300"
+                  >
                     <template #trigger>
-                      <NeBadge
-                        :icon="faWarning"
-                        :text="t('controller.units.image_update_available')"
-                        clickable
-                        kind="warning"
+                      <FontAwesomeIcon
+                        :icon="faTriangleExclamation"
+                        class="size-4 text-amber-700 dark:text-amber-500"
+                        aria-hidden="true"
                       />
+                      <span class="sr-only">
+                        {{ t('controller.units.image_update_available') }}
+                      </span>
                     </template>
                     <template #content>
-                      <div>
-                        {{
-                          t('controller.units.image_update_available_tooltip', {
-                            version: item.info.version_update
-                          })
-                        }}
-                      </div>
+                      {{
+                        t('controller.units.image_update_available_tooltip', {
+                          version: item.info.version_update
+                        })
+                      }}
                     </template>
                   </NeTooltip>
                 </template>
+                <!-- automatic image updates -->
+                <!-- the wrapper of the tooltip gets the focus: only there the focus opens the tooltip -->
+                <NeTooltip
+                  v-if="getAutomaticImageUpdatesStatus(item) === 'enabled'"
+                  trigger-event="mouseenter focus"
+                  tabindex="0"
+                  class="flex rounded-xs focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300"
+                >
+                  <template #trigger>
+                    <FontAwesomeIcon
+                      :icon="faCalendarCheck"
+                      class="size-4 text-indigo-500 dark:text-indigo-300"
+                      aria-hidden="true"
+                    />
+                    <span class="sr-only">
+                      {{ t('standalone.update.automatic_image_updates') }}:
+                      {{ automaticImageUpdatesSchedules.get(item.id)!.days }},
+                      {{
+                        t('standalone.update.time_window', {
+                          start: automaticImageUpdatesSchedules.get(item.id)!.start,
+                          end: automaticImageUpdatesSchedules.get(item.id)!.end,
+                          timezone: item.info.automatic_system_updates!.timezone
+                        })
+                      }}
+                    </span>
+                  </template>
+                  <template #content>
+                    <p class="font-medium">{{ t('standalone.update.automatic_image_updates') }}</p>
+                    <p>{{ automaticImageUpdatesSchedules.get(item.id)!.days }}</p>
+                    <p>
+                      {{
+                        t('standalone.update.time_window', {
+                          start: automaticImageUpdatesSchedules.get(item.id)!.start,
+                          end: automaticImageUpdatesSchedules.get(item.id)!.end,
+                          timezone: item.info.automatic_system_updates!.timezone
+                        })
+                      }}
+                    </p>
+                  </template>
+                </NeTooltip>
+                <!-- the wrapper of the tooltip gets the focus: only there the focus opens the tooltip -->
+                <NeTooltip
+                  v-else-if="getAutomaticImageUpdatesStatus(item) === 'not_supported'"
+                  trigger-event="mouseenter focus"
+                  tabindex="0"
+                  class="flex rounded-xs focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300"
+                >
+                  <template #trigger>
+                    <FontAwesomeIcon
+                      :icon="faCircleInfo"
+                      class="size-4 text-indigo-500 dark:text-indigo-300"
+                      aria-hidden="true"
+                    />
+                    <span class="sr-only">
+                      {{ getAutomaticImageUpdatesNotSupportedReason(item) }}
+                    </span>
+                  </template>
+                  <template #content>
+                    {{ getAutomaticImageUpdatesNotSupportedReason(item) }}
+                  </template>
+                </NeTooltip>
               </template>
             </span>
             <template v-else-if="item.connected">

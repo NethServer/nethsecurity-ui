@@ -15,7 +15,7 @@ import {
   type validationOutput
 } from '@/lib/validation'
 import type { IpsecTunnel } from '@/views/standalone/vpn/IPsecTunnelView.vue'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NeStepper from '../NeStepper.vue'
 import {
@@ -49,12 +49,16 @@ type CreateEditIpsecTunnelPayload = {
     encryption_algorithm: string
     hash_algorithm: string
     dh_group: string
+    ke?: string
+    ke_required?: boolean
     rekeytime: string
   }
   esp: {
     encryption_algorithm: string
     hash_algorithm: string
     dh_group: string
+    ke?: string
+    ke_required?: boolean
     rekeytime: string
   }
   ipcomp: string
@@ -70,6 +74,42 @@ type CreateEditIpsecTunnelPayload = {
   enabled: '0' | '1'
   remote_identifier: string
   pre_shared_key: string
+}
+
+type IpsecAlgorithm = {
+  id: string
+  name: string
+  deprecated?: boolean
+}
+
+type ListAlgsResponse = {
+  data: {
+    encryption: IpsecAlgorithm[]
+    integrity: IpsecAlgorithm[]
+    dh: IpsecAlgorithm[]
+    // missing on units with an older API
+    ke?: IpsecAlgorithm[]
+  }
+}
+
+type ProposalDefaults = {
+  encryption_algorithm: string
+  hash_algorithm: string
+  dh_group: string
+  ke: string
+  // missing on units that can't enforce the key exchange
+  ke_required?: boolean
+}
+
+type TunnelDefaultsResponse = {
+  data: {
+    local_identifier: string
+    remote_identifier: string
+    pre_shared_key: string
+    local_networks: string[]
+    ike?: ProposalDefaults
+    esp?: ProposalDefaults
+  }
 }
 
 type DpdAction = 'clear' | 'trap' | 'restart'
@@ -116,10 +156,13 @@ const ikeVersion = ref('')
 const ikeEncryptionAlgorithm = ref('aes256')
 const ikeIntegrityAlgorithm = ref('sha256')
 const ikeDiffieHellmanGroup = ref('modp2048')
+const ikeKeyExchange = ref('')
 const ikeKeyLifetime = ref('3600')
 const espEncryptionAlgorithm = ref('aes256')
 const espIntegrityAlgorithm = ref('sha256')
 const espDiffieHellmanGroup = ref('modp2048')
+const espKeyExchange = ref('')
+let previousEspKeyExchange = ''
 const espKeyLifetime = ref('3600')
 
 // Form options
@@ -163,6 +206,68 @@ const dpdActionOptions: NeComboboxOption[] = [
 const encryptionOptions = ref<NeComboboxOption[]>([])
 const integrityOptions = ref<NeComboboxOption[]>([])
 const diffieHellmanOptions = ref<NeComboboxOption[]>([])
+// ids of the algorithms the API flags as deprecated
+const weakAlgorithmIds = ref(new Set<string>())
+const keyExchangeOptions = ref<NeComboboxOption[]>([])
+const isKeyExchangeSupported = computed(() => keyExchangeOptions.value.length > 0)
+const isKeRequiredSupported = ref(false)
+// option id of an enforced key exchange: ke id plus this suffix
+const ENFORCED_SUFFIX = ':enforced'
+// with enforcement support, each key exchange is listed also as enforced
+const keyExchangeChoices = computed(() =>
+  isKeRequiredSupported.value
+    ? keyExchangeOptions.value.flatMap((x) =>
+        x.id == ''
+          ? [x]
+          : [
+              x,
+              {
+                ...x,
+                id: x.id + ENFORCED_SUFFIX,
+                label: t('standalone.ipsec_tunnel.key_exchange_enforced', { name: x.label })
+              }
+            ]
+      )
+    : keyExchangeOptions.value
+)
+// additional key exchanges exist only in IKEv2
+const isKeyExchangeEnabled = computed(
+  () => isKeyExchangeSupported.value && ikeVersion.value != 'ikev1'
+)
+
+const fallbackProposalDefaults: ProposalDefaults = {
+  encryption_algorithm: 'aes256',
+  hash_algorithm: 'sha256',
+  dh_group: 'modp2048',
+  ke: ''
+}
+
+function algorithmToOption(algorithm: IpsecAlgorithm): NeComboboxOption {
+  return {
+    id: algorithm.id,
+    label: algorithm.name,
+    description: algorithm.deprecated ? t('standalone.ipsec_tunnel.weak') : undefined
+  }
+}
+
+function toKeyExchangeId(ke: string, keRequired?: boolean): string {
+  return ke && keRequired ? ke + ENFORCED_SUFFIX : ke
+}
+
+function setKeyExchange(proposal: { ke?: string; ke_required?: boolean }, id: string) {
+  proposal.ke = id.replace(ENFORCED_SUFFIX, '')
+  if (isKeRequiredSupported.value) {
+    proposal.ke_required = id.endsWith(ENFORCED_SUFFIX)
+  }
+}
+
+// label of the chosen algorithm when it is weak, empty otherwise
+function weakAlgorithmLabel(algorithmId: string, options: NeComboboxOption[]): string {
+  if (!weakAlgorithmIds.value.has(algorithmId)) {
+    return ''
+  }
+  return options.find((x) => x.id == algorithmId)?.label ?? ''
+}
 
 async function fetchOptions() {
   try {
@@ -180,21 +285,22 @@ async function fetchOptions() {
   }
 
   try {
-    const algsResponse = await ubusCall('ns.ipsectunnel', 'list-algs')
-    encryptionOptions.value = algsResponse.data.encryption.map(
-      (x: { id: string; name: string }) => ({
-        id: x.id,
-        label: x.name
-      })
-    )
-    integrityOptions.value = algsResponse.data.integrity.map((x: { id: string; name: string }) => ({
-      id: x.id,
-      label: x.name
-    }))
-    diffieHellmanOptions.value = algsResponse.data.dh.map((x: { id: string; name: string }) => ({
-      id: x.id,
+    const algsResponse = await ubusCall<ListAlgsResponse>('ns.ipsectunnel', 'list-algs')
+    encryptionOptions.value = algsResponse.data.encryption.map(algorithmToOption)
+    integrityOptions.value = algsResponse.data.integrity.map(algorithmToOption)
+    diffieHellmanOptions.value = algsResponse.data.dh.map((x) => ({
+      ...algorithmToOption(x),
       label:
         x.name == '-' ? t('standalone.ipsec_tunnel.pfs_perfect_forward_secrecy_disabled') : x.name
+    }))
+    weakAlgorithmIds.value = new Set(
+      [...algsResponse.data.encryption, ...algsResponse.data.integrity, ...algsResponse.data.dh]
+        .filter((x) => x.deprecated)
+        .map((x) => x.id)
+    )
+    keyExchangeOptions.value = (algsResponse.data.ke ?? []).map((x) => ({
+      ...algorithmToOption(x),
+      label: x.id == '' ? t('standalone.ipsec_tunnel.disabled') : x.name
     }))
   } catch (err: any) {
     error.value.notificationTitle = t('error.cannot_retrieve_ipsec_algorithms')
@@ -208,6 +314,8 @@ async function resetForm() {
   step.value = 1
   // tunnelData is null if there is no item to edit, otherwise it will contain the result from the get-tunnel call
   let tunnelData: CreateEditIpsecTunnelPayload | null = null
+  let ikeDefaults = fallbackProposalDefaults
+  let espDefaults = fallbackProposalDefaults
 
   if (props.itemToEdit) {
     try {
@@ -234,12 +342,17 @@ async function resetForm() {
   } else {
     try {
       // get default values if tunnel is being added
-      const defaultsResponse = await ubusCall('ns.ipsectunnel', 'get-defaults')
+      const defaultsResponse = await ubusCall<TunnelDefaultsResponse>(
+        'ns.ipsectunnel',
+        'get-defaults'
+      )
       localIdentifier.value = defaultsResponse.data.local_identifier
       remoteIdentifier.value = defaultsResponse.data.remote_identifier
       generatedPresharedKey.value = defaultsResponse.data.pre_shared_key
       presharedKeyMode.value = 'generate'
       presharedKey.value = ''
+      ikeDefaults = defaultsResponse.data.ike ?? fallbackProposalDefaults
+      espDefaults = defaultsResponse.data.esp ?? fallbackProposalDefaults
 
       const defaultLocalNetworks = defaultsResponse.data.local_networks.map((x: string) => ({
         id: x,
@@ -265,13 +378,26 @@ async function resetForm() {
   enableCompression.value = tunnelData ? tunnelData.ipcomp === 'true' : false
   closeAction.value = tunnelData?.closeaction ?? 'none'
   ikeVersion.value = tunnelData?.keyexchange ?? ikeVersionOptions[0].id
-  ikeEncryptionAlgorithm.value = tunnelData?.ike.encryption_algorithm ?? 'aes256'
-  ikeIntegrityAlgorithm.value = tunnelData?.ike.hash_algorithm ?? 'sha256'
-  ikeDiffieHellmanGroup.value = tunnelData?.ike.dh_group ?? 'modp2048'
+  isKeRequiredSupported.value = (tunnelData?.ike ?? ikeDefaults).ke_required !== undefined
+  ikeEncryptionAlgorithm.value =
+    tunnelData?.ike.encryption_algorithm ?? ikeDefaults.encryption_algorithm
+  ikeIntegrityAlgorithm.value = tunnelData?.ike.hash_algorithm ?? ikeDefaults.hash_algorithm
+  ikeDiffieHellmanGroup.value = tunnelData?.ike.dh_group ?? ikeDefaults.dh_group
+  ikeKeyExchange.value = toKeyExchangeId(
+    tunnelData?.ike.ke ?? ikeDefaults.ke,
+    tunnelData?.ike.ke_required ?? ikeDefaults.ke_required
+  )
   ikeKeyLifetime.value = tunnelData?.ike.rekeytime ?? '3600'
-  espEncryptionAlgorithm.value = tunnelData?.esp.encryption_algorithm ?? 'aes256'
-  espIntegrityAlgorithm.value = tunnelData?.esp.hash_algorithm ?? 'sha256'
-  espDiffieHellmanGroup.value = tunnelData?.esp.dh_group ?? 'modp2048'
+  espEncryptionAlgorithm.value =
+    tunnelData?.esp.encryption_algorithm ?? espDefaults.encryption_algorithm
+  espIntegrityAlgorithm.value = tunnelData?.esp.hash_algorithm ?? espDefaults.hash_algorithm
+  espDiffieHellmanGroup.value = tunnelData?.esp.dh_group ?? espDefaults.dh_group
+  espKeyExchange.value = toKeyExchangeId(
+    tunnelData?.esp.ke ?? espDefaults.ke,
+    tunnelData?.esp.ke_required ?? espDefaults.ke_required
+  )
+  // the Diffie-Hellman group watcher must not restore a value from a previous opening
+  previousEspKeyExchange = espKeyExchange.value
   espKeyLifetime.value = tunnelData?.esp.rekeytime ?? '3600'
 }
 
@@ -463,6 +589,11 @@ async function createOrEditTunnel() {
     payload.id = id.value
   }
 
+  if (isKeyExchangeSupported.value) {
+    setKeyExchange(payload.ike, isKeyExchangeEnabled.value ? ikeKeyExchange.value : '')
+    setKeyExchange(payload.esp, isKeyExchangeEnabled.value ? espKeyExchange.value : '')
+  }
+
   try {
     isSavingChanges.value = true
     await ubusCall('ns.ipsectunnel', requestType, payload)
@@ -491,6 +622,16 @@ function close() {
   error.value.notificationDescription = ''
   emit('close')
 }
+
+// the extra key exchange needs a Diffie-Hellman group, restore it when a group is selected again
+watch(espDiffieHellmanGroup, (dhGroup, previousDhGroup) => {
+  if (!dhGroup) {
+    previousEspKeyExchange = espKeyExchange.value
+    espKeyExchange.value = ''
+  } else if (!previousDhGroup) {
+    espKeyExchange.value = previousEspKeyExchange
+  }
+})
 
 watch(
   () => props.isShown,
@@ -707,42 +848,102 @@ watch(
           :user-input-label="t('ne_combobox.user_input_label')"
           :optional-label="t('common.optional')"
         />
+        <div>
+          <NeCombobox
+            v-model="ikeEncryptionAlgorithm"
+            :label="t('standalone.ipsec_tunnel.encryption_algorithm')"
+            :invalid-message="validationErrorBag.getFirstFor('ikeEncryptionAlgorithm')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="encryptionOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(ikeEncryptionAlgorithm, encryptionOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(ikeEncryptionAlgorithm, encryptionOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
+        <div>
+          <NeCombobox
+            v-model="ikeIntegrityAlgorithm"
+            :label="t('standalone.ipsec_tunnel.integrity_algorithm')"
+            :invalid-message="validationErrorBag.getFirstFor('ikeIntegrityAlgorithm')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="integrityOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(ikeIntegrityAlgorithm, integrityOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(ikeIntegrityAlgorithm, integrityOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
+        <div>
+          <NeCombobox
+            v-model="ikeDiffieHellmanGroup"
+            :label="t('standalone.ipsec_tunnel.diffie_hellman_group')"
+            :invalid-message="validationErrorBag.getFirstFor('ikeDiffieHellmanGroup')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="diffieHellmanOptions.filter((x: NeComboboxOption) => x.id != '')"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(ikeDiffieHellmanGroup, diffieHellmanOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(ikeDiffieHellmanGroup, diffieHellmanOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
         <NeCombobox
-          v-model="ikeEncryptionAlgorithm"
-          :label="t('standalone.ipsec_tunnel.encryption_algorithm')"
-          :invalid-message="validationErrorBag.getFirstFor('ikeEncryptionAlgorithm')"
+          v-if="isKeyExchangeEnabled"
+          v-model="ikeKeyExchange"
+          :label="t('standalone.ipsec_tunnel.post_quantum_key_exchange')"
+          :helper-text="t('standalone.ipsec_tunnel.post_quantum_key_exchange_helper')"
           :no-options-label="t('ne_combobox.no_options_label')"
           :no-results-label="t('ne_combobox.no_results')"
-          :options="encryptionOptions"
+          :options="keyExchangeChoices"
           :limited-options-label="t('ne_combobox.limited_options_label')"
           :selected-label="t('ne_combobox.selected')"
           :user-input-label="t('ne_combobox.user_input_label')"
           :optional-label="t('common.optional')"
-        />
-        <NeCombobox
-          v-model="ikeIntegrityAlgorithm"
-          :label="t('standalone.ipsec_tunnel.integrity_algorithm')"
-          :invalid-message="validationErrorBag.getFirstFor('ikeIntegrityAlgorithm')"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="integrityOptions"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        />
-        <NeCombobox
-          v-model="ikeDiffieHellmanGroup"
-          :label="t('standalone.ipsec_tunnel.diffie_hellman_group')"
-          :invalid-message="validationErrorBag.getFirstFor('ikeDiffieHellmanGroup')"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="diffieHellmanOptions.filter((x: NeComboboxOption) => x.id != '')"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        />
+        >
+          <template #tooltip>
+            <NeTooltip>
+              <template #content>
+                {{ t('standalone.ipsec_tunnel.post_quantum_key_exchange_tooltip') }}
+              </template>
+            </NeTooltip>
+          </template>
+        </NeCombobox>
         <NeTextInput
           v-model="ikeKeyLifetime"
           type="number"
@@ -752,37 +953,102 @@ watch(
         <NeHeading tag="h6" class="mb-1.5">{{
           t('standalone.ipsec_tunnel.phase_two_esp')
         }}</NeHeading>
+        <div>
+          <NeCombobox
+            v-model="espEncryptionAlgorithm"
+            :label="t('standalone.ipsec_tunnel.encryption_algorithm')"
+            :invalid-message="validationErrorBag.getFirstFor('espEncryptionAlgorithm')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="encryptionOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(espEncryptionAlgorithm, encryptionOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(espEncryptionAlgorithm, encryptionOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
+        <div>
+          <NeCombobox
+            v-model="espIntegrityAlgorithm"
+            :label="t('standalone.ipsec_tunnel.integrity_algorithm')"
+            :invalid-message="validationErrorBag.getFirstFor('espIntegrityAlgorithm')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="integrityOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          />
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(espIntegrityAlgorithm, integrityOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(espIntegrityAlgorithm, integrityOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
+        <div>
+          <NeCombobox
+            v-model="espDiffieHellmanGroup"
+            :label="t('standalone.ipsec_tunnel.diffie_hellman_group_pfs')"
+            :invalid-message="validationErrorBag.getFirstFor('espDiffieHellmanGroup')"
+            :no-options-label="t('ne_combobox.no_options_label')"
+            :no-results-label="t('ne_combobox.no_results')"
+            :options="diffieHellmanOptions"
+            :limited-options-label="t('ne_combobox.limited_options_label')"
+            :selected-label="t('ne_combobox.selected')"
+            :user-input-label="t('ne_combobox.user_input_label')"
+            :optional-label="t('common.optional')"
+          >
+            <template #tooltip>
+              <NeTooltip>
+                <template #content>
+                  {{ t('standalone.ipsec_tunnel.diffie_hellman_group_tooltip') }}
+                </template>
+              </NeTooltip>
+            </template>
+          </NeCombobox>
+          <NeInlineNotification
+            v-if="weakAlgorithmLabel(espDiffieHellmanGroup, diffieHellmanOptions)"
+            kind="warning"
+            :title="t('standalone.ipsec_tunnel.weak_algorithm')"
+            :description="
+              t('standalone.ipsec_tunnel.weak_algorithm_description', {
+                name: weakAlgorithmLabel(espDiffieHellmanGroup, diffieHellmanOptions)
+              })
+            "
+            class="mt-2"
+          />
+        </div>
         <NeCombobox
-          v-model="espEncryptionAlgorithm"
-          :label="t('standalone.ipsec_tunnel.encryption_algorithm')"
-          :invalid-message="validationErrorBag.getFirstFor('espEncryptionAlgorithm')"
+          v-if="isKeyExchangeEnabled"
+          v-model="espKeyExchange"
+          :label="t('standalone.ipsec_tunnel.post_quantum_key_exchange')"
+          :disabled="!espDiffieHellmanGroup"
+          :helper-text="
+            espDiffieHellmanGroup
+              ? t('standalone.ipsec_tunnel.post_quantum_key_exchange_helper')
+              : t('standalone.ipsec_tunnel.post_quantum_key_exchange_requires_dh_group')
+          "
           :no-options-label="t('ne_combobox.no_options_label')"
           :no-results-label="t('ne_combobox.no_results')"
-          :options="encryptionOptions"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        />
-        <NeCombobox
-          v-model="espIntegrityAlgorithm"
-          :label="t('standalone.ipsec_tunnel.integrity_algorithm')"
-          :invalid-message="validationErrorBag.getFirstFor('espIntegrityAlgorithm')"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="integrityOptions"
-          :limited-options-label="t('ne_combobox.limited_options_label')"
-          :selected-label="t('ne_combobox.selected')"
-          :user-input-label="t('ne_combobox.user_input_label')"
-          :optional-label="t('common.optional')"
-        />
-        <NeCombobox
-          v-model="espDiffieHellmanGroup"
-          :label="t('standalone.ipsec_tunnel.diffie_hellman_group_pfs')"
-          :invalid-message="validationErrorBag.getFirstFor('espDiffieHellmanGroup')"
-          :no-options-label="t('ne_combobox.no_options_label')"
-          :no-results-label="t('ne_combobox.no_results')"
-          :options="diffieHellmanOptions"
+          :options="keyExchangeChoices"
           :limited-options-label="t('ne_combobox.limited_options_label')"
           :selected-label="t('ne_combobox.selected')"
           :user-input-label="t('ne_combobox.user_input_label')"
@@ -791,7 +1057,7 @@ watch(
           <template #tooltip>
             <NeTooltip>
               <template #content>
-                {{ t('standalone.ipsec_tunnel.diffie_hellman_group_tooltip') }}
+                {{ t('standalone.ipsec_tunnel.post_quantum_key_exchange_tooltip') }}
               </template>
             </NeTooltip>
           </template>
